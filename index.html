@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#111111">
+<title>HUNTER Billing</title>
+<style>
+:root{
+  --bg:#f4f1ea; --card:#ffffff; --ink:#17150f; --muted:#6f6a5e; --line:#e4ded0;
+  --gold:#b8872b; --gold2:#e8c478; --dark:#121110; --ok:#1d7a46; --bad:#b3261e; --soft:#faf7f0;
+  --r:12px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.4}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+header.top{background:var(--dark);color:#fff;display:flex;align-items:center;gap:14px;padding:10px 16px;position:sticky;top:0;z-index:20}
+.brand{font-weight:800;letter-spacing:3px;font-size:20px;color:var(--gold2)}
+.brand small{display:block;font-size:10px;letter-spacing:1px;color:#bdb6a6;font-weight:500}
+.storepill{background:#2a2722;border:1px solid #4a443a;color:#f1e6cc;border-radius:999px;padding:5px 12px;font-size:13px;white-space:nowrap}
+nav.tabs{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav.tabs button{background:transparent;border:0;color:#cfc8b8;padding:8px 12px;border-radius:8px;font-weight:600;font-size:14px}
+nav.tabs button.on{background:var(--gold);color:#16130c}
+main{max-width:1280px;margin:0 auto;padding:16px}
+.view{display:none}.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px}
+.card h2{margin:0 0 12px;font-size:17px}
+.card h3{margin:0 0 8px;font-size:15px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.row>*{flex:1 1 160px}
+label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px}
+input,select,textarea{width:100%;padding:10px 11px;border:1px solid #d6cfbf;border-radius:9px;background:#fff;min-height:42px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold2);border-color:var(--gold)}
+.btn{border:1px solid #cfc6b2;background:#fff;border-radius:9px;padding:10px 14px;font-weight:700;min-height:42px}
+.btn.pri{background:var(--dark);color:#fff;border-color:var(--dark)}
+.btn.gold{background:var(--gold);color:#17130b;border-color:var(--gold)}
+.btn.wa{background:#1f9e53;color:#fff;border-color:#1f9e53}
+.btn.danger{color:var(--bad);border-color:#e7b9b5}
+.btn.sm{padding:6px 10px;min-height:34px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.grid2{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:14px}
+.grid2>*{min-width:0}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}nav.tabs{width:100%;margin-left:0}header.top{flex-wrap:wrap}}
+table{width:100%;border-collapse:collapse}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;font-weight:700}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.tblwrap{overflow-x:auto}
+.items td input{min-height:36px;padding:6px 8px}
+.items .qty{width:64px}.items .pr{width:96px}.items .ds{width:84px}
+.muted{color:var(--muted)}
+.small{font-size:12.5px}
+.big{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums}
+.tot{display:flex;justify-content:space-between;padding:5px 0;font-variant-numeric:tabular-nums}
+.tot.net{border-top:2px solid var(--ink);margin-top:6px;padding-top:10px;font-size:22px;font-weight:800}
+.save{color:var(--ok);font-weight:700}
+.sugg{position:absolute;left:0;right:0;top:100%;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.12);z-index:30;max-height:300px;overflow:auto;display:none}
+.sugg div{padding:9px 12px;border-bottom:1px solid #f0ebe0;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
+.sugg div:hover,.sugg div.act{background:#fbf3df}
+.rel{position:relative}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid #d6cfbf;background:#fff;border-radius:999px;padding:7px 13px;font-weight:700;font-size:13px}
+.chip.on{background:var(--dark);color:#fff;border-color:var(--dark)}
+.chip.szc{padding:6px 11px;min-width:44px;text-align:center}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.stat{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px}
+.stat b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase}
+.tag{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:#eee}
+.tag.c{background:#fde2df;color:var(--bad)}
+.tag.ok{background:#dff3e6;color:var(--ok)}
+.tag.low{background:#fff0d0;color:#8a5a00}
+.banner{background:#fff6dd;border:1px solid #f0d58e;border-radius:10px;padding:10px 14px;margin-bottom:14px;display:none;gap:10px;align-items:center;flex-wrap:wrap}
+.banner.show{display:flex}
+dialog{border:0;border-radius:14px;padding:0;max-width:520px;width:calc(100% - 24px);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(10,8,5,.55)}
+.dlg{padding:18px}
+.dlg h3{margin:0 0 12px}
+.dlgbtns{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--dark);color:#fff;padding:11px 18px;border-radius:10px;font-weight:600;z-index:100;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
+.toast.show{opacity:1}
+.receipt{font-family:ui-monospace,"Courier New",monospace;font-size:13px;background:#fff;border:1px dashed #cfc6b2;padding:14px;white-space:pre-wrap;max-height:60vh;overflow:auto}
+.pay{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.pay .chip{text-align:center}
+.empty{padding:26px;text-align:center;color:var(--muted)}
+.kbd{font-size:11px;border:1px solid #ccc;border-bottom-width:2px;border-radius:4px;padding:0 4px;background:#fff;color:#555}
+@media(max-width:640px){
+  .items thead{display:none}
+  .items tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 8px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .items td{border:0;padding:0;text-align:left!important}
+  .items td[data-l]::before{content:attr(data-l);display:block;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase}
+  .items td.nm{grid-column:1/4}.items td.ix{display:none}.items td.dl{grid-column:4;text-align:right!important}
+  .items td input{width:100%!important}
+  .items td.am{grid-column:1/4;align-self:center;text-align:right!important;font-size:16px}
+}
+@media(max-width:640px){
+  .btbl tr{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .btbl td{border:0;padding:0}
+  .btbl td:last-child{flex-basis:100%;padding-top:6px}
+  .btbl thead{display:none}
+}
+#printArea{display:none}
+@media print{
+  body *{visibility:hidden}
+  #printArea,#printArea *{visibility:visible}
+  #printArea{display:block;position:absolute;left:0;top:0;width:72mm;font-family:"Courier New",monospace;font-size:11px;color:#000}
+  @page{size:80mm auto;margin:3mm}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">HUNTER<small>BILLING · MENSWEAR &amp; FOOTWEAR</small></div>
+  <div class="storepill" id="storePill">—</div>
+  <nav class="tabs" id="tabs">
+    <button data-v="bill" class="on">🧾 New Bill</button>
+    <button data-v="history">📚 Bills</button>
+    <button data-v="products">👕 Products</button>
+    <button data-v="customers">👥 Customers</button>
+    <button data-v="birthdays">🎂 Birthdays</button>
+    <button data-v="reports">📊 Reports</button>
+    <button data-v="settings">⚙️ Settings</button>
+  </nav>
+</header>
+
+<main>
+  <div class="banner" id="openBanner" style="background:#fde2df;border-color:#e7a29b">
+    <span>⚠️ <b>Opened the wrong way — bills may NOT be saved.</b> <span id="openMsg"></span></span>
+  </div>
+  <div class="banner" id="bdayBanner" style="background:#fdeef3;border-color:#f3b6c9">
+    <span>🎂 <b id="bdayMsg"></b></span>
+    <button class="btn sm wa" onclick="App.goBirthdays()">Send wishes</button>
+  </div>
+  <div class="banner" id="backupBanner">
+    <span>💾 <b>Backup:</b> <span id="backupMsg"></span></span>
+    <button class="btn sm gold" onclick="App.exportBackup()">Backup now</button>
+  </div>
+
+  <!-- ===================== NEW BILL ===================== -->
+  <section class="view on" id="v-bill">
+    <div class="grid2">
+      <div>
+        <div class="card">
+          <div class="row">
+            <div style="flex:1 1 140px"><label>Mobile (WhatsApp)</label><input id="cMobile" inputmode="tel" maxlength="18" placeholder="10 digit number" autocomplete="off"></div>
+            <div style="flex:2 1 200px"><label>Customer name</label><input id="cName" placeholder="Name (optional)" autocomplete="off"></div>
+            <div style="flex:1 1 140px"><label>Salesman</label><select id="staffSel"></select></div>
+          </div>
+          <div class="row" style="margin-top:10px">
+            <div style="flex:1 1 90px"><label>🎂 Birthday · day</label><select id="cDobD"></select></div>
+            <div style="flex:1 1 110px"><label>Month</label><select id="cDobM"></select></div>
+            <div style="flex:1 1 100px"><label>Year (optional)</label><input id="cDobY" inputmode="numeric" maxlength="4" placeholder="e.g. 1995" autocomplete="off"></div>
+          </div>
+          <div class="small muted" id="custHint" style="margin-top:6px"></div>
+        </div>
+
+        <div class="card">
+          <div class="row">
+            <div class="rel" style="flex:3 1 260px">
+              <label>Add item — name / code / barcode <span class="kbd">F2</span></label>
+              <input id="itemSearch" placeholder="Type shirt, jeans, code… then Enter" autocomplete="off">
+              <div class="sugg" id="sugg"></div>
+            </div>
+            <div style="flex:0 0 auto"><button class="btn" onclick="App.quickItemDlg()">+ Quick item</button></div>
+          </div>
+          <div class="tblwrap" style="margin-top:12px">
+            <table class="items">
+              <thead><tr><th>#</th><th>Item</th><th class="num">Qty</th><th class="num">MRP ₹</th><th class="num">Rate ₹</th><th class="num">Disc ₹</th><th class="num">Amount</th><th></th></tr></thead>
+              <tbody id="itemRows"></tbody>
+            </table>
+            <div class="empty" id="noItems">No items yet. Search above or tap <b>+ Quick item</b>.</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <h2>Bill summary <span class="muted small" id="nextNo"></span></h2>
+          <div class="tot"><span>Items / Qty</span><span id="sCount">0 / 0</span></div>
+          <div class="tot"><span>Total MRP</span><span id="sMrp">₹0</span></div>
+          <div class="tot"><span>Item discount</span><span id="sItemDisc">₹0</span></div>
+          <div class="row" style="margin:8px 0">
+            <div><label>Extra discount</label><input id="billDisc" inputmode="decimal" placeholder="0"></div>
+            <div style="flex:0 0 110px"><label>Type</label><select id="billDiscType"><option value="rs">₹</option><option value="pc">%</option></select></div>
+          </div>
+          <div class="tot"><span>Round off</span><span id="sRound">₹0</span></div>
+          <div class="tot net"><span>NET</span><span id="sNet">₹0</span></div>
+          <div class="tot save"><span id="sSaveLbl">Customer saves</span><span id="sSave">₹0</span></div>
+
+          <label style="margin-top:12px">Payment</label>
+          <div class="pay" id="payModes">
+            <button class="chip on" data-m="Cash">Cash</button>
+            <button class="chip" data-m="UPI">UPI</button>
+            <button class="chip" data-m="Card">Card</button>
+            <button class="chip" data-m="Split">Split</button>
+          </div>
+          <div id="cashBox" class="row" style="margin-top:8px">
+            <div><label>Cash received</label><input id="cashRecv" inputmode="decimal" placeholder="0"></div>
+            <div><label>Return change</label><div class="big" id="changeAmt" style="font-size:22px;padding-top:6px">₹0</div></div>
+          </div>
+          <div id="splitBox" class="row" style="margin-top:8px;display:none">
+            <div><label>Cash</label><input id="spCash" inputmode="decimal" placeholder="0"></div>
+            <div><label>UPI</label><input id="spUpi" inputmode="decimal" placeholder="0"></div>
+            <div><label>Card</label><input id="spCard" inputmode="decimal" placeholder="0"></div>
+            <div class="small muted" id="splitMsg" style="flex-basis:100%"></div>
+          </div>
+          <div style="margin-top:10px"><label>Note on bill (optional)</label><input id="billNote" placeholder="e.g. Alteration on Monday"></div>
+
+          <div class="row" style="margin-top:14px">
+            <button class="btn pri" id="saveBtn" onclick="App.saveBill()">✅ Save bill <span class="kbd" style="color:#ddd;background:#333;border-color:#555">Ctrl+S</span></button>
+          </div>
+          <div class="row" style="margin-top:8px">
+            <button class="btn danger" onclick="App.clearBill(true)">Clear</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== HISTORY ===================== -->
+  <section class="view" id="v-history">
+    <div class="card">
+      <div class="row">
+        <div style="flex:2 1 220px"><label>Search</label><input id="hSearch" placeholder="Bill no, name, mobile, item"></div>
+        <div><label>From</label><input type="date" id="hFrom"></div>
+        <div><label>To</label><input type="date" id="hTo"></div>
+        <div><label>Store</label><select id="hStore"><option value="">Both stores</option></select></div>
+      </div>
+      <div class="small muted" style="margin-top:8px" id="hSummary"></div>
+    </div>
+    <div class="card tblwrap">
+      <table><thead><tr><th>Bill</th><th>Date</th><th>Customer</th><th class="num">Qty</th><th>Pay</th><th class="num">Net ₹</th><th></th></tr></thead><tbody id="hRows"></tbody></table>
+      <div class="empty" id="hEmpty">No bills found.</div>
+    </div>
+  </section>
+
+  <!-- ===================== PRODUCTS ===================== -->
+  <section class="view" id="v-products">
+    <div class="card">
+      <h2>Add / edit product</h2>
+      <input type="hidden" id="pId">
+      <div class="row">
+        <div style="flex:2 1 220px"><label>Product name</label><input id="pName" placeholder="e.g. Cotton Shirt Slim Fit"></div>
+        <div><label>Category</label><select id="pCat"></select></div>
+        <div><label>Size</label><input id="pSize" placeholder="M / 32 / 9" list="sizeList" autocomplete="off"></div>
+        <div><label>Code / barcode</label><input id="pCode" placeholder="auto if empty"></div>
+      </div>
+      <div style="margin-top:8px"><label>Tap a size</label><div class="chips" id="pSizeChips"></div></div>
+      <div class="row" style="margin-top:10px">
+        <div><label>MRP ₹</label><input id="pMrp" inputmode="decimal"></div>
+        <div><label>Selling price ₹</label><input id="pPrice" inputmode="decimal" placeholder="= MRP if empty"></div>
+        <div><label>Purchase price ₹ (optional)</label><input id="pCost" inputmode="decimal" placeholder="for profit report"></div>
+        <div><label>Stock (pcs)</label><input id="pStock" inputmode="numeric" placeholder="0"></div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn pri" style="flex:0 0 auto" onclick="App.saveProduct()">Save product</button>
+        <button class="btn" style="flex:0 0 auto" onclick="App.resetProductForm()">New</button>
+        <span class="small muted" style="flex:1 1 200px">Tip: same design in many sizes? Save once per size (e.g. Shirt M, Shirt L).</span>
+      </div>
+      <datalist id="sizeList"><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option><option>3XL</option><option>28</option><option>30</option><option>32</option><option>34</option><option>36</option><option>38</option><option>40</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>Free</option></datalist>
+    </div>
+    <div class="card">
+      <div class="row">
+        <div style="flex:2 1 220px"><label>Search products</label><input id="pSearch" placeholder="name, code, size"></div>
+        <div><label>Category</label><select id="pFilterCat"><option value="">All</option></select></div>
+        <div><label>Show</label><select id="pFilterStock"><option value="">All stock</option><option value="low">Low stock (≤2)</option><option value="out">Out of stock</option></select></div>
+        <div style="flex:0 0 auto"><button class="btn" onclick="App.exportProductsCSV()">⬇ CSV</button></div>
+        <div style="flex:0 0 auto"><button class="btn" onclick="document.getElementById('csvIn').click()">⬆ Import CSV</button><input type="file" id="csvIn" accept=".csv,text/csv" style="display:none"></div>
+      </div>
+      <div class="small muted" style="margin-top:8px" id="pSummary"></div>
+      <div class="tblwrap" style="margin-top:8px">
+        <table><thead><tr><th>Code</th><th>Product</th><th>Cat</th><th>Size</th><th class="num">MRP</th><th class="num">Price</th><th class="num">Stock</th><th></th></tr></thead><tbody id="pRows"></tbody></table>
+        <div class="empty" id="pEmpty">No products yet. Add your first product above. (You can also bill without products using <b>+ Quick item</b>.)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CUSTOMERS ===================== -->
+  <section class="view" id="v-customers">
+    <div class="card">
+      <div class="row">
+        <div style="flex:2 1 220px"><label>Search</label><input id="cuSearch" placeholder="name or mobile"></div>
+        <div><label>Sort</label><select id="cuSort"><option value="spent">Most spent</option><option value="recent">Recent visit</option><option value="visits">Most visits</option></select></div>
+        <div style="flex:0 0 auto"><button class="btn" onclick="App.exportCustomersCSV()">⬇ CSV</button></div>
+      </div>
+      <div class="small muted" style="margin-top:8px" id="cuSummary"></div>
+    </div>
+    <div class="card">
+      <h2>📇 Save customers to Google Contacts</h2>
+      <div class="small muted" style="margin-bottom:10px">Makes one file with every customer's <b>name, mobile and birthday</b>. Import it into each Google account (steps below). Birthdays then show in Google Contacts and Google Calendar.</div>
+      <div class="row">
+        <div style="flex:1 1 220px"><label>Which customers</label><select id="gcScope"><option value="new">Only new / changed since last time</option><option value="all">All customers</option></select></div>
+        <div style="flex:1 1 220px"><label>Name in contacts</label><select id="gcName"><option value="tag">Name + " HUNTER" (e.g. Ramesh Patel HUNTER)</option><option value="plain">Only the name</option></select></div>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button class="btn gold" style="flex:0 0 auto" onclick="App.exportGoogleContacts('csv')">⬇ Google Contacts file (.csv)</button>
+        <button class="btn" style="flex:0 0 auto" onclick="App.exportGoogleContacts('vcf')">⬇ Phone contacts file (.vcf)</button>
+      </div>
+      <div class="small muted" style="margin-top:8px" id="gcInfo"></div>
+      <details style="margin-top:10px"><summary class="small" style="cursor:pointer;font-weight:700">How to add to every Google account</summary>
+        <ol class="small" style="margin:8px 0 0 18px;padding:0">
+          <li>On a computer open <b>contacts.google.com</b> and sign in to the first Google account.</li>
+          <li>Click <b>Import</b> (left side) → <b>Select file</b> → choose the downloaded <b>.csv</b> file → <b>Import</b>.</li>
+          <li>Click your profile photo (top right) → switch to the next Google account → repeat step 2. Do this for every account.</li>
+          <li>On an Android phone you can instead open the <b>.vcf</b> file and choose which Google account to save into.</li>
+          <li>If a customer was already saved before, Google shows them under <b>Merge &amp; fix</b> — tap <b>Merge all</b>.</li>
+        </ol>
+      </details>
+    </div>
+    <div class="card tblwrap">
+      <table><thead><tr><th>Customer</th><th>Mobile</th><th>🎂 Birthday</th><th class="num">Visits</th><th class="num">Spent ₹</th><th>Last visit</th><th></th></tr></thead><tbody id="cuRows"></tbody></table>
+      <div class="empty" id="cuEmpty">Customers appear here automatically after bills with a mobile number.</div>
+    </div>
+  </section>
+
+  <!-- ===================== BIRTHDAYS ===================== -->
+  <section class="view" id="v-birthdays">
+    <div class="card">
+      <h2>🎂 Add / edit customer birthday</h2>
+      <div class="row">
+        <div style="flex:1 1 150px"><label>Mobile (WhatsApp)</label><input id="bMobile" inputmode="tel" maxlength="18" placeholder="10 digit number" autocomplete="off"></div>
+        <div style="flex:2 1 200px"><label>Customer name</label><input id="bName" placeholder="Name" autocomplete="off"></div>
+        <div style="flex:1 1 90px"><label>Day</label><select id="bDobD"></select></div>
+        <div style="flex:1 1 110px"><label>Month</label><select id="bDobM"></select></div>
+        <div style="flex:1 1 100px"><label>Year (optional)</label><input id="bDobY" inputmode="numeric" maxlength="4" placeholder="e.g. 1995" autocomplete="off"></div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn pri" style="flex:0 0 auto" onclick="App.saveBirthday()">Save birthday</button>
+        <button class="btn" style="flex:0 0 auto" onclick="App.resetBirthdayForm()">New</button>
+        <span class="small muted" style="flex:1 1 220px" id="bHint">Birthdays can also be added on the New Bill page.</span>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Today <span class="muted small" id="bTodayDate"></span></h2>
+      <div class="tblwrap"><table class="btbl"><tbody id="bToday"></tbody></table></div>
+    </div>
+    <div class="card">
+      <h2>Coming up (next 30 days)</h2>
+      <div class="tblwrap"><table class="btbl"><tbody id="bSoon"></tbody></table></div>
+    </div>
+    <div class="card">
+      <div class="row">
+        <div style="flex:2 1 200px"><label>Search</label><input id="bSearch" placeholder="name or mobile"></div>
+        <div><label>Month</label><select id="bFilterM"></select></div>
+        <div style="flex:0 0 auto"><button class="btn" onclick="App.exportBirthdaysCSV()">⬇ Birthday list CSV</button></div>
+      </div>
+      <div class="small muted" style="margin-top:8px" id="bSummary"></div>
+      <div class="tblwrap" style="margin-top:8px">
+        <table class="btbl"><thead><tr><th>Birthday</th><th>Customer</th><th>Mobile</th><th>Age</th><th>Next</th><th></th></tr></thead><tbody id="bRows"></tbody></table>
+        <div class="empty" id="bEmpty">No birthdays saved yet.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== REPORTS ===================== -->
+  <section class="view" id="v-reports">
+    <div class="card">
+      <div class="chips" id="rRange">
+        <button class="chip on" data-r="today">Today</button>
+        <button class="chip" data-r="yday">Yesterday</button>
+        <button class="chip" data-r="week">Last 7 days</button>
+        <button class="chip" data-r="month">This month</button>
+        <button class="chip" data-r="custom">Custom</button>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <div><label>From</label><input type="date" id="rFrom"></div>
+        <div><label>To</label><input type="date" id="rTo"></div>
+        <div><label>Store</label><select id="rStore"><option value="">Both stores</option></select></div>
+        <div style="flex:0 0 auto"><button class="btn" onclick="App.exportBillsCSV()">⬇ Bills CSV</button></div>
+        <div style="flex:0 0 auto"><button class="btn wa" onclick="App.shareReport()">Send report on WhatsApp</button></div>
+      </div>
+    </div>
+    <div class="card"><div class="stats" id="rStats"></div></div>
+    <div class="grid2">
+      <div class="card tblwrap"><h3>Top items</h3><table><thead><tr><th>Item</th><th class="num">Qty</th><th class="num">Sales ₹</th></tr></thead><tbody id="rTop"></tbody></table></div>
+      <div>
+        <div class="card tblwrap"><h3>By payment</h3><table><tbody id="rPay"></tbody></table></div>
+        <div class="card tblwrap"><h3>By category</h3><table><tbody id="rCat"></tbody></table></div>
+        <div class="card tblwrap"><h3>By salesman</h3><table><tbody id="rStaff"></tbody></table></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SETTINGS ===================== -->
+  <section class="view" id="v-settings">
+    <div class="card">
+      <h2>This device / counter</h2>
+      <div class="row">
+        <div><label>This counter is at</label><select id="sStore"></select></div>
+        <div class="small muted" style="flex:2 1 260px">Each store has its own bill numbers (e.g. <b>KL-0001</b> Kalol, <b>KD-0001</b> Kadi).</div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Shop details (printed on bill)</h2>
+      <div class="row">
+        <div><label>Shop name</label><input id="sShop"></div>
+        <div style="flex:2 1 260px"><label>Line under name</label><input id="sTag"></div>
+      </div>
+      <div id="sStoresBox"></div>
+      <div style="margin-top:10px"><label>Bill footer / terms</label><textarea id="sTerms" rows="3"></textarea></div>
+      <div style="margin-top:10px"><label>Slogan at bottom of bill</label><input id="sSlogan"></div>
+      <div style="margin-top:10px"><label>🎂 Birthday wish message ({name} = customer's first name)</label><textarea id="sWish" rows="3"></textarea></div>
+    </div>
+    <div class="card">
+      <h2>Salesmen</h2>
+      <div class="row"><div style="flex:3 1 260px"><label>Names (comma separated)</label><input id="sStaff" placeholder="Owner, Ravi, Mehul"></div></div>
+    </div>
+    <div class="card">
+      <h2>Categories</h2>
+      <div class="small muted" style="margin-bottom:8px">Full menswear list is already added (shirts, T-shirts, jeans, cargo, ethnic, footwear, accessories…). Add your own at the end, separated by commas.</div>
+      <div><label>Categories (comma separated)</label><textarea id="sCats" rows="5"></textarea></div>
+      <div style="margin-top:8px"><button class="btn sm" type="button" onclick="App.resetCats()">Reset to full menswear list</button></div>
+    </div>
+    <div class="card">
+      <h2>Owner PIN</h2>
+      <div class="small muted" style="margin-bottom:8px">PIN is asked before cancelling a bill, deleting a product, changing settings, restoring a backup and changing bill numbers. Leave empty for no PIN.</div>
+      <div class="row"><div><label>New PIN (4–6 digits)</label><input id="sPin" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"></div><div class="small muted" id="pinState"></div></div>
+    </div>
+    <div class="card">
+      <h2>Bill numbers</h2>
+      <div class="row" id="sNoBox"></div>
+    </div>
+    <div class="row" style="margin-bottom:14px"><button class="btn pri" style="flex:0 0 auto" onclick="App.saveSettings()">Save settings</button></div>
+    <div class="card">
+      <h2>Backup &amp; restore</h2>
+      <div class="small muted" style="margin-bottom:10px">All bills are saved inside this browser on this device. Take a backup file every day and keep it on WhatsApp/Drive. If the browser data is cleared, restore from the backup.</div>
+      <div class="row">
+        <button class="btn gold" style="flex:0 0 auto" onclick="App.exportBackup()">💾 Download backup</button>
+        <button class="btn" style="flex:0 0 auto" onclick="document.getElementById('restoreIn').click()">♻️ Restore backup</button>
+        <input type="file" id="restoreIn" accept=".json,application/json" style="display:none">
+        <button class="btn" style="flex:0 0 auto" onclick="document.getElementById('mergeIn').click()">➕ Merge other store's backup (bills only)</button>
+        <input type="file" id="mergeIn" accept=".json,application/json" style="display:none">
+      </div>
+      <div class="small muted" style="margin-top:8px" id="dataInfo"></div>
+    </div>
+  </section>
+</main>
+
+<!-- Dialogs -->
+<dialog id="dlgQuick"><div class="dlg">
+  <h3>Quick item</h3>
+  <div><label>Item / category</label><select id="qCat"></select></div>
+  <div class="row" style="margin-top:10px">
+    <div style="flex:2 1 200px"><label>Item name (optional — e.g. brand or colour)</label><input id="qName" placeholder="blank = category name"></div>
+    <div><label>Size</label><input id="qSize" list="sizeList" autocomplete="off"></div>
+  </div>
+  <div style="margin-top:8px"><div class="chips" id="qSizeChips" style="max-height:120px;overflow:auto"></div></div>
+  <div class="row" style="margin-top:10px">
+    <div><label>Qty</label><input id="qQty" inputmode="numeric" value="1"></div>
+    <div><label>MRP ₹</label><input id="qMrp" inputmode="decimal"></div>
+    <div><label>Rate ₹</label><input id="qRate" inputmode="decimal" placeholder="= MRP"></div>
+  </div>
+  <div class="dlgbtns"><button class="btn" onclick="App.closeDlg('dlgQuick')">Cancel</button><button class="btn pri" onclick="App.addQuick()">Add to bill</button></div>
+</div></dialog>
+
+<dialog id="dlgBill"><div class="dlg">
+  <h3 id="dbTitle">Bill</h3>
+  <div class="receipt" id="dbText"></div>
+  <div class="small muted" id="dbWaHint" style="margin-top:8px"></div>
+  <div class="dlgbtns" id="dbBtns"></div>
+</div></dialog>
+
+<dialog id="dlgPin"><div class="dlg">
+  <h3>Owner PIN</h3>
+  <div class="small muted" id="pinWhy" style="margin-bottom:8px"></div>
+  <input id="pinIn" type="password" inputmode="numeric" maxlength="6" autocomplete="off">
+  <div class="small" id="pinErr" style="color:var(--bad);margin-top:6px"></div>
+  <div class="dlgbtns"><button class="btn" onclick="App.pinCancel()">Cancel</button><button class="btn pri" onclick="App.pinOk()">OK</button></div>
+</div></dialog>
+
+<dialog id="dlgConfirm"><div class="dlg">
+  <h3 id="cfTitle">Are you sure?</h3>
+  <div id="cfMsg" class="muted"></div>
+  <div class="dlgbtns"><button class="btn" id="cfNo">No</button><button class="btn danger" id="cfYes">Yes</button></div>
+</div></dialog>
+
+<div class="toast" id="toast"></div>
+<div id="printArea"></div>
+
+<script>
+"use strict";
+(function(){
+const KEY = "hunter_billing_v1";
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num = v => { const n = parseFloat(String(v == null ? "" : v).replace(/[^0-9.\-]/g, "")); return isFinite(n) ? n : 0; };
+const r2 = n => Math.round(n * 100) / 100;
+const inr = n => { n = r2(n); const neg = n < 0; n = Math.abs(n); const [i, d] = n.toFixed(2).split("."); let s = i.length > 3 ? i.slice(0, -3).replace(/\B(?=(\d{2})+(?!\d))/g, ",") + "," + i.slice(-3) : i; return (neg ? "-" : "") + "₹" + s + (d === "00" ? "" : "." + d); };
+const pad = (n, w) => String(n).padStart(w, "0");
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const dkey = d => { d = new Date(d); return d.getFullYear() + "-" + pad(d.getMonth() + 1, 2) + "-" + pad(d.getDate(), 2); };
+const fmtDT = iso => { const d = new Date(iso); let h = d.getHours(), ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12; return pad(d.getDate(), 2) + "-" + pad(d.getMonth() + 1, 2) + "-" + d.getFullYear() + " " + h + ":" + pad(d.getMinutes(), 2) + " " + ap; };
+const fmtD = iso => { const d = new Date(iso); return pad(d.getDate(), 2) + "-" + pad(d.getMonth() + 1, 2) + "-" + d.getFullYear(); };
+const cleanMobile = m => { let d = String(m || "").replace(/\D/g, ""); if (d.length === 12 && d.startsWith("91")) d = d.slice(2); if (d.length === 11 && d.startsWith("0")) d = d.slice(1); return d; };
+
+const CAT_GROUPS = [
+  { g: "Shirts", sz: "shirt", items: ["Shirt - Casual", "Shirt - Formal", "Shirt - Printed", "Shirt - Check", "Shirt - Linen", "Shirt - Denim", "Shirt - Party Wear", "Shirt - Half Sleeve", "Shirt - Oversized"] },
+  { g: "T-Shirts", sz: "shirt", items: ["T-Shirt - Round Neck", "T-Shirt - Polo", "T-Shirt - V Neck", "T-Shirt - Oversized", "T-Shirt - Printed", "T-Shirt - Full Sleeve", "Henley T-Shirt"] },
+  { g: "Jeans & Pants", sz: "waist", items: ["Jeans", "Jeans - Slim Fit", "Jeans - Baggy / Relaxed", "Formal Pant / Trouser", "Chinos / Cotton Pant", "Cargo Pant", "Joggers", "Track Pant", "Linen Pant", "Korean Pant"] },
+  { g: "Shorts", sz: "waist", items: ["Shorts", "Cargo Shorts", "3/4th (Capri)", "Boxer Shorts"] },
+  { g: "Winter Wear", sz: "shirt", items: ["Jacket", "Denim Jacket", "Leather Jacket", "Bomber Jacket", "Puffer Jacket", "Hoodie", "Sweatshirt", "Sweater", "Thermal", "Muffler / Scarf", "Gloves"] },
+  { g: "Formal & Party", sz: "chest", items: ["Blazer", "Suit (2 piece)", "Suit (3 piece)", "Waistcoat", "Tuxedo", "Tie", "Bow Tie", "Cufflinks", "Pocket Square"] },
+  { g: "Ethnic Wear", sz: "chest", items: ["Kurta", "Kurta Pajama Set", "Pathani Suit", "Sherwani", "Indo-Western", "Jodhpuri / Bandhgala", "Nehru / Modi Jacket", "Dhoti", "Pajama / Churidar", "Safa / Pagdi", "Stole / Dupatta"] },
+  { g: "Sets & Sportswear", sz: "shirt", items: ["Co-ord Set", "Track Suit", "Gym Wear", "Sports T-Shirt", "Night Suit / Pyjama Set"] },
+  { g: "Innerwear", sz: "inner", items: ["Vest / Baniyan", "Brief", "Trunk", "Boxer", "Socks"] },
+  { g: "Footwear", sz: "shoe", items: ["Sports Shoes", "Running Shoes", "Sneakers", "Casual Shoes", "Formal Shoes", "Loafers", "Boots", "Sandals", "Slippers / Flip Flops", "Mojari / Jutti", "Kolhapuri"] },
+  { g: "Accessories", sz: "free", items: ["Belt", "Wallet", "Cap / Hat", "Sunglasses", "Watch", "Perfume / Deo", "Handkerchief", "Bag / Backpack", "Bracelet / Chain", "Gift Box / Combo"] },
+  { g: "Other", sz: "free", items: ["Kids Wear", "Alteration / Stitching", "Other"] }
+];
+const SIZE_SETS = {
+  shirt: ["XS", "S", "M", "L", "XL", "XXL", "3XL", "4XL", "5XL", "6XL", "36", "38", "40", "42", "44", "46", "48", "50", "Free"],
+  waist: ["26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "38", "40", "42", "44", "46", "48", "50", "52", "S", "M", "L", "XL", "XXL", "3XL", "Free"],
+  chest: ["34", "36", "38", "40", "42", "44", "46", "48", "50", "52", "S", "M", "L", "XL", "XXL", "3XL", "4XL", "Free"],
+  inner: ["S", "M", "L", "XL", "XXL", "75", "80", "85", "90", "95", "100", "105", "Free"],
+  shoe: ["5", "6", "7", "8", "9", "10", "11", "12", "13", "14"],
+  free: ["Free", "S", "M", "L", "XL", "28", "30", "32", "34", "36", "38", "40", "42"]
+};
+const ALL_CATS = CAT_GROUPS.reduce((a, g) => a.concat(g.items), []);
+const OLD_DEFAULT_CATS = "Shirt|T-Shirt|Jeans|Trouser|Shoes|Belt|Jacket|Ethnic|Accessories|Other";
+function catGroupOf(cat) { return CAT_GROUPS.find(g => g.items.includes(cat)) || null; }
+function catOptionsHTML(withAll) {
+  const have = new Set(DB.settings.cats), used = new Set();
+  let h = withAll ? '<option value="">All categories</option>' : "";
+  CAT_GROUPS.forEach(g => {
+    const its = g.items.filter(i => have.has(i)); if (!its.length) return;
+    its.forEach(i => used.add(i));
+    h += `<optgroup label="${esc(g.g)}">` + its.map(i => `<option>${esc(i)}</option>`).join("") + "</optgroup>";
+  });
+  const mine = DB.settings.cats.filter(c => !used.has(c));
+  if (mine.length) h += '<optgroup label="My categories">' + mine.map(i => `<option>${esc(i)}</option>`).join("") + "</optgroup>";
+  return h;
+}
+function sizesFor(cat) { const g = catGroupOf(cat); return SIZE_SETS[g ? g.sz : "free"] || SIZE_SETS.free; }
+function sizeListFor(cat) {
+  const set = sizesFor(cat);
+  $("sizeList").innerHTML = set.map(x => `<option value="${esc(x)}">`).join("");
+  renderSizeChips("pSizeChips", "pSize", $("pCat").value);
+  renderSizeChips("qSizeChips", "qSize", $("qCat").value);
+}
+function renderSizeChips(boxId, inputId, cat) {
+  const box = $(boxId); if (!box) return;
+  const cur = $(inputId).value.trim();
+  box.innerHTML = sizesFor(cat).map(x => `<button type="button" tabindex="-1" class="chip szc${x === cur ? " on" : ""}" data-sz="${esc(x)}">${esc(x)}</button>`).join("");
+}
+const DEFAULTS = () => ({
+  settings: {
+    shop: "HUNTER",
+    tagline: "Menswear & Footwear",
+    store: "KL",
+    stores: {
+      KL: { name: "HUNTER Kalol", addr: "F-78, B.T. Mall 1, Opp. City Mall, Kalol", phone: "98984 23513" },
+      KD: { name: "HUNTER Kadi", addr: "G-7, Vatsalya Status, Near Railway Station, Kadi", phone: "70416 77347" }
+    },
+    terms: "Exchange within 7 days with bill and tags. No cash refund. No exchange on sale items.",
+    slogan: "East or West, HUNTER is Best",
+    wish: "🎉 Happy Birthday {name} ji! 🎂\nTeam HUNTER taraf thi tamne janmdivas ni khub khub shubhechha! Aavnaru varsh khushi ane safalta thi bharelu rahe. 🙏\nKyarek HUNTER ma padharjo!",
+    staff: ["Owner"],
+    cats: ALL_CATS.slice(),
+    pin: "",
+    nextNo: { KL: 1, KD: 1 },
+    lastBackup: null,
+    contactSent: {},
+    lastContactExport: null
+  },
+  products: [],
+  custs: {},
+  bills: []
+});
+
+let DB;
+function normBill(b) {
+  if (!b || typeof b !== "object" || !b.id) return null;
+  b.customer = (b.customer && typeof b.customer === "object") ? b.customer : { name: "", mobile: "" };
+  b.customer.name = String(b.customer.name || ""); b.customer.mobile = String(b.customer.mobile || "");
+  b.items = Array.isArray(b.items) ? b.items.filter(i => i && typeof i === "object").map(i => Object.assign({ name: "", size: "", cat: "Other", qty: 0, mrp: 0, rate: 0, disc: 0, amt: 0 }, i)) : [];
+  b.pay = (b.pay && typeof b.pay === "object") ? Object.assign({ mode: "Cash", cash: 0, upi: 0, card: 0 }, b.pay) : { mode: "Cash", cash: +b.net || 0, upi: 0, card: 0 };
+  ["net", "qty", "totalMrp", "itemDisc", "billDisc", "round", "received", "change"].forEach(k => b[k] = +b[k] || 0);
+  b.no = String(b.no || "?"); b.store = String(b.store || "KL"); b.date = String(b.date || new Date(0).toISOString()); b.status = b.status === "cancelled" ? "cancelled" : "ok";
+  b.staff = String(b.staff || ""); b.note = String(b.note || "");
+  return b;
+}
+function load() {
+  let raw = localStorage.getItem(KEY), parsed = null;
+  if (raw) { try { parsed = JSON.parse(raw); } catch (e) { parsed = undefined; } }
+  if (raw && (parsed === undefined || !parsed || typeof parsed !== "object" || Array.isArray(parsed))) {
+    try { localStorage.setItem(KEY + "_damaged_" + Date.now(), raw); } catch (e) {}
+    alert("Saved data on this device could not be read. A copy was kept, and the app started fresh. Please restore your latest backup from Settings → Restore backup.");
+    parsed = null; load.damaged = true;
+  }
+  const d = DEFAULTS(); DB = parsed || d;
+  const S = (DB.settings && typeof DB.settings === "object" && !Array.isArray(DB.settings)) ? DB.settings : {};
+  DB.settings = Object.assign(d.settings, S);
+  const st = DB.settings;
+  const D2 = DEFAULTS().settings;
+  st.stores = Object.assign(D2.stores, (st.stores && typeof st.stores === "object") ? st.stores : {});
+  Object.keys(st.stores).forEach(k => { const v = st.stores[k]; st.stores[k] = Object.assign({ name: k, addr: "", phone: "" }, v && typeof v === "object" ? v : {}); });
+  st.nextNo = Object.assign({ KL: 1, KD: 1 }, (st.nextNo && typeof st.nextNo === "object") ? st.nextNo : {});
+  st.staff = Array.isArray(st.staff) && st.staff.length ? st.staff.map(String) : ["Owner"];
+  st.cats = Array.isArray(st.cats) && st.cats.length ? st.cats.map(String) : D2.cats;
+  if (st.cats.join("|") === OLD_DEFAULT_CATS) st.cats = D2.cats.slice(); // first version's short list → full menswear list
+  ["shop", "tagline", "terms", "slogan", "pin", "wish"].forEach(k => st[k] = st[k] == null ? "" : String(st[k]));
+  if (!st.wish) st.wish = D2.wish;
+  if (!st.shop) st.shop = "HUNTER";
+  if (!st.contactSent || typeof st.contactSent !== "object" || Array.isArray(st.contactSent)) st.contactSent = {};
+  if (!(st.store in st.stores)) st.store = "KL";
+  DB.products = Array.isArray(DB.products) ? DB.products.filter(p => p && typeof p === "object" && p.id).map(p => Object.assign({ name: "", cat: "Other", size: "", code: "", mrp: 0, price: 0, cost: 0, stock: 0 }, p)) : [];
+  DB.products.forEach(p => { p.stock = Math.round(+p.stock || 0); p.mrp = +p.mrp || 0; p.price = +p.price || 0; p.code = String(p.code || ""); p.name = String(p.name); p.size = String(p.size || ""); });
+  DB.bills = Array.isArray(DB.bills) ? DB.bills.map(normBill).filter(Boolean) : [];
+  DB.custs = normCusts(DB.custs);
+}
+function persist() {
+  try { localStorage.setItem(KEY, JSON.stringify(DB)); return true; }
+  catch (e) { alert("Could not save! Browser storage may be full. Please download a backup now. (" + e.message + ")"); return false; }
+}
+
+function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("show"), 2400); }
+function openDlg(id) { const d = $(id); if (!d.open) d.showModal(); }
+function closeDlg(id) { const d = $(id); if (d.open) d.close(); }
+function confirmDlg(title, msg, yesLabel) {
+  return new Promise(res => {
+    $("cfTitle").textContent = title; $("cfMsg").textContent = msg; $("cfYes").textContent = yesLabel || "Yes";
+    const done = v => { closeDlg("dlgConfirm"); $("cfYes").onclick = $("cfNo").onclick = null; res(v); };
+    $("cfYes").onclick = () => done(true); $("cfNo").onclick = () => done(false);
+    $("dlgConfirm").oncancel = e => { e.preventDefault(); done(false); };
+    openDlg("dlgConfirm");
+  });
+}
+let pinResolve = null;
+function needPin(why) {
+  return new Promise(res => {
+    if (!DB.settings.pin) return res(true);
+    pinResolve = res; $("pinWhy").textContent = why || ""; $("pinIn").value = ""; $("pinErr").textContent = "";
+    $("dlgPin").oncancel = e => { e.preventDefault(); pinCancel(); };
+    openDlg("dlgPin"); setTimeout(() => $("pinIn").focus(), 50);
+  });
+}
+function pinOk() { if ($("pinIn").value === DB.settings.pin) { closeDlg("dlgPin"); const r = pinResolve; pinResolve = null; r && r(true); } else { $("pinErr").textContent = "Wrong PIN"; $("pinIn").select(); } }
+function pinCancel() { closeDlg("dlgPin"); const r = pinResolve; pinResolve = null; r && r(false); }
+$("pinIn").addEventListener("keydown", e => { if (e.key === "Enter") pinOk(); });
+
+/* ---------------- tabs ---------------- */
+function show(v) {
+  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+  document.querySelectorAll(".view").forEach(s => s.classList.toggle("on", s.id === "v-" + v));
+  if (v === "history") renderHistory();
+  if (v === "products") renderProducts();
+  if (v === "customers") renderCustomers();
+  if (v === "birthdays") renderBirthdays();
+  checkBdayBanner();
+  if (v === "reports") renderReports();
+  if (v === "settings") fillSettings();
+  if (v === "bill") setTimeout(() => $("itemSearch").focus(), 30);
+}
+$("tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(b.dataset.v); });
+
+function storeName(code) { return (DB.settings.stores[code] || {}).name || code; }
+function refreshHeader() {
+  $("storePill").textContent = "📍 " + storeName(DB.settings.store);
+  const s = DB.settings.store;
+  $("nextNo").textContent = "· next " + s + "-" + pad(DB.settings.nextNo[s] || 1, 4);
+  const sel = $("staffSel"), cur = sel.value;
+  sel.innerHTML = DB.settings.staff.map(n => `<option>${esc(n)}</option>`).join("");
+  if (DB.settings.staff.includes(cur)) sel.value = cur;
+  ["pCat", "qCat"].forEach(id => { const el = $(id), c = el.value; el.innerHTML = catOptionsHTML(false); if (c && DB.settings.cats.includes(c)) el.value = c; });
+  const f = $("pFilterCat"), fc = f.value;
+  const extra = [...new Set(DB.products.map(p => p.cat))].filter(c => c && !DB.settings.cats.includes(c));
+  f.innerHTML = catOptionsHTML(true) + (extra.length ? '<optgroup label="Old categories">' + extra.map(i => `<option>${esc(i)}</option>`).join("") + "</optgroup>" : ""); f.value = fc;
+  ["hStore", "rStore"].forEach(id => { const el = $(id), c = el.value; el.innerHTML = `<option value="">Both stores</option>` + Object.keys(DB.settings.stores).map(k => `<option value="${esc(k)}">${esc(storeName(k))}</option>`).join(""); el.value = c; });
+  checkBackupBanner();
+}
+function checkBackupBanner() {
+  const lb = DB.settings.lastBackup, b = $("backupBanner");
+  const billsSince = DB.bills.filter(x => !lb || x.date > lb).length;
+  if (!DB.bills.length) { b.classList.remove("show"); return; }
+  const days = lb ? (Date.now() - new Date(lb).getTime()) / 864e5 : 999;
+  if (days >= 1 && billsSince > 0) {
+    $("backupMsg").textContent = (lb ? "last backup " + fmtD(lb) + ". " : "no backup taken yet. ") + billsSince + " new bill(s) are only on this device.";
+    b.classList.add("show");
+  } else b.classList.remove("show");
+}
+
+/* ---------------- BILLING ---------------- */
+let cart = [];       // {key, pid, name, size, cat, qty, mrp, rate, disc}
+let payMode = "Cash";
+
+function findProductByCode(code) {
+  code = String(code).trim().toLowerCase(); if (!code) return null;
+  return DB.products.find(p => String(p.code).toLowerCase() === code) || null;
+}
+function searchProducts(q) {
+  q = q.trim().toLowerCase(); if (!q) return [];
+  const parts = q.split(/\s+/);
+  return DB.products.filter(p => { const hay = (p.name + " " + p.code + " " + p.size + " " + p.cat).toLowerCase(); return parts.every(w => hay.includes(w)); })
+    .sort((a, b) => (b.stock > 0) - (a.stock > 0) || a.name.localeCompare(b.name)).slice(0, 12);
+}
+let suggIdx = 0, suggList = [];
+function renderSugg() {
+  const box = $("sugg"), q = $("itemSearch").value;
+  suggList = searchProducts(q);
+  if (!q.trim()) { box.style.display = "none"; return; }
+  let html = suggList.map((p, i) => `<div data-i="${i}" class="${i === suggIdx ? "act" : ""}"><span><b>${esc(p.name)}</b> ${p.size ? "· " + esc(p.size) : ""} <span class="muted small">${esc(p.code)}</span></span><span>${inr(p.price)} <span class="tag ${p.stock <= 0 ? "c" : p.stock <= 2 ? "low" : "ok"}">${p.stock} pcs</span></span></div>`).join("");
+  html += `<div data-q="1" class="${suggIdx === suggList.length ? "act" : ""}"><span>➕ Add "<b>${esc(q.trim())}</b>" as quick item</span><span class="muted small">Enter price</span></div>`;
+  box.innerHTML = html; box.style.display = "block";
+}
+$("itemSearch").addEventListener("input", () => { suggIdx = 0; renderSugg(); });
+$("itemSearch").addEventListener("keydown", e => {
+  const n = suggList.length + 1;
+  if (e.key === "ArrowDown") { e.preventDefault(); suggIdx = (suggIdx + 1) % n; renderSugg(); }
+  else if (e.key === "ArrowUp") { e.preventDefault(); suggIdx = (suggIdx - 1 + n) % n; renderSugg(); }
+  else if (e.key === "Escape") { $("sugg").style.display = "none"; }
+  else if (e.key === "Enter") {
+    e.preventDefault();
+    const q = $("itemSearch").value.trim(); if (!q) return;
+    const exact = findProductByCode(q);
+    if (exact) { addProduct(exact); return; }
+    if (suggIdx < suggList.length) addProduct(suggList[suggIdx]); else quickItemDlg(q);
+  }
+});
+$("sugg").addEventListener("mousedown", e => {
+  const d = e.target.closest("div[data-i],div[data-q]"); if (!d) return; e.preventDefault();
+  if (d.dataset.q) quickItemDlg($("itemSearch").value.trim()); else addProduct(suggList[+d.dataset.i]);
+});
+document.addEventListener("click", e => { if (!e.target.closest(".rel")) $("sugg").style.display = "none"; });
+
+function addProduct(p) {
+  if (!p) return;
+  const inCart = cart.filter(c => c.pid === p.id).reduce((s, c) => s + c.qty, 0);
+  if (p.stock - inCart <= 0) toast("⚠️ " + p.name + " shows " + p.stock + " in stock. Added anyway — update stock later.");
+  const ex = cart.find(c => c.pid === p.id && c.rate === p.price && !c.disc);
+  if (ex) ex.qty += 1;
+  else cart.push({ key: uid(), pid: p.id, name: p.name, size: p.size || "", cat: p.cat || "Other", qty: 1, mrp: p.mrp, rate: p.price, disc: 0, cost: p.cost || 0 });
+  $("itemSearch").value = ""; $("sugg").style.display = "none";
+  renderCart(); $("itemSearch").focus();
+}
+function quickItemDlg(prefill) {
+  $("qName").value = typeof prefill === "string" ? prefill : ""; $("qSize").value = ""; $("qQty").value = "1"; $("qMrp").value = ""; $("qRate").value = "";
+  if (!$("qCat").value) $("qCat").value = DB.settings.cats[0] || "Other";
+  sizeListFor($("qCat").value);
+  $("sugg").style.display = "none";
+  const target = $("qName").value ? $("qMrp") : $("qName");
+  openDlg("dlgQuick"); target.focus(); setTimeout(() => { if (!$("dlgQuick").contains(document.activeElement)) target.focus(); }, 60);
+}
+function addQuick() {
+  const name = $("qName").value.trim() || $("qCat").value || "Item", mrp = num($("qMrp").value), rate = $("qRate").value.trim() === "" ? mrp : num($("qRate").value), qty = Math.max(1, Math.round(num($("qQty").value) || 1));
+
+  if (!(rate > 0)) { toast("Enter price"); $("qMrp").focus(); return; }
+  cart.push({ key: uid(), pid: null, name, size: $("qSize").value.trim(), cat: $("qCat").value || "Other", qty, mrp: Math.max(mrp, rate), rate, disc: 0, cost: 0 });
+  closeDlg("dlgQuick"); $("itemSearch").value = ""; renderCart(); $("itemSearch").focus();
+}
+["qName", "qSize", "qQty", "qMrp", "qRate"].forEach(id => $(id).addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); addQuick(); } }));
+
+function lineAmt(c) { return Math.max(0, r2(c.qty * c.rate - (c.disc || 0))); }
+function totals() {
+  const qty = cart.reduce((s, c) => s + c.qty, 0);
+  const mrp = r2(cart.reduce((s, c) => s + c.qty * c.mrp, 0));
+  const gross = r2(cart.reduce((s, c) => s + lineAmt(c), 0));
+  const itemDisc = r2(mrp - gross);
+  let bd = num($("billDisc").value); if ($("billDiscType").value === "pc") bd = r2(gross * Math.min(100, Math.max(0, bd)) / 100);
+  bd = Math.min(Math.max(0, bd), gross);
+  const pre = r2(gross - bd);
+  const net = Math.round(pre);
+  const round = r2(net - pre);
+  return { lines: cart.length, qty, mrp, gross, itemDisc, billDisc: r2(bd), round, net, saved: r2(mrp - net) };
+}
+function renderCart() {
+  const tb = $("itemRows");
+  $("noItems").style.display = cart.length ? "none" : "block";
+  tb.innerHTML = cart.map((c, i) => `<tr data-k="${c.key}">
+    <td class="muted ix">${i + 1}</td>
+    <td class="nm"><b>${esc(c.name)}</b>${c.size ? ` <span class="muted">· ${esc(c.size)}</span>` : ""}${c.pid ? "" : ' <span class="tag">quick</span>'}</td>
+    <td class="num" data-l="Qty"><input class="qty" data-f="qty" inputmode="numeric" value="${c.qty}"></td>
+    <td class="num" data-l="MRP"><input class="pr" data-f="mrp" inputmode="decimal" value="${c.mrp}"></td>
+    <td class="num" data-l="Rate"><input class="pr" data-f="rate" inputmode="decimal" value="${c.rate}"></td>
+    <td class="num" data-l="Disc ₹"><input class="ds" data-f="disc" inputmode="decimal" value="${c.disc || ""}" placeholder="0"></td>
+    <td class="num am" data-amt><b>${inr(lineAmt(c))}</b></td>
+    <td class="dl"><button class="btn sm danger" data-del title="Remove">✕</button></td></tr>`).join("");
+  updateTotals();
+}
+$("itemRows").addEventListener("input", e => {
+  const inp = e.target.closest("input[data-f]"); if (!inp) return;
+  const tr = inp.closest("tr"), c = cart.find(x => x.key === tr.dataset.k); if (!c) return;
+  const f = inp.dataset.f; let v = num(inp.value);
+  if (f === "qty") v = Math.max(0, Math.round(v));
+  if (v < 0) v = 0;
+  c[f] = v;
+  if (c.disc > c.qty * c.rate) c.disc = r2(c.qty * c.rate);
+  if (c.rate > c.mrp) c.mrp = c.rate;
+  tr.querySelector("[data-amt]").innerHTML = "<b>" + inr(lineAmt(c)) + "</b>";
+  updateTotals();
+});
+$("itemRows").addEventListener("change", e => {
+  const inp = e.target.closest("input[data-f]"); if (!inp) return;
+  const c = cart.find(x => x.key === inp.closest("tr").dataset.k);
+  if (c && inp.dataset.f === "qty" && c.qty === 0) { cart = cart.filter(x => x !== c); renderCart(); return; }
+  if (c) { const tr = inp.closest("tr"); tr.querySelector('[data-f="disc"]').value = c.disc || ""; tr.querySelector('[data-f="mrp"]').value = c.mrp; if (inp.dataset.f === "mrp" && c.mrp < c.rate) { c.mrp = c.rate; inp.value = c.mrp; toast("MRP cannot be below rate"); updateTotals(); } }
+});
+$("itemRows").addEventListener("click", e => {
+  if (!e.target.closest("[data-del]")) return;
+  const k = e.target.closest("tr").dataset.k; cart = cart.filter(x => x.key !== k); renderCart();
+});
+function updateTotals() {
+  const t = totals();
+  $("sCount").textContent = t.lines + " / " + t.qty;
+  $("sMrp").textContent = inr(t.mrp);
+  $("sItemDisc").textContent = t.itemDisc > 0 ? "-" + inr(t.itemDisc) : "₹0";
+  $("sRound").textContent = (t.round > 0 ? "+" : "") + inr(t.round);
+  $("sNet").textContent = inr(t.net);
+  $("sSave").textContent = inr(Math.max(0, t.saved));
+  $("sSaveLbl").textContent = t.saved > 0 ? "Customer saves" : "";
+  if (t.saved <= 0) $("sSave").textContent = "";
+  const recv = num($("cashRecv").value);
+  $("changeAmt").textContent = recv ? inr(Math.max(0, recv - t.net)) : "₹0";
+  $("changeAmt").style.color = recv && recv < t.net ? "var(--bad)" : "";
+  if (payMode === "Split") {
+    const s = r2(num($("spCash").value) + num($("spUpi").value) + num($("spCard").value));
+    $("splitMsg").textContent = s === t.net ? "✓ Split matches net amount" : "Split total " + inr(s) + " — must equal " + inr(t.net) + " (" + (s < t.net ? "short " + inr(t.net - s) : "extra " + inr(s - t.net)) + ")";
+    $("splitMsg").style.color = s === t.net ? "var(--ok)" : "var(--bad)";
+  }
+  $("saveBtn").disabled = !cart.length;
+}
+["billDisc", "billDiscType", "cashRecv", "spCash", "spUpi", "spCard"].forEach(id => $(id).addEventListener("input", updateTotals));
+$("payModes").addEventListener("click", e => {
+  const b = e.target.closest("[data-m]"); if (!b) return;
+  payMode = b.dataset.m;
+  document.querySelectorAll("#payModes .chip").forEach(x => x.classList.toggle("on", x === b));
+  $("cashBox").style.display = payMode === "Cash" ? "" : "none";
+  $("splitBox").style.display = payMode === "Split" ? "" : "none";
+  updateTotals();
+});
+
+/* ---------------- BIRTHDAYS ---------------- */
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+function validDob(d, m, y) {
+  d = +d; m = +m; y = String(y == null ? "" : y);
+  if (!(m >= 1 && m <= 12) || !(d >= 1) || d !== Math.floor(d) || m !== Math.floor(m)) return false;
+  if (y && !/^\d{4}$/.test(y)) return false;
+  if (y && (+y < 1900 || +y > new Date().getFullYear())) return false;
+  const yr = y ? +y : 2000; // 2000 is a leap year, so 29 Feb is allowed when no year is given
+  return d <= new Date(yr, m, 0).getDate();
+}
+function normCust(v) {
+  if (!v || typeof v !== "object") return null;
+  const dobRaw = String(v.dob || ""), yr = /^\d{4}$/.test(String(v.year || "")) ? String(v.year) : "";
+  const dob = /^\d{2}-\d{2}$/.test(dobRaw) && validDob(+dobRaw.slice(3), +dobRaw.slice(0, 2), yr) ? dobRaw : "";
+  return { name: String(v.name || ""), dob, year: dob ? yr : "", updated: String(v.updated || ""), dobDeleted: dob ? "" : String(v.dobDeleted || "") };
+}
+function normCusts(cs) {
+  const out = {};
+  if (!cs || typeof cs !== "object" || Array.isArray(cs)) return out;
+  Object.keys(cs).forEach(k => { const m = cleanMobile(k), v = normCust(cs[k]); if (m.length === 10 && v) out[m] = v; });
+  return out;
+}
+function fillDobSelects(dId, mId) {
+  $(dId).innerHTML = '<option value="">—</option>' + Array.from({ length: 31 }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join("");
+  $(mId).innerHTML = '<option value="">—</option>' + MONTHS.map((n, i) => `<option value="${i + 1}">${n}</option>`).join("");
+}
+function readDob(dId, mId, yId) {
+  const d = $(dId).value, m = $(mId).value, y = $(yId).value.trim();
+  if (!d && !m && !y) return { ok: true, dob: "", year: "" };
+  if (!d || !m) return { ok: false, msg: "Birthday: please choose both day and month" };
+  if (y && !/^\d{4}$/.test(y)) return { ok: false, msg: "Birthday year must be 4 digits (e.g. 1995), or leave it empty" };
+  if (y && (+y < 1900 || +y > new Date().getFullYear())) return { ok: false, msg: "Birthday year looks wrong" };
+  if (!validDob(d, m, y)) return { ok: false, msg: "Birthday: " + MONTHS[m - 1] + " does not have day " + d + (y ? " in " + y : "") };
+  if (y && new Date(+y, m - 1, +d) > todayStart()) return { ok: false, msg: "Birthday cannot be in the future — check the year" };
+  return { ok: true, dob: pad(m, 2) + "-" + pad(d, 2), year: y };
+}
+function setDob(dId, mId, yId, c) {
+  if (c && c.dob) { $(mId).value = String(+c.dob.slice(0, 2)); $(dId).value = String(+c.dob.slice(3)); $(yId).value = c.year || ""; }
+  else { $(dId).value = ""; $(mId).value = ""; $(yId).value = ""; }
+}
+function dobLabel(c) { if (!c || !c.dob) return ""; return +c.dob.slice(3) + " " + MONTHS[+c.dob.slice(0, 2) - 1] + (c.year ? " " + c.year : ""); }
+function todayStart() { const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); }
+function nextBday(dob) {
+  const m = +dob.slice(0, 2), d = +dob.slice(3), t = todayStart();
+  const mk = y => { const last = new Date(y, m, 0).getDate(); return new Date(y, m - 1, Math.min(d, last)); }; // 29 Feb → 28 Feb in normal years
+  let n = mk(t.getFullYear()); if (n < t) n = mk(t.getFullYear() + 1);
+  return { date: n, days: Math.round((n - t) / 864e5) };
+}
+function firstName(n) { return String(n || "").trim().split(/\s+/)[0] || ""; }
+function wishText(c) {
+  const fn = firstName(c.name), tpl = DB.settings.wish || DEFAULTS().settings.wish;
+  let t = fn ? tpl.replace(/\{name\}/g, fn) : tpl.replace(/\s*\{name\}\s*(ji\b)?/gi, "").replace(/[ \t]+([,!.?])/g, "$1").replace(/\b(Dear|Hi|Hello|Priy|Pyare)\s*,/gi, "$1 friend,");
+  const st = DB.settings.stores[DB.settings.store] || {};
+  return t + (DB.settings.slogan ? "\n\n" + DB.settings.slogan : "") + "\n- " + (st.name || DB.settings.shop) + (st.phone ? " 📞 " + st.phone : "");
+}
+function bdayList() {
+  const idx = customerIndex();
+  return Object.keys(DB.custs).filter(m => DB.custs[m].dob).map(m => { const c = DB.custs[m], ci = idx.get(m); return { mobile: m, name: c.name || (ci && ci.name) || "", dob: c.dob, year: c.year, nb: nextBday(c.dob) }; });
+}
+function saveCustDob(mob, name, dob, year) {
+  const c = DB.custs[mob] || { name: "", dob: "", year: "" };
+  if (name) c.name = name;
+  c.dob = dob; c.year = dob ? (year || "") : ""; c.updated = new Date().toISOString(); if (dob) c.dobDeleted = "";
+  DB.custs[mob] = c;
+}
+function checkBdayBanner() {
+  const today = bdayList().filter(b => b.nb.days === 0);
+  $("bdayMsg").textContent = today.length ? "Today " + today.length + " customer birthday(s): " + today.slice(0, 3).map(b => b.name || b.mobile).join(", ") + (today.length > 3 ? "…" : "") : "";
+  $("bdayBanner").classList.toggle("show", today.length > 0 && $("v-bill").classList.contains("on"));
+}
+function bRow(b, withDel) {
+  const age = b.year ? b.nb.date.getFullYear() - +b.year : null;
+  const when = b.nb.days === 0 ? '<span class="tag ok">TODAY</span>' : b.nb.days === 1 ? '<span class="tag low">Tomorrow</span>' : "in " + b.nb.days + " days";
+  return `<tr><td><b>${esc(dobLabel({ dob: b.dob }))}</b></td><td>${esc(b.name || "—")}</td><td>${esc(b.mobile)}</td><td>${age != null ? (b.nb.days === 0 ? "turns " : "will be ") + age : "—"}</td><td class="small">${when}</td>
+    <td style="white-space:nowrap"><a class="btn sm wa" style="text-decoration:none;display:inline-block" target="_blank" rel="noopener" href="${esc(waLink(b.mobile, wishText(b)))}">🎂 Wish</a> <button class="btn sm" data-bedit="${esc(b.mobile)}">Edit</button>${withDel ? ` <button class="btn sm danger" data-bdel="${esc(b.mobile)}">✕</button>` : ""}</td></tr>`;
+}
+function renderBirthdays() {
+  const all = bdayList();
+  $("bTodayDate").textContent = "· " + fmtD(new Date().toISOString());
+  const today = all.filter(b => b.nb.days === 0).sort((a, b) => a.name.localeCompare(b.name));
+  const soon = all.filter(b => b.nb.days > 0 && b.nb.days <= 30).sort((a, b) => a.nb.days - b.nb.days);
+  $("bToday").innerHTML = today.length ? today.map(b => bRow(b, false)).join("") : '<tr><td class="muted">No birthdays today.</td></tr>';
+  $("bSoon").innerHTML = soon.length ? soon.map(b => bRow(b, false)).join("") : '<tr><td class="muted">No birthdays in the next 30 days.</td></tr>';
+  const q = $("bSearch").value.trim().toLowerCase(), fm = $("bFilterM").value;
+  const list = all.filter(b => (!fm || +b.dob.slice(0, 2) === +fm) && (!q || (b.name + " " + b.mobile).toLowerCase().includes(q))).sort((a, b) => a.dob.localeCompare(b.dob) || a.name.localeCompare(b.name));
+  $("bEmpty").style.display = list.length ? "none" : "block";
+  $("bRows").innerHTML = list.slice(0, 1000).map(b => bRow(b, true)).join("");
+  $("bSummary").textContent = all.length + " birthday(s) saved · " + today.length + " today · " + soon.length + " in next 30 days";
+}
+function resetBirthdayForm() { afBday.reset(); $("bMobile").value = ""; $("bName").value = ""; setDob("bDobD", "bDobM", "bDobY", null); $("bHint").textContent = "Birthdays can also be added on the New Bill page."; $("bMobile").focus(); }
+function editBirthday(mob) {
+  const c = DB.custs[mob] || {}, ci = customerIndex().get(mob);
+  show("birthdays");
+  afBday.reset(); $("bMobile").value = mob; $("bName").value = c.name || (ci && ci.name) || ""; setDob("bDobD", "bDobM", "bDobY", c);
+  $("bHint").textContent = c.dob ? "Change the birthday and press Save." : "Choose day and month, then press Save.";
+  window.scrollTo({ top: 0, behavior: "smooth" }); $("bDobD").focus();
+}
+function saveBirthday() {
+  const mob = cleanMobile($("bMobile").value);
+  if (mob.length !== 10) { toast("Enter a 10 digit mobile number"); $("bMobile").focus(); return; }
+  const r = readDob("bDobD", "bDobM", "bDobY");
+  if (!r.ok) { toast(r.msg); return; }
+  if (!r.dob) { toast("Choose the birthday day and month"); $("bDobD").focus(); return; }
+  const name = $("bName").value.trim(), before = JSON.stringify(DB.custs[mob] || null);
+  saveCustDob(mob, name, r.dob, r.year);
+  if (!persist()) { const b = JSON.parse(before); if (b) DB.custs[mob] = b; else delete DB.custs[mob]; return; }
+  toast("🎂 Saved " + (name || mob) + " · " + dobLabel({ dob: r.dob, year: r.year }));
+  resetBirthdayForm(); renderBirthdays(); checkBdayBanner();
+}
+// Remembers what was auto-filled from a mobile number, so that if the number is changed,
+// the previous customer's name / birthday are removed instead of being saved on the new number.
+function autoFill(mobId, nameId, dId, mId, yId) {
+  let st = { mob: "", name: null, dob: null };
+  const dobKey = () => $(dId).value + "|" + $(mId).value + "|" + $(yId).value.trim();
+  return {
+    reset() { st = { mob: "", name: null, dob: null }; },
+    // returns cleaned mobile; clears stale auto-filled values when the number changed
+    sync() {
+      const mob = cleanMobile($(mobId).value);
+      if (st.mob && mob !== st.mob) {
+        if (st.name !== null && $(nameId).value === st.name) $(nameId).value = "";
+        if (st.dob !== null && dobKey() === st.dob) setDob(dId, mId, yId, null);
+        st = { mob: "", name: null, dob: null };
+      }
+      return mob;
+    },
+    fill(mob, name, c) {
+      st.mob = mob;
+      if (name && !$(nameId).value.trim()) { $(nameId).value = name; st.name = name; }
+      if (c && c.dob && !$(dId).value && !$(mId).value && !$(yId).value.trim()) { setDob(dId, mId, yId, c); st.dob = dobKey(); }
+    }
+  };
+}
+const afBill = autoFill("cMobile", "cName", "cDobD", "cDobM", "cDobY");
+const afBday = autoFill("bMobile", "bName", "bDobD", "bDobM", "bDobY");
+$("bMobile").addEventListener("input", () => {
+  const mob = afBday.sync();
+  if (mob.length !== 10) { $("bHint").textContent = "Birthdays can also be added on the New Bill page."; return; }
+  const c = DB.custs[mob], ci = customerIndex().get(mob);
+  afBday.fill(mob, (c && c.name) || (ci && ci.name) || "", c);
+  if (c && c.dob) $("bHint").textContent = "This customer already has a birthday saved (" + dobLabel(c) + ") — change it and press Save.";
+  else $("bHint").textContent = ci && ci.visits ? "Existing customer (" + ci.visits + " visit(s))." : "New customer.";
+});
+["bSearch", "bFilterM"].forEach(id => $(id).addEventListener("input", renderBirthdays));
+document.addEventListener("click", async e => {
+  const ed = e.target.closest("[data-bedit]"), dl = e.target.closest("[data-bdel]");
+  if (ed) editBirthday(ed.dataset.bedit);
+  if (dl) {
+    const mob = dl.dataset.bdel, c = DB.custs[mob]; if (!c) return;
+    if (!(await needPin("Enter owner PIN to delete a birthday"))) return;
+    if (!(await confirmDlg("Delete birthday?", "Remove the birthday of " + (c.name || mob) + ". Bills are not affected.", "Delete"))) return;
+    c.dob = ""; c.year = ""; c.dobDeleted = new Date().toISOString(); persist(); renderBirthdays(); checkBdayBanner(); toast("Birthday removed");
+  }
+});
+function exportBirthdaysCSV() {
+  const rows = [["birthday_mm_dd", "whatsapp_number", "saved_name", "birth_year", "day", "month"]].concat(bdayList().sort((a, b) => a.dob.localeCompare(b.dob)).map(b => [b.dob, "91" + b.mobile, b.name, b.year || "", +b.dob.slice(3), MONTHS[+b.dob.slice(0, 2) - 1]]));
+  downloadFile("HUNTER_birthdays_" + dkey(new Date()) + ".csv", rows.map(r => r.map(csvCell).join(",")).join("\n"));
+}
+function goBirthdays() { show("birthdays"); }
+
+/* customer lookup */
+function customerIndex() {
+  const m = new Map();
+  DB.bills.forEach(b => {
+    if (b.status === "cancelled") return;
+    const mob = b.customer && b.customer.mobile; if (!mob) return;
+    const c = m.get(mob) || { mobile: mob, name: "", visits: 0, spent: 0, last: "", first: b.date };
+    c.visits++; c.spent = r2(c.spent + b.net);
+    if (!c.last || b.date > c.last) { c.last = b.date; if (b.customer.name) c.name = b.customer.name; }
+    if (!c.name && b.customer.name) c.name = b.customer.name;
+    if (b.date < c.first) c.first = b.date;
+    m.set(mob, c);
+  });
+  Object.keys(DB.custs || {}).forEach(mob => {
+    const k = DB.custs[mob]; let c = m.get(mob);
+    if (!c) { if (!k.name && !k.dob) return; c = { mobile: mob, name: k.name || "", visits: 0, spent: 0, last: "", first: "" }; m.set(mob, c); }
+    if (k.name && !c.name) c.name = k.name;
+    c.dob = k.dob || ""; c.year = k.year || "";
+  });
+  return m;
+}
+$("cMobile").addEventListener("input", () => {
+  const mob = afBill.sync();
+  if (mob.length === 10) {
+    const c = customerIndex().get(mob);
+    if (c) {
+      afBill.fill(mob, c.name, c);
+      const bd = c.dob ? nextBday(c.dob).days : -1;
+      $("custHint").textContent = (c.visits ? "⭐ Returning customer · " + c.visits + " visit(s) · spent " + inr(c.spent) + (c.last ? " · last " + fmtD(c.last) : "") : "Customer saved (no bills yet)") + (bd === 0 ? " · 🎂 BIRTHDAY TODAY!" : bd > 0 && bd <= 7 ? " · 🎂 birthday in " + bd + " day(s)" : "");
+    }
+    else $("custHint").textContent = "New customer";
+  } else $("custHint").textContent = "";
+});
+
+function clearBill(ask) {
+  const go = () => {
+    cart = []; ["cMobile", "cName", "billDisc", "cashRecv", "spCash", "spUpi", "spCard", "billNote", "itemSearch"].forEach(id => $(id).value = "");
+    $("billDiscType").value = "rs"; $("custHint").textContent = ""; setDob("cDobD", "cDobM", "cDobY", null); afBill.reset();
+    payMode = "Cash"; document.querySelectorAll("#payModes .chip").forEach(x => x.classList.toggle("on", x.dataset.m === "Cash"));
+    $("cashBox").style.display = ""; $("splitBox").style.display = "none";
+    renderCart();
+  };
+  if (ask && cart.length) confirmDlg("Clear this bill?", "All items on the current bill will be removed.", "Clear").then(ok => ok && go()); else go();
+}
+
+let saving = false;
+async function saveBill() {
+  if (saving) return;
+  if (!cart.length) { toast("Add at least one item"); return; }
+  const t = totals();
+  if (t.net <= 0) { toast("Net amount must be more than ₹0"); return; }
+  const mobRaw = $("cMobile").value.trim(), mob = cleanMobile(mobRaw);
+  if (mobRaw && mob.length !== 10) { toast("Mobile number must be 10 digits"); $("cMobile").focus(); return; }
+  const dobR = readDob("cDobD", "cDobM", "cDobY");
+  if (!dobR.ok) { toast(dobR.msg); $("cDobD").focus(); return; }
+  if (dobR.dob && !mob) { toast("Add the customer's mobile number to save the birthday"); $("cMobile").focus(); return; }
+  let pay = { mode: payMode, cash: 0, upi: 0, card: 0 };
+  if (payMode === "Cash") pay.cash = t.net;
+  if (payMode === "UPI") pay.upi = t.net;
+  if (payMode === "Card") pay.card = t.net;
+  if (payMode === "Split") {
+    pay.cash = r2(num($("spCash").value)); pay.upi = r2(num($("spUpi").value)); pay.card = r2(num($("spCard").value));
+    if (pay.cash < 0 || pay.upi < 0 || pay.card < 0) { toast("Split amounts cannot be negative"); return; }
+    if (r2(pay.cash + pay.upi + pay.card) !== t.net) { toast("Split amounts must add up to " + inr(t.net)); return; }
+  }
+  const recv = num($("cashRecv").value);
+  if (payMode === "Cash" && recv && recv < t.net) { const ok = await confirmDlg("Cash is less than bill", "Received " + inr(recv) + " but bill is " + inr(t.net) + ". Save anyway?", "Save"); if (!ok) return; }
+  saving = true;
+  try {
+    const s = DB.settings.store;
+    const no = s + "-" + pad(DB.settings.nextNo[s] || 1, 4);
+    const bill = {
+      id: uid(), no, store: s, date: new Date().toISOString(),
+      customer: { name: $("cName").value.trim(), mobile: mob },
+      staff: $("staffSel").value || "",
+      items: cart.map(c => ({ pid: c.pid, name: c.name, size: c.size, cat: c.cat, qty: c.qty, mrp: r2(c.mrp), rate: r2(c.rate), disc: r2(c.disc || 0), amt: lineAmt(c), cost: c.cost || 0 })).filter(i => i.qty > 0),
+      totalMrp: t.mrp, itemDisc: t.itemDisc, billDisc: t.billDisc, round: t.round, net: t.net, qty: t.qty,
+      pay, received: payMode === "Cash" ? (recv || t.net) : t.net, change: payMode === "Cash" && recv ? r2(Math.max(0, recv - t.net)) : 0,
+      note: $("billNote").value.trim(), status: "ok"
+    };
+    bill.items.forEach(it => { if (it.pid) { const p = DB.products.find(p => p.id === it.pid); if (p) p.stock = (p.stock || 0) - it.qty; } });
+    const custBefore = mob ? JSON.stringify(DB.custs[mob] || null) : "null";
+    if (mob && dobR.dob) saveCustDob(mob, bill.customer.name, dobR.dob, dobR.year);
+    else if (mob && DB.custs[mob] && bill.customer.name) DB.custs[mob].name = bill.customer.name;
+    DB.bills.push(bill);
+    DB.settings.nextNo[s] = (DB.settings.nextNo[s] || 1) + 1;
+    if (!persist()) { DB.bills.pop(); DB.settings.nextNo[s]--; if (mob) { const cb = JSON.parse(custBefore); if (cb) DB.custs[mob] = cb; else delete DB.custs[mob]; } bill.items.forEach(it => { if (it.pid) { const p = DB.products.find(p => p.id === it.pid); if (p) p.stock += it.qty; } }); return; }
+    clearBill(false); refreshHeader();
+    toast("✅ Bill " + no + " saved"); checkBdayBanner();
+    showBill(bill, true);
+  } finally { saving = false; }
+}
+
+/* ---------------- bill text / image / share ---------------- */
+function billText(b, forWa) {
+  const st = DB.settings.stores[b.store] || {}, B = forWa ? "*" : "";
+  const L = [];
+  L.push(B + (st.name || DB.settings.shop) + B);
+  if (DB.settings.tagline) L.push(DB.settings.tagline);
+  if (st.addr) L.push(st.addr);
+  if (st.phone) L.push("📞 " + st.phone);
+  L.push("--------------------------------");
+  L.push("Bill No: " + b.no + (b.status === "cancelled" ? "  (CANCELLED)" : ""));
+  L.push("Date: " + fmtDT(b.date));
+  if (b.customer && (b.customer.name || b.customer.mobile)) L.push("Customer: " + [b.customer.name, b.customer.mobile].filter(Boolean).join(" · "));
+  if (b.staff) L.push("Salesman: " + b.staff);
+  L.push("--------------------------------");
+  b.items.forEach((it, i) => {
+    L.push((i + 1) + ". " + it.name + (it.size ? " (" + it.size + ")" : ""));
+    let line = "   " + it.qty + " x " + inr(it.rate);
+    if (it.mrp > it.rate) line += " (MRP " + inr(it.mrp) + ")";
+    if (it.disc) line += " - disc " + inr(it.disc);
+    line += " = " + inr(it.amt);
+    L.push(line);
+  });
+  L.push("--------------------------------");
+  L.push("Total Qty: " + b.qty);
+  if (b.totalMrp !== b.net) L.push("Total MRP: " + inr(b.totalMrp));
+  if (b.itemDisc > 0) L.push("Item discount: -" + inr(b.itemDisc));
+  if (b.billDisc) L.push("Extra discount: -" + inr(b.billDisc));
+  if (b.round) L.push("Round off: " + (b.round > 0 ? "+" : "") + inr(b.round));
+  L.push(B + "NET AMOUNT: " + inr(b.net) + B);
+  const saved = r2(b.totalMrp - b.net);
+  if (saved > 0) L.push("🎉 You saved " + inr(saved) + "!");
+  L.push("Paid by: " + payLabel(b.pay));
+  if (b.pay.mode === "Cash" && b.change) L.push("Cash received " + inr(b.received) + ", change " + inr(b.change));
+  if (b.note) L.push("Note: " + b.note);
+  L.push("--------------------------------");
+  if (DB.settings.terms) L.push(DB.settings.terms);
+  L.push("Thank you! Visit again 🙏");
+  if (DB.settings.slogan) L.push((forWa ? "_" : "") + DB.settings.slogan + (forWa ? "_" : ""));
+  return L.join("\n");
+}
+function payLabel(p) {
+  if (!p) return "";
+  if (p.mode !== "Split") return p.mode;
+  return ["Cash " + inr(p.cash), "UPI " + inr(p.upi), "Card " + inr(p.card)].filter(s => !/₹0$/.test(s)).join(" + ");
+}
+function waLink(mobile, text) {
+  const m = cleanMobile(mobile);
+  const base = m.length === 10 ? "https://wa.me/91" + m : "https://wa.me/";
+  return base + "?text=" + encodeURIComponent(text);
+}
+function billCanvas(b) {
+  const W = 720, P = 36, st = DB.settings.stores[b.store] || {};
+  const c = document.createElement("canvas"), x = c.getContext("2d");
+  const font = (w, s) => x.font = `${w} ${s}px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif`;
+  const fit = (t, maxW) => { t = String(t); if (x.measureText(t).width <= maxW) return t; while (t.length > 1 && x.measureText(t + "…").width > maxW) t = t.slice(0, -1); return t + "…"; };
+  c.width = W; c.height = 700 + b.items.length * 90 + 400 + String(DB.settings.terms || "").length + String(b.note || "").length + String(DB.settings.slogan || "").length * 2;
+  x.fillStyle = "#fffdf8"; x.fillRect(0, 0, W, c.height);
+  x.fillStyle = "#121110"; x.fillRect(0, 0, W, 150);
+  x.textAlign = "center";
+  x.fillStyle = "#e8c478"; font("800", 46); x.fillText(fit(DB.settings.shop || "HUNTER", W - 2 * P), W / 2, 62);
+  x.fillStyle = "#e9e2d2"; font("600", 18); x.fillText(fit([st.name, DB.settings.tagline].filter(Boolean).join("  ·  "), W - 2 * P), W / 2, 94);
+  font("400", 16); x.fillText(fit((st.addr || "") + (st.phone ? "  ·  📞 " + st.phone : ""), W - 2 * P), W / 2, 124);
+  let y = 192; x.textAlign = "left"; x.fillStyle = "#17150f";
+  font("700", 20); x.fillText("Bill " + b.no + (b.status === "cancelled" ? "  (CANCELLED)" : ""), P, y);
+  x.textAlign = "right"; font("400", 18); x.fillStyle = "#6f6a5e"; x.fillText(fmtDT(b.date), W - P, y);
+  y += 30; x.textAlign = "left";
+  const cu = b.customer || {};
+  if (cu.name) { x.fillText(fit("Customer: " + cu.name, W - 2 * P), P, y); y += 26; }
+  if (cu.mobile) { x.fillText("Mobile: " + cu.mobile, P, y); y += 26; }
+  if (b.staff) { x.fillText(fit("Salesman: " + b.staff, W - 2 * P), P, y); y += 26; }
+  y += 4;
+  x.strokeStyle = "#e4ded0"; x.lineWidth = 2; x.beginPath(); x.moveTo(P, y); x.lineTo(W - P, y); x.stroke(); y += 34;
+  b.items.forEach((it, i) => {
+    x.fillStyle = "#17150f"; font("700", 20); x.textAlign = "right"; x.fillText(inr(it.amt), W - P, y);
+    const amtW = x.measureText(inr(it.amt)).width + 24;
+    x.textAlign = "left";
+    const pre = (i + 1) + ". ", sz = it.size ? " (" + it.size + ")" : "";
+    const room = W - 2 * P - amtW - x.measureText(pre + sz).width;
+    x.fillText(pre + fit(it.name, Math.max(60, room)) + sz, P, y);
+    y += 26; font("400", 16); x.fillStyle = "#6f6a5e";
+    let sub = it.qty + " × " + inr(it.rate); if (it.mrp > it.rate) sub += "   MRP " + inr(it.mrp); if (it.disc) sub += "   disc -" + inr(it.disc);
+    x.fillText(sub, P + 22, y); y += 36;
+  });
+  x.strokeStyle = "#e4ded0"; x.beginPath(); x.moveTo(P, y - 14); x.lineTo(W - P, y - 14); x.stroke(); y += 14;
+  const tl = (l, v, bold, col) => { font(bold ? "800" : "500", bold ? 26 : 18); x.fillStyle = col || "#17150f"; x.textAlign = "left"; x.fillText(l, P, y); x.textAlign = "right"; x.fillText(v, W - P, y); y += bold ? 42 : 30; };
+  if (b.totalMrp !== b.net) tl("Total MRP", inr(b.totalMrp));
+  if (b.itemDisc > 0) tl("Item discount", "-" + inr(b.itemDisc));
+  if (b.billDisc) tl("Extra discount", "-" + inr(b.billDisc));
+  if (b.round) tl("Round off", (b.round > 0 ? "+" : "") + inr(b.round));
+  y += 6; tl("NET AMOUNT", inr(b.net), true);
+  const saved = r2(b.totalMrp - b.net);
+  if (saved > 0) tl("🎉 You saved", inr(saved), false, "#1d7a46");
+  tl("Paid by", payLabel(b.pay), false, "#6f6a5e");
+  if (b.note) { font("500", 17); x.fillStyle = "#6f6a5e"; x.textAlign = "left"; wrap(x, "Note: " + b.note, W - 2 * P).forEach(l => { x.fillText(l, P, y); y += 24; }); y += 6; }
+  y += 6; x.textAlign = "center"; x.fillStyle = "#6f6a5e"; font("400", 15);
+  wrap(x, DB.settings.terms || "", W - 2 * P).forEach(l => { x.fillText(l, W / 2, y); y += 22; });
+  y += 14; x.fillStyle = "#b8872b"; font("800", 22);
+  wrap(x, DB.settings.slogan || "", W - 2 * P).forEach(l => { x.fillText(l, W / 2, y); y += 30; });
+  x.fillStyle = "#17150f"; font("600", 17); x.fillText("Thank you! Visit again 🙏", W / 2, y);
+  y += 30;
+  const c2 = document.createElement("canvas"); c2.width = W; c2.height = Math.min(y, c.height); c2.getContext("2d").drawImage(c, 0, 0); return c2;
+}
+function wrap(ctx, text, maxW) {
+  const out = []; let line = "";
+  String(text).split(/\s+/).filter(Boolean).forEach(w => {
+    while (ctx.measureText(w).width > maxW && w.length > 1) { let k = w.length - 1; while (k > 1 && ctx.measureText(w.slice(0, k)).width > maxW) k--; if (line) { out.push(line); line = ""; } out.push(w.slice(0, k)); w = w.slice(k); }
+    const t = line ? line + " " + w : w; if (ctx.measureText(t).width > maxW && line) { out.push(line); line = w; } else line = t; });
+  if (line) out.push(line); return out;
+}
+async function shareBillImage(b) {
+  const cv = billCanvas(b);
+  const blob = await new Promise(r => cv.toBlob(r, "image/png"));
+  const file = new File([blob], "HUNTER_Bill_" + b.no + ".png", { type: "image/png" });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file], text: "Bill " + b.no + " · " + inr(b.net) }); return; }
+    catch (e) { if (e && e.name === "AbortError") return; }
+  }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  toast("Bill photo downloaded — attach it in WhatsApp");
+}
+function printBill(b) {
+  $("printArea").innerHTML = "<pre style='white-space:pre-wrap;margin:0;font:inherit'>" + esc(billText(b, false)) + "</pre>";
+  window.print();
+}
+function showBill(b, fresh) {
+  $("dbTitle").textContent = (fresh ? "✅ Saved · " : "") + "Bill " + b.no;
+  $("dbText").textContent = billText(b, false);
+  const mob = b.customer && b.customer.mobile;
+  $("dbWaHint").textContent = mob ? "WhatsApp will open with this bill ready for +91 " + mob + " — just press Send." : "No mobile number on this bill — WhatsApp will ask you to choose the contact.";
+  const btns = $("dbBtns"); btns.innerHTML = "";
+  const mk = (label, cls, fn) => { const x = document.createElement("button"); x.className = "btn " + cls; x.textContent = label; x.onclick = fn; btns.appendChild(x); return x; };
+  if (b.status !== "cancelled") {
+    mk("WhatsApp bill", "wa", () => window.open(waLink(mob, billText(b, true)), "_blank"));
+    mk("Bill photo", "gold", () => shareBillImage(b));
+  }
+  mk("Print", "", () => printBill(b));
+  if (!fresh && b.status !== "cancelled") mk("Cancel bill", "danger", () => cancelBill(b.id));
+  mk(fresh ? "New bill" : "Close", "pri", () => { closeDlg("dlgBill"); if (fresh) $("itemSearch").focus(); });
+  openDlg("dlgBill");
+}
+async function cancelBill(id) {
+  const b = DB.bills.find(x => x.id === id); if (!b || b.status === "cancelled") return;
+  if (!(await needPin("Enter owner PIN to cancel bill " + b.no))) return;
+  if (!(await confirmDlg("Cancel bill " + b.no + "?", "Stock of its items will be added back. The bill stays in the list marked CANCELLED and is left out of sales.", "Cancel bill"))) return;
+  b.status = "cancelled"; b.cancelledAt = new Date().toISOString();
+  b.items.forEach(it => { if (it.pid) { const p = DB.products.find(p => p.id === it.pid); if (p) p.stock = (p.stock || 0) + it.qty; } });
+  persist(); closeDlg("dlgBill"); renderHistory(); toast("Bill " + b.no + " cancelled");
+}
+
+/* ---------------- HISTORY ---------------- */
+function inRange(iso, from, to) { const d = dkey(iso); return (!from || d >= from) && (!to || d <= to); }
+function renderHistory() {
+  const q = $("hSearch").value.trim().toLowerCase(), from = $("hFrom").value, to = $("hTo").value, st = $("hStore").value;
+  const list = DB.bills.filter(b => (!st || b.store === st) && inRange(b.date, from, to) && (!q || (b.no + " " + (b.customer.name || "") + " " + (b.customer.mobile || "") + " " + b.items.map(i => i.name).join(" ")).toLowerCase().includes(q)))
+    .sort((a, b) => b.date.localeCompare(a.date));
+  const shown = list.slice(0, 300);
+  $("hEmpty").style.display = list.length ? "none" : "block";
+  $("hRows").innerHTML = shown.map(b => `<tr>
+    <td><b>${esc(b.no)}</b> ${b.status === "cancelled" ? '<span class="tag c">CANCELLED</span>' : ""}</td>
+    <td class="small">${esc(fmtDT(b.date))}</td>
+    <td>${esc(b.customer.name || "—")}<div class="small muted">${esc(b.customer.mobile || "")}</div></td>
+    <td class="num">${b.qty}</td><td class="small">${esc(payLabel(b.pay))}</td>
+    <td class="num"><b>${inr(b.net)}</b></td>
+    <td><button class="btn sm" data-view="${esc(b.id)}">Open</button></td></tr>`).join("");
+  const ok = list.filter(b => b.status !== "cancelled");
+  $("hSummary").textContent = list.length + " bill(s)" + (list.length > 300 ? " (showing latest 300)" : "") + " · sales " + inr(ok.reduce((s, b) => s + b.net, 0)) + (list.length - ok.length ? " · " + (list.length - ok.length) + " cancelled" : "");
+}
+["hSearch", "hFrom", "hTo", "hStore"].forEach(id => $(id).addEventListener("input", renderHistory));
+$("hRows").addEventListener("click", e => { const b = e.target.closest("[data-view]"); if (!b) return; const bill = DB.bills.find(x => x.id === b.dataset.view); if (bill) showBill(bill, false); });
+
+/* ---------------- PRODUCTS ---------------- */
+function nextCode() {
+  let max = 1000;
+  DB.products.forEach(p => { const m = /^H(\d+)$/.exec(p.code || ""); if (m) max = Math.max(max, +m[1]); });
+  return "H" + (max + 1);
+}
+$("qCat").addEventListener("change", () => sizeListFor($("qCat").value));
+$("pCat").addEventListener("change", () => { sizeListFor($("pCat").value); if (!$("pName").value.trim()) $("pName").value = $("pCat").value; });
+$("pSize").addEventListener("focus", () => sizeListFor($("pCat").value));
+[["pSizeChips", "pSize"], ["qSizeChips", "qSize"]].forEach(([box, inp]) => {
+  $(box).addEventListener("click", e => { const c = e.target.closest("[data-sz]"); if (!c) return; $(inp).value = c.dataset.sz; $(box).querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === c)); });
+  $(inp).addEventListener("input", () => { const v = $(inp).value.trim(); $(box).querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x.dataset.sz === v)); });
+});
+$("qSize").addEventListener("focus", () => sizeListFor($("qCat").value));
+function resetProductForm() { ["pId", "pName", "pSize", "pCode", "pMrp", "pPrice", "pCost", "pStock"].forEach(id => $(id).value = ""); renderSizeChips("pSizeChips", "pSize", $("pCat").value); $("pName").focus(); }
+function saveProduct() {
+  const id = $("pId").value, name = $("pName").value.trim();
+  if (!name) { toast("Enter product name"); $("pName").focus(); return; }
+  const mrp = num($("pMrp").value), price = $("pPrice").value.trim() === "" ? mrp : num($("pPrice").value);
+  if (!(mrp > 0)) { toast("Enter MRP"); $("pMrp").focus(); return; }
+  if (!(price > 0)) { toast("Selling price must be more than ₹0"); $("pPrice").focus(); return; }
+  if (price > mrp) { toast("Selling price is more than MRP — please check"); $("pPrice").focus(); return; }
+  let code = $("pCode").value.trim() || nextCode();
+  const dup = DB.products.find(p => String(p.code).toLowerCase() === code.toLowerCase() && p.id !== id);
+  if (dup) { toast("Code " + code + " is already used by " + dup.name); $("pCode").focus(); return; }
+  const data = { name, cat: $("pCat").value, size: $("pSize").value.trim(), code, mrp: r2(mrp), price: r2(price), cost: r2(num($("pCost").value)), stock: Math.round(num($("pStock").value)) };
+  if (id) { const p = DB.products.find(p => p.id === id); if (p) Object.assign(p, data); }
+  else DB.products.push(Object.assign({ id: uid(), created: new Date().toISOString() }, data));
+  persist(); toast("Saved " + name + (data.size ? " (" + data.size + ")" : "") + " · code " + code);
+  // keep name/category/prices for next size: clear only size, code, stock, id
+  $("pId").value = ""; $("pSize").value = ""; $("pCode").value = ""; $("pStock").value = "";
+  $("pSize").focus();
+  renderProducts();
+}
+function renderProducts() {
+  renderSizeChips("pSizeChips", "pSize", $("pCat").value);
+  const q = $("pSearch").value.trim().toLowerCase(), cat = $("pFilterCat").value, fs = $("pFilterStock").value;
+  const list = DB.products.filter(p => (!cat || p.cat === cat) && (!fs || (fs === "low" ? p.stock > 0 && p.stock <= 2 : p.stock <= 0)) && (!q || q.split(/\s+/).every(w => (p.name + " " + p.code + " " + p.size + " " + p.cat).toLowerCase().includes(w))))
+    .sort((a, b) => a.name.localeCompare(b.name) || String(a.size).localeCompare(String(b.size), undefined, { numeric: true }));
+  $("pEmpty").style.display = list.length ? "none" : "block";
+  $("pRows").innerHTML = list.slice(0, 500).map(p => `<tr>
+    <td class="small">${esc(p.code)}</td><td><b>${esc(p.name)}</b></td><td class="small">${esc(p.cat)}</td><td>${esc(p.size)}</td>
+    <td class="num">${inr(p.mrp)}</td><td class="num">${inr(p.price)}</td>
+    <td class="num"><span class="tag ${p.stock <= 0 ? "c" : p.stock <= 2 ? "low" : "ok"}">${p.stock}</span></td>
+    <td style="white-space:nowrap"><button class="btn sm" data-edit="${esc(p.id)}">Edit</button> <button class="btn sm" data-stock="${esc(p.id)}">+ Stock</button> <button class="btn sm danger" data-pdel="${esc(p.id)}">✕</button></td></tr>`).join("");
+  const units = DB.products.reduce((s, p) => s + Math.max(0, p.stock), 0), val = DB.products.reduce((s, p) => s + Math.max(0, p.stock) * p.price, 0);
+  $("pSummary").textContent = DB.products.length + " products · " + units + " pcs in stock · stock value " + inr(val) + " (selling price)" + (list.length > 500 ? " · showing first 500" : "");
+}
+["pSearch", "pFilterCat", "pFilterStock"].forEach(id => $(id).addEventListener("input", renderProducts));
+$("pRows").addEventListener("click", async e => {
+  const ed = e.target.closest("[data-edit]"), sk = e.target.closest("[data-stock]"), dl = e.target.closest("[data-pdel]");
+  if (ed) { const p = DB.products.find(x => x.id === ed.dataset.edit); if (!p) return; $("pId").value = p.id; $("pName").value = p.name; $("pCat").value = p.cat; $("pSize").value = p.size; $("pCode").value = p.code; $("pMrp").value = p.mrp; $("pPrice").value = p.price; $("pCost").value = p.cost || ""; $("pStock").value = p.stock; sizeListFor(p.cat); window.scrollTo({ top: 0, behavior: "smooth" }); $("pName").focus(); }
+  if (sk) {
+    const p = DB.products.find(x => x.id === sk.dataset.stock); if (!p) return;
+    const v = prompt("Add how many pcs of " + p.name + (p.size ? " (" + p.size + ")" : "") + "?\n(use minus for damaged/removed, e.g. -1)", "1");
+    if (v === null) return; const n = Math.round(num(v)); if (!n) return;
+    p.stock = (p.stock || 0) + n; persist(); renderProducts(); toast(p.name + ": stock now " + p.stock);
+  }
+  if (dl) {
+    const p = DB.products.find(x => x.id === dl.dataset.pdel); if (!p) return;
+    if (!(await needPin("Enter owner PIN to delete a product"))) return;
+    if (!(await confirmDlg("Delete " + p.name + "?", "Old bills keep this item's name. This only removes it from the product list.", "Delete"))) return;
+    DB.products = DB.products.filter(x => x !== p); persist(); renderProducts(); toast("Deleted");
+  }
+});
+function csvCell(v) { v = String(v == null ? "" : v); if (/^[=+\-@]/.test(v)) v = "'" + v; return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+function downloadFile(name, text, type) {
+  const blob = new Blob([(type ? "" : "\ufeff") + text], { type: type || "text/csv;charset=utf-8" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+function exportProductsCSV() {
+  const rows = [["code", "name", "category", "size", "mrp", "price", "cost", "stock"]].concat(DB.products.map(p => [p.code, p.name, p.cat, p.size, p.mrp, p.price, p.cost || 0, p.stock]));
+  downloadFile("HUNTER_products_" + dkey(new Date()) + ".csv", rows.map(r => r.map(csvCell).join(",")).join("\n"));
+}
+function parseCSV(text) {
+  const rows = []; let row = [], cell = "", q = false;
+  text = text.replace(/^\ufeff/, "");
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (q) { if (ch === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += ch; }
+    else if (ch === '"') q = true;
+    else if (ch === ",") { row.push(cell); cell = ""; }
+    else if (ch === "\n" || ch === "\r") { if (ch === "\r" && text[i + 1] === "\n") i++; row.push(cell); rows.push(row); row = []; cell = ""; }
+    else cell += ch;
+  }
+  if (cell !== "" || row.length) { row.push(cell); rows.push(row); }
+  return rows.filter(r => r.some(c => c.trim() !== ""));
+}
+$("csvIn").addEventListener("change", async e => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  const rows = parseCSV(await f.text()); if (rows.length < 2) { toast("CSV is empty"); return; }
+  const h = rows[0].map(x => x.trim().toLowerCase());
+  const ix = k => h.indexOf(k);
+  if (ix("name") < 0 || ix("mrp") < 0) { alert("CSV needs at least columns: name, mrp\nOptional: code, category, size, price, cost, stock"); return; }
+  let added = 0, updated = 0;
+  rows.slice(1).forEach(r => {
+    const g = k => ix(k) >= 0 ? String(r[ix(k)] || "").replace(/^'/, "").trim() : "";
+    const name = g("name"), mrp = num(g("mrp")); if (!name || !(mrp > 0)) return;
+    const code = g("code"), ex = code ? findProductByCode(code) : null;
+    const has = k => ix(k) >= 0 && g(k) !== "";
+    if (ex) {
+      ex.name = name; ex.mrp = r2(mrp);
+      if (has("category")) ex.cat = g("category");
+      if (has("size")) ex.size = g("size");
+      if (has("price")) ex.price = r2(num(g("price")));
+      if (ex.price > ex.mrp || !(ex.price > 0)) ex.price = ex.mrp;
+      if (has("cost")) ex.cost = r2(num(g("cost")));
+      if (has("stock")) ex.stock = Math.round(num(g("stock")));
+      updated++;
+    } else {
+      let price = has("price") ? r2(num(g("price"))) : r2(mrp); if (price > mrp || !(price > 0)) price = r2(mrp);
+      DB.products.push({ id: uid(), code: code || nextCode(), created: new Date().toISOString(), name, cat: g("category") || "Other", size: g("size"), mrp: r2(mrp), price, cost: r2(num(g("cost"))), stock: Math.round(num(g("stock"))) }); added++;
+    }
+  });
+  persist(); renderProducts(); toast("Imported: " + added + " new, " + updated + " updated");
+});
+
+/* ---------------- CUSTOMERS ---------------- */
+function renderCustomers() {
+  const q = $("cuSearch").value.trim().toLowerCase(), sort = $("cuSort").value;
+  let list = [...customerIndex().values()].filter(c => !q || (c.name + " " + c.mobile).toLowerCase().includes(q));
+  list.sort((a, b) => sort === "recent" ? String(b.last).localeCompare(String(a.last)) : sort === "visits" ? b.visits - a.visits : b.spent - a.spent);
+  $("cuEmpty").style.display = list.length ? "none" : "block";
+  $("cuRows").innerHTML = list.slice(0, 500).map(c => `<tr><td><b>${esc(c.name || "—")}</b></td><td>${esc(c.mobile)}</td><td class="small">${c.dob ? esc(dobLabel(c)) + ` <button class="btn sm" data-bedit="${esc(c.mobile)}">Edit</button>` : `<button class="btn sm" data-bedit="${esc(c.mobile)}">+ Add</button>`}</td><td class="num">${c.visits}</td><td class="num">${inr(c.spent)}</td><td class="small">${c.last ? esc(fmtD(c.last)) : "—"}</td>
+    <td><a class="btn sm wa" style="text-decoration:none;display:inline-block" target="_blank" rel="noopener" href="${esc(waLink(c.mobile, "Kem cho" + (c.name ? " " + c.name.split(" ")[0] : "") + "! 🙏 " + (DB.settings.shop || "HUNTER") + " ma navo stock aavi gayo che. Jarur padharjo! " + (DB.settings.slogan || "")))}">WhatsApp</a></td></tr>`).join("");
+  $("cuSummary").textContent = list.length + " customer(s)";
+  updateContactInfo();
+}
+["cuSearch", "cuSort"].forEach(id => $(id).addEventListener("input", renderCustomers));
+/* ---------- Google Contacts export ---------- */
+function contactRows(scope) {
+  const sent = DB.settings.contactSent || {};
+  const list = [...customerIndex().values()].filter(c => cleanMobile(c.mobile).length === 10);
+  const sig = c => [c.name || "", c.dob || "", c.year || ""].join("|");
+  return list.map(c => ({ c, sig: sig(c) })).filter(x => scope === "all" || sent[x.c.mobile] !== x.sig);
+}
+function gBirthday(c) { if (!c.dob) return ""; return (c.year ? c.year : "-") + "-" + c.dob; } // YYYY-MM-DD, or --MM-DD when the year is unknown (Google's own format)
+function contactName(c, mode) {
+  const nm = String(c.name || "").trim() || ("Customer " + c.mobile.slice(-4));
+  return mode === "tag" ? nm + " HUNTER" : nm;
+}
+function contactNote(c) {
+  const parts = ["HUNTER customer"];
+  if (c.visits) parts.push(c.visits + " visit(s)", "spent " + inr(c.spent).replace("₹", "Rs "));
+  if (c.first) parts.push("since " + fmtD(c.first));
+  return parts.join(" · ");
+}
+function vcfEsc(v) { return String(v).replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/([,;])/g, "\\$1"); }
+function exportGoogleContacts(kind) {
+  const scope = $("gcScope").value, mode = $("gcName").value;
+  const rows = contactRows(scope);
+  if (!rows.length) { toast(scope === "all" ? "No customers with a mobile number yet" : "No new or changed customers since last time ✓"); return; }
+  const now = new Date(), stamp = dkey(now);
+  if (kind === "vcf") {
+    const out = rows.map(({ c }) => {
+      const full = contactName(c, mode), sp = full.split(" "), first = sp.shift(), last = sp.join(" ");
+      const L = ["BEGIN:VCARD", "VERSION:3.0", "N:" + vcfEsc(last) + ";" + vcfEsc(first) + ";;;", "FN:" + vcfEsc(full), "TEL;TYPE=CELL:+91" + c.mobile];
+      if (c.dob) L.push("BDAY:" + (c.year ? c.year + "-" + c.dob : "--" + c.dob.replace("-", "")));
+      L.push("NOTE:" + vcfEsc(contactNote(c)), "CATEGORIES:HUNTER Customers", "END:VCARD");
+      return L.join("\r\n");
+    }).join("\r\n") + "\r\n";
+    downloadFile("HUNTER_contacts_" + stamp + ".vcf", out, "text/vcard;charset=utf-8");
+  } else {
+    const head = ["First Name", "Middle Name", "Last Name", "Birthday", "Notes", "Labels", "Phone 1 - Label", "Phone 1 - Value"];
+    const body = rows.map(({ c }) => {
+      const full = contactName(c, mode), sp = full.split(" "), first = sp.shift(), last = sp.join(" ");
+      return [first, "", last, gBirthday(c), contactNote(c), "* myContacts ::: HUNTER Customers", "Mobile", "+91 " + c.mobile.slice(0, 5) + " " + c.mobile.slice(5)];
+    });
+    downloadFile("HUNTER_google_contacts_" + stamp + ".csv", [head].concat(body).map(r => r.map(gcsvCell).join(",")).join("\n"), "text/csv;charset=utf-8");
+  }
+  rows.forEach(({ c, sig }) => { DB.settings.contactSent[c.mobile] = sig; });
+  DB.settings.lastContactExport = now.toISOString();
+  persist(); updateContactInfo();
+  toast("📇 " + rows.length + " contact(s) in the file — now import it into each Google account");
+}
+// like csvCell but never adds a leading ' (Google would keep it in names and numbers like +91)
+function gcsvCell(v) { v = String(v == null ? "" : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+function updateContactInfo() {
+  if (!$("gcInfo")) return;
+  const all = contactRows("all").length, fresh = contactRows("new").length, withB = [...customerIndex().values()].filter(c => c.dob && cleanMobile(c.mobile).length === 10).length;
+  $("gcInfo").textContent = all + " customer(s) with mobile · " + withB + " with birthday · " + fresh + " new/changed since last file" + (DB.settings.lastContactExport ? " (last file " + fmtDT(DB.settings.lastContactExport) + ")" : " (no file made yet)");
+}
+
+function exportCustomersCSV() {
+  const rows = [["name", "mobile", "birthday", "visits", "spent", "first_visit", "last_visit"]].concat([...customerIndex().values()].map(c => [c.name, c.mobile, c.dob ? dobLabel(c) : "", c.visits, c.spent, c.first ? fmtD(c.first) : "", c.last ? fmtD(c.last) : ""]));
+  downloadFile("HUNTER_customers_" + dkey(new Date()) + ".csv", rows.map(r => r.map(csvCell).join(",")).join("\n"));
+}
+
+/* ---------------- REPORTS ---------------- */
+function setRange(r) {
+  const t = new Date(), d = n => { const x = new Date(t); x.setDate(x.getDate() + n); return dkey(x); };
+  document.querySelectorAll("#rRange .chip").forEach(c => c.classList.toggle("on", c.dataset.r === r));
+  if (r === "today") { $("rFrom").value = d(0); $("rTo").value = d(0); }
+  if (r === "yday") { $("rFrom").value = d(-1); $("rTo").value = d(-1); }
+  if (r === "week") { $("rFrom").value = d(-6); $("rTo").value = d(0); }
+  if (r === "month") { $("rFrom").value = dkey(new Date(t.getFullYear(), t.getMonth(), 1)); $("rTo").value = d(0); }
+  renderReports();
+}
+$("rRange").addEventListener("click", e => { const c = e.target.closest("[data-r]"); if (c) setRange(c.dataset.r); });
+["rFrom", "rTo"].forEach(id => $(id).addEventListener("input", () => { document.querySelectorAll("#rRange .chip").forEach(c => c.classList.toggle("on", c.dataset.r === "custom")); renderReports(); }));
+$("rStore").addEventListener("input", renderReports);
+function reportData() {
+  const from = $("rFrom").value, to = $("rTo").value, st = $("rStore").value;
+  const all = DB.bills.filter(b => (!st || b.store === st) && inRange(b.date, from, to));
+  const bills = all.filter(b => b.status !== "cancelled");
+  const R = { from, to, st, count: bills.length, cancelled: all.length - bills.length, sales: 0, qty: 0, mrp: 0, disc: 0, cost: 0, costKnown: true, pay: { Cash: 0, UPI: 0, Card: 0 }, items: new Map(), cats: new Map(), staff: new Map(), customers: new Set() };
+  bills.forEach(b => {
+    R.sales += b.net; R.qty += b.qty; R.mrp += b.totalMrp;
+    R.pay.Cash += b.pay.cash || 0; R.pay.UPI += b.pay.upi || 0; R.pay.Card += b.pay.card || 0;
+    if (b.customer.mobile) R.customers.add(b.customer.mobile);
+    const sf = R.staff.get(b.staff || "—") || { n: 0, s: 0 }; sf.n++; sf.s += b.net; R.staff.set(b.staff || "—", sf);
+    const gross = b.items.reduce((s, i) => s + i.amt, 0) || 1;
+    b.items.forEach(i => {
+      const share = i.amt / gross * b.net; // amount after bill discount & round-off
+      const k = i.name + (i.size ? " (" + i.size + ")" : "");
+      const it = R.items.get(k) || { q: 0, s: 0 }; it.q += i.qty; it.s += share; R.items.set(k, it);
+      const c = R.cats.get(i.cat || "Other") || { q: 0, s: 0 }; c.q += i.qty; c.s += share; R.cats.set(i.cat || "Other", c);
+      if (i.cost) R.cost += i.cost * i.qty; else R.costKnown = false;
+    });
+  });
+  R.disc = r2(R.mrp - R.sales);
+  return R;
+}
+function renderReports() {
+  if (!$("rFrom").value && !$("rTo").value) { setRange("today"); return; }
+  const R = reportData();
+  const stat = (l, v) => `<div class="stat"><span>${esc(l)}</span><b>${esc(v)}</b></div>`;
+  $("rStats").innerHTML = stat("Sales", inr(R.sales)) + stat("Bills", R.count) + stat("Pcs sold", R.qty) + stat("Avg bill", inr(R.count ? R.sales / R.count : 0)) + stat("Discount given", inr(R.disc)) + stat("Customers", R.customers.size)
+    + (R.costKnown && R.count ? stat("Profit (approx)", inr(R.sales - R.cost)) : "") + (R.cancelled ? stat("Cancelled bills", R.cancelled) : "");
+  const top = [...R.items.entries()].sort((a, b) => b[1].s - a[1].s).slice(0, 15);
+  $("rTop").innerHTML = top.length ? top.map(([k, v]) => `<tr><td>${esc(k)}</td><td class="num">${v.q}</td><td class="num">${inr(v.s)}</td></tr>`).join("") : `<tr><td colspan="3" class="muted">No sales in this period</td></tr>`;
+  $("rPay").innerHTML = Object.entries(R.pay).map(([k, v]) => `<tr><td>${k}</td><td class="num"><b>${inr(v)}</b></td></tr>`).join("");
+  $("rCat").innerHTML = [...R.cats.entries()].sort((a, b) => b[1].s - a[1].s).map(([k, v]) => `<tr><td>${esc(k)}</td><td class="num">${v.q} pcs</td><td class="num">${inr(v.s)}</td></tr>`).join("") || `<tr><td class="muted">—</td></tr>`;
+  $("rStaff").innerHTML = [...R.staff.entries()].sort((a, b) => b[1].s - a[1].s).map(([k, v]) => `<tr><td>${esc(k)}</td><td class="num">${v.n} bills</td><td class="num">${inr(v.s)}</td></tr>`).join("") || `<tr><td class="muted">—</td></tr>`;
+}
+function shareReport() {
+  const R = reportData();
+  const per = R.from === R.to ? fmtD(R.from) : fmtD(R.from) + " to " + fmtD(R.to);
+  const L = ["*" + (DB.settings.shop || "HUNTER") + " sales report*", (R.st ? storeName(R.st) : "Both stores") + " · " + per, "",
+    "Sales: *" + inr(R.sales) + "*", "Bills: " + R.count + (R.cancelled ? " (+" + R.cancelled + " cancelled)" : ""), "Pcs sold: " + R.qty, "Avg bill: " + inr(R.count ? R.sales / R.count : 0), "Discount given: " + inr(R.disc), "",
+    "Cash: " + inr(R.pay.Cash), "UPI: " + inr(R.pay.UPI), "Card: " + inr(R.pay.Card)];
+  const top = [...R.items.entries()].sort((a, b) => b[1].s - a[1].s).slice(0, 5);
+  if (top.length) { L.push("", "Top items:"); top.forEach(([k, v], i) => L.push((i + 1) + ". " + k + " × " + v.q + " = " + inr(v.s))); }
+  window.open("https://wa.me/?text=" + encodeURIComponent(L.join("\n")), "_blank");
+}
+function exportBillsCSV() {
+  const R = reportData();
+  const list = DB.bills.filter(b => (!R.st || b.store === R.st) && inRange(b.date, R.from, R.to)).sort((a, b) => a.date.localeCompare(b.date));
+  const rows = [["bill_no", "date", "time", "store", "status", "customer", "mobile", "salesman", "item", "size", "category", "qty", "mrp", "rate", "item_disc", "item_amount", "bill_total_mrp", "bill_extra_disc", "round_off", "bill_net", "pay_mode", "cash", "upi", "card"]];
+  list.forEach(b => b.items.forEach((i, n) => rows.push([b.no, fmtD(b.date), fmtDT(b.date).split(" ").slice(1).join(" "), storeName(b.store), b.status, b.customer.name, b.customer.mobile, b.staff, i.name, i.size, i.cat, i.qty, i.mrp, i.rate, i.disc, i.amt,
+    n ? "" : b.totalMrp, n ? "" : b.billDisc, n ? "" : b.round, n ? "" : b.net, n ? "" : b.pay.mode, n ? "" : b.pay.cash, n ? "" : b.pay.upi, n ? "" : b.pay.card])));
+  downloadFile("HUNTER_bills_" + (R.from || "all") + "_to_" + (R.to || "all") + ".csv", rows.map(r => r.map(csvCell).join(",")).join("\n"));
+}
+
+/* ---------------- SETTINGS ---------------- */
+let settingsUnlocked = false;
+async function fillSettings() {
+  const S = DB.settings;
+  $("sStore").innerHTML = Object.keys(S.stores).map(k => `<option value="${esc(k)}">${esc(S.stores[k].name)} (${esc(k)})</option>`).join(""); $("sStore").value = S.store;
+  $("sShop").value = S.shop; $("sTag").value = S.tagline; $("sTerms").value = S.terms; $("sSlogan").value = S.slogan; $("sWish").value = S.wish;
+  $("sStaff").value = S.staff.join(", "); $("sCats").value = S.cats.join(", "); $("sPin").value = "";
+  $("pinState").textContent = S.pin ? "🔒 PIN is set. Type a new PIN to change it, or type none to remove it." : "No PIN set.";
+  $("sStoresBox").innerHTML = Object.keys(S.stores).map(k => `<div class="row" style="margin-top:10px">
+    <div><label>${esc(k)} store name</label><input data-st="${esc(k)}" data-f="name" value="${esc(S.stores[k].name)}"></div>
+    <div style="flex:2 1 260px"><label>Address</label><input data-st="${esc(k)}" data-f="addr" value="${esc(S.stores[k].addr)}"></div>
+    <div><label>Phone</label><input data-st="${esc(k)}" data-f="phone" value="${esc(S.stores[k].phone)}"></div></div>`).join("");
+  $("sNoBox").innerHTML = Object.keys(S.stores).map(k => `<div><label>Next ${esc(k)} bill no.</label><input data-no="${esc(k)}" inputmode="numeric" value="${S.nextNo[k] || 1}"></div>`).join("");
+  $("dataInfo").textContent = DB.bills.length + " bills, " + DB.products.length + " products saved on this device · " + Math.round((localStorage.getItem(KEY) || "").length / 1024) + " KB used" + (S.lastBackup ? " · last backup " + fmtDT(S.lastBackup) : " · no backup yet");
+}
+$("sStore").addEventListener("change", async () => {
+  if (!(await needPin("Enter owner PIN to change this counter's store"))) { $("sStore").value = DB.settings.store; return; }
+  DB.settings.store = $("sStore").value; persist(); refreshHeader(); toast("This counter is now " + storeName(DB.settings.store));
+});
+async function saveSettings() {
+  if (!(await needPin("Enter owner PIN to save settings"))) return;
+  const pinNew = $("sPin").value.trim();
+  if (pinNew && pinNew.toLowerCase() !== "none" && !/^\d{4,6}$/.test(pinNew)) { toast("PIN must be 4 to 6 digits — nothing saved"); $("sPin").focus(); return; }
+  const S = DB.settings;
+  S.shop = $("sShop").value.trim() || "HUNTER"; S.tagline = $("sTag").value.trim(); S.terms = $("sTerms").value.trim(); S.slogan = $("sSlogan").value.trim(); S.wish = $("sWish").value.trim() || DEFAULTS().settings.wish;
+  const staff = $("sStaff").value.split(",").map(s => s.trim()).filter(Boolean); S.staff = staff.length ? [...new Set(staff)] : ["Owner"];
+  const cats = $("sCats").value.split(",").map(s => s.trim()).filter(Boolean); S.cats = cats.length ? [...new Set(cats)] : ["Other"];
+  document.querySelectorAll("#sStoresBox input").forEach(i => { S.stores[i.dataset.st][i.dataset.f] = i.value.trim(); });
+  let noErr = "";
+  document.querySelectorAll("#sNoBox input").forEach(i => {
+    const k = i.dataset.no, v = Math.round(num(i.value));
+    const used = DB.bills.filter(b => b.store === k).map(b => +b.no.split("-")[1] || 0);
+    const maxUsed = used.length ? Math.max(...used) : 0;
+    if (v < 1) return;
+    if (v <= maxUsed) { noErr = k + " bill numbers up to " + maxUsed + " are already used — next must be " + (maxUsed + 1) + " or more."; return; }
+    S.nextNo[k] = v;
+  });
+  const pin = $("sPin").value.trim();
+  if (pin) {
+    if (pin.toLowerCase() === "none") S.pin = "";
+    else if (/^\d{4,6}$/.test(pin)) S.pin = pin;
+    else { toast("PIN must be 4 to 6 digits"); return; }
+  }
+  persist(); refreshHeader(); fillSettings();
+  toast(noErr ? "Saved. ⚠️ " + noErr : "Settings saved");
+}
+
+/* ---------------- BACKUP ---------------- */
+function exportBackup() {
+  DB.settings.lastBackup = new Date().toISOString();
+  persist();
+  const data = JSON.stringify({ app: "HUNTER Billing", version: 1, exported: DB.settings.lastBackup, store: DB.settings.store, data: DB });
+  const now = new Date();
+  downloadFile("HUNTER_backup_" + DB.settings.store + "_" + dkey(now) + "_" + pad(now.getHours(), 2) + pad(now.getMinutes(), 2) + ".json", data, "application/json");
+  checkBackupBanner(); toast("Backup downloaded — send it to yourself on WhatsApp/Drive");
+}
+function readBackup(file) {
+  return file.text().then(t => { const j = JSON.parse(t); const d = j && j.data; if (!d || !Array.isArray(d.bills) || !d.settings) throw new Error("Not a HUNTER backup file"); return d; });
+}
+$("restoreIn").addEventListener("change", async e => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  let d; try { d = await readBackup(f); } catch (err) { alert("Cannot read this file: " + err.message); return; }
+  if (!(await needPin("Enter owner PIN to restore a backup"))) return;
+  if (!(await confirmDlg("Restore backup?", "This REPLACES everything on this device with the backup (" + d.bills.length + " bills, " + d.products.length + " products). Take a backup of the current data first if unsure.", "Restore"))) return;
+  const keepStore = DB.settings.store;
+  localStorage.setItem(KEY, JSON.stringify(d)); load(); DB.settings.store = keepStore in DB.settings.stores ? keepStore : DB.settings.store;
+  persist(); refreshHeader(); fillSettings(); toast("Backup restored");
+});
+$("mergeIn").addEventListener("change", async e => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  let d; try { d = await readBackup(f); } catch (err) { alert("Cannot read this file: " + err.message); return; }
+  const byId = new Map(DB.bills.map(b => [b.id, b])); let added = 0, cancelled = 0, clash = 0;
+  const nos = new Set(DB.bills.map(b => b.no));
+  d.bills.map(normBill).filter(Boolean).forEach(b => {
+    const ex = byId.get(b.id);
+    if (ex) { if (b.status === "cancelled" && ex.status !== "cancelled") { ex.status = "cancelled"; ex.cancelledAt = b.cancelledAt || new Date().toISOString(); ex.items.forEach(it => { if (it.pid) { const p = DB.products.find(p => p.id === it.pid); if (p) p.stock = (p.stock || 0) + it.qty; } }); cancelled++; } return; }
+    if (nos.has(b.no)) clash++;
+    DB.bills.push(b); byId.set(b.id, b); nos.add(b.no); added++;
+  });
+  // keep numbering safe for every store
+  Object.keys(DB.settings.stores).forEach(k => { const used = DB.bills.filter(b => b.store === k).map(b => +String(b.no).split("-")[1] || 0); const mx = used.length ? Math.max(...used) : 0; if ((DB.settings.nextNo[k] || 1) <= mx) DB.settings.nextNo[k] = mx + 1; });
+  let bAdded = 0;
+  const inC = normCusts(d.custs);
+  Object.keys(inC).forEach(m => { const v = inC[m], mine = DB.custs[m];
+    if (!mine) { DB.custs[m] = v; if (v.dob) bAdded++; }
+    else { if (!mine.name && v.name) mine.name = v.name; if (!mine.dob && v.dob && !(mine.dobDeleted && mine.dobDeleted > (v.updated || ""))) { mine.dob = v.dob; mine.year = v.year; bAdded++; } } });
+  persist(); refreshHeader(); fillSettings(); checkBdayBanner(); toast((bAdded ? bAdded + " birthday(s) + " : "") + "Merged " + added + " bill(s)" + (cancelled ? ", " + cancelled + " cancellation(s)" : "") + " from the other backup");
+  if (clash) alert("⚠️ " + clash + " merged bill(s) have the same bill number as a bill already here. This happens when two counters are set to the same store. Set each counter to its own store in Settings.");
+});
+
+/* ---------------- keys ---------------- */
+document.addEventListener("keydown", e => {
+  if (e.key === "F2") { e.preventDefault(); show("bill"); $("itemSearch").focus(); }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") { e.preventDefault(); if ($("v-bill").classList.contains("on") && !document.querySelector("dialog[open]")) saveBill(); }
+});
+window.addEventListener("beforeunload", e => { if (cart.length) { e.preventDefault(); e.returnValue = ""; } });
+
+/* ---------------- init ---------------- */
+fillDobSelects("cDobD", "cDobM"); fillDobSelects("bDobD", "bDobM");
+$("bFilterM").innerHTML = '<option value="">All months</option>' + MONTHS.map((n, i) => `<option value="${i + 1}">${n}</option>`).join("");
+load();
+if (!localStorage.getItem(KEY) || load.damaged) persist();
+(function checkOpenedOk() {
+  let msg = "";
+  try { localStorage.setItem(KEY + "_t", "1"); localStorage.removeItem(KEY + "_t"); } catch (e) { msg = "This browser is not allowing the app to save data. Open the file in Google Chrome."; }
+  if (!msg && location.protocol === "content:") msg = "Close this. Open Chrome, type file:///sdcard/Download/ in the address bar and tap HUNTER_Billing.html. Always open it that way so all bills stay saved.";
+  if (msg) { $("openMsg").textContent = msg; $("openBanner").classList.add("show"); }
+})();
+refreshHeader(); renderCart(); checkBdayBanner(); sizeListFor($("pCat").value); setInterval(() => { checkBdayBanner(); checkBackupBanner(); }, 10 * 60 * 1000); setTimeout(() => $("itemSearch").focus(), 100);
+
+function resetCats() {
+  const mine = $("sCats").value.split(",").map(s => s.trim()).filter(c => c && !ALL_CATS.includes(c));
+  $("sCats").value = ALL_CATS.concat(mine).join(", ");
+  toast("Full list added — press Save settings");
+}
+window.App = { resetCats, exportGoogleContacts, saveBirthday, resetBirthdayForm, exportBirthdaysCSV, goBirthdays, saveBill, clearBill, quickItemDlg, addQuick, closeDlg, saveProduct, resetProductForm, exportProductsCSV, exportCustomersCSV, exportBillsCSV, shareReport, saveSettings, exportBackup, pinOk, pinCancel };
+})();
+</script>
+</body>
+</html>
