@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#111111">
 <title>HUNTER Billing</title>
 <style>
@@ -22,6 +22,7 @@ header.top{background:var(--dark);color:#fff;display:flex;align-items:center;gap
 .storepill{background:#2a2722;border:1px solid #4a443a;color:#f1e6cc;border-radius:999px;padding:5px 12px;font-size:13px;white-space:nowrap}
 nav.tabs{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
 nav.tabs button{background:transparent;border:0;color:#cfc8b8;padding:8px 12px;border-radius:8px;font-weight:600;font-size:14px}
+input,select,textarea{font-size:16px}
 nav.tabs button.on{background:var(--gold);color:#16130c}
 main{max-width:1280px;margin:0 auto;padding:16px}
 .view{display:none}.view.on{display:block}
@@ -42,7 +43,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold2);border-co
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .grid2{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:14px}
 .grid2>*{min-width:0}
-@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}nav.tabs{width:100%;margin-left:0}header.top{flex-wrap:wrap}}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}nav.tabs{width:100%;margin-left:0;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}nav.tabs::-webkit-scrollbar{display:none}nav.tabs button{flex:0 0 auto;white-space:nowrap}header.top{flex-wrap:wrap;padding:6px 10px;gap:6px 10px}}
 table{width:100%;border-collapse:collapse}
 th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
 th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;font-weight:700}
@@ -103,11 +104,25 @@ dialog::backdrop{background:rgba(10,8,5,.55)}
 }
 #printArea{display:none}
 @media print{
-  body *{visibility:hidden}
-  #printArea,#printArea *{visibility:visible}
-  #printArea{display:block;position:absolute;left:0;top:0;width:72mm;font-family:"Courier New",monospace;font-size:11px;color:#000}
-  @page{size:80mm auto;margin:3mm}
+  html,body{background:#fff!important;margin:0!important;padding:0!important}
+  body>*:not(#printArea){display:none!important}
+  #printArea{display:block;position:static;width:72mm;font-family:"Courier New",monospace;font-size:11px;color:#000}
+  #printArea.labels{width:auto;font-family:Arial,Helvetica,sans-serif}
 }
+.lblsheet{display:grid;gap:0}
+.lbl{box-sizing:border-box;overflow:hidden;text-align:center;color:#000;background:#fff;break-inside:avoid;page-break-inside:avoid;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.lbl .ln{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.lbl svg{display:block;width:100%;height:100%}
+.lbl .lc{font-family:"Courier New",monospace;letter-spacing:1px}
+.bulk td{padding:4px 3px}.bulk input,.bulk select{min-height:38px;padding:6px 8px}
+.bulk .w-n{min-width:150px}.bulk .w-s{width:80px}.bulk .w-m{width:90px}.bulk .w-q{width:70px}
+#scanBox{position:relative;background:#000;border-radius:10px;overflow:hidden;aspect-ratio:4/3}
+#scanBox video{width:100%;height:100%;object-fit:cover;display:block}
+#scanBox .aim{position:absolute;left:10%;right:10%;top:38%;height:24%;border:3px solid #e8c478;border-radius:8px;box-shadow:0 0 0 999px rgba(0,0,0,.35)}
+.pmsz{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:8px}
+.pmsz div{background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:6px 8px}
+.pmsz label{margin:0}
+.pmsz input{min-height:36px;padding:6px 8px}
 </style>
 </head>
 <body>
@@ -163,7 +178,7 @@ dialog::backdrop{background:rgba(10,8,5,.55)}
               <input id="itemSearch" placeholder="Type shirt, jeans, code… then Enter" autocomplete="off">
               <div class="sugg" id="sugg"></div>
             </div>
-            <div style="flex:0 0 auto"><button class="btn" onclick="App.quickItemDlg()">+ Quick item</button></div>
+            <div style="flex:0 0 auto;display:flex;gap:8px"><button class="btn" onclick="App.scanFor('bill')">📷 Scan</button><button class="btn" onclick="App.quickItemDlg()">+ Quick item</button></div>
           </div>
           <div class="tblwrap" style="margin-top:12px">
             <table class="items">
@@ -247,19 +262,52 @@ dialog::backdrop{background:rgba(10,8,5,.55)}
         <div><label>Size</label><input id="pSize" placeholder="M / 32 / 9" list="sizeList" autocomplete="off"></div>
         <div><label>Code / barcode</label><input id="pCode" placeholder="auto if empty"></div>
       </div>
-      <div style="margin-top:8px"><label>Tap a size</label><div class="chips" id="pSizeChips"></div></div>
+      <div style="margin-top:8px"><label id="pSizeLbl">Tap a size</label><div class="chips" id="pSizeChips"></div></div>
+      <label style="display:flex;align-items:center;gap:8px;margin-top:10px;text-transform:none;font-size:14px;color:var(--ink);cursor:pointer"><input type="checkbox" id="pMulti" style="width:22px;min-height:22px;flex:0 0 auto"> <span>Add <b>many sizes at once</b> (tap all sizes, then type stock for each)</span></label>
+      <div id="pMultiBox" style="display:none"><div class="pmsz" id="pMultiGrid"></div><div class="small muted" id="pMultiMsg" style="margin-top:6px">Tap the sizes above.</div></div>
       <div class="row" style="margin-top:10px">
         <div><label>MRP ₹</label><input id="pMrp" inputmode="decimal"></div>
         <div><label>Selling price ₹</label><input id="pPrice" inputmode="decimal" placeholder="= MRP if empty"></div>
         <div><label>Purchase price ₹ (optional)</label><input id="pCost" inputmode="decimal" placeholder="for profit report"></div>
-        <div><label>Stock (pcs)</label><input id="pStock" inputmode="numeric" placeholder="0"></div>
+        <div id="pStockWrap"><label>Stock (pcs)</label><input id="pStock" inputmode="numeric" placeholder="0"></div>
       </div>
       <div class="row" style="margin-top:12px">
         <button class="btn pri" style="flex:0 0 auto" onclick="App.saveProduct()">Save product</button>
         <button class="btn" style="flex:0 0 auto" onclick="App.resetProductForm()">New</button>
-        <span class="small muted" style="flex:1 1 200px">Tip: same design in many sizes? Save once per size (e.g. Shirt M, Shirt L).</span>
+        <span class="small muted" style="flex:1 1 200px">Tip: same design in many sizes? Tick “many sizes at once”.</span>
       </div>
       <datalist id="sizeList"><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option><option>3XL</option><option>28</option><option>30</option><option>32</option><option>34</option><option>36</option><option>38</option><option>40</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>Free</option></datalist>
+    </div>
+    <div class="card">
+      <h2>➕ Add many products together</h2>
+      <div class="small muted" style="margin-bottom:8px">One row = one product (one size). Empty rows are skipped. Selling price empty = MRP.</div>
+      <div class="tblwrap"><table class="bulk"><thead><tr><th>Product name</th><th>Category</th><th>Size</th><th class="num">MRP ₹</th><th class="num">Sell ₹</th><th class="num">Stock</th><th></th></tr></thead><tbody id="bulkRows"></tbody></table></div>
+      <div class="row" style="margin-top:10px">
+        <button class="btn" style="flex:0 0 auto" onclick="App.bulkAddRow()">+ Row</button>
+        <button class="btn pri" style="flex:0 0 auto" onclick="App.bulkSave()">Save all</button>
+        <span class="small muted" style="flex:1 1 200px" id="bulkMsg"></span>
+      </div>
+    </div>
+    <div class="card">
+      <h2>📦 Stock in (new stock arrived)</h2>
+      <div class="small muted" style="margin-bottom:8px">Scan the barcode (camera or scanner) or type the code, enter how many pieces came, press Add. Use minus for damaged/returned to supplier.</div>
+      <div class="row">
+        <div class="rel" style="flex:2 1 200px"><label>Code / barcode / name</label><input id="siCode" placeholder="Scan or type code" autocomplete="off"><div class="sugg" id="siSugg"></div></div>
+        <div style="flex:0 1 110px"><label>Pieces</label><input id="siQty" inputmode="numeric" value="1"></div>
+        <div style="flex:0 0 auto;display:flex;gap:8px"><button class="btn" onclick="App.scanFor('stock')">📷 Scan</button><button class="btn pri" onclick="App.stockIn()">Add stock</button></div>
+      </div>
+      <div class="small" id="siMsg" style="margin-top:8px"></div>
+    </div>
+    <div class="card">
+      <h2>🏷 Barcode labels</h2>
+      <div class="small muted" style="margin-bottom:8px">Prints a sticker for each product with its barcode, name, size and MRP. Use the search and filters below to choose which products. On iPhone choose AirPrint or “Save to Files” as PDF.</div>
+      <div class="row">
+        <div><label>How many of each</label><select id="lbQty"><option value="stock">One per piece in stock</option><option value="1">1 of each</option><option value="2">2 of each</option><option value="5">5 of each</option></select></div>
+        <div><label>Paper</label><select id="lbPaper"><option value="a4">A4 sheet (3 × 10 stickers)</option><option value="a4-40">A4 sheet (4 × 10 stickers)</option><option value="roll50">Label printer 50 × 25 mm</option><option value="roll38">Label printer 38 × 25 mm</option></select></div>
+        <div><label>Show price</label><select id="lbPrice"><option value="mrp">MRP</option><option value="both">MRP + selling price</option><option value="none">No price</option></select></div>
+        <div style="flex:0 0 auto"><button class="btn gold" onclick="App.printLabels()">🖨 Print labels for list below</button></div>
+      </div>
+      <div class="small muted" id="lbMsg" style="margin-top:8px"></div>
     </div>
     <div class="card">
       <div class="row">
@@ -462,6 +510,21 @@ dialog::backdrop{background:rgba(10,8,5,.55)}
   <div class="dlgbtns" id="dbBtns"></div>
 </div></dialog>
 
+<dialog id="dlgScan"><div class="dlg">
+  <h3>📷 Scan barcode</h3>
+  <div id="scanBox"><video id="scanVid" playsinline muted></video><div class="aim"></div></div>
+  <div class="small muted" id="scanMsg" style="margin-top:8px">Hold the barcode inside the yellow box.</div>
+  <div class="row" style="margin-top:8px"><div><label>Or type the code</label><input id="scanType" autocomplete="off" placeholder="e.g. H1001"></div></div>
+  <div class="dlgbtns"><button class="btn" onclick="App.scanStop()">Close</button><button class="btn pri" onclick="App.scanTyped()">Use code</button></div>
+</div></dialog>
+
+<dialog id="dlgStock"><div class="dlg">
+  <h3 id="skTitle">Add stock</h3>
+  <div class="small muted" id="skNow"></div>
+  <div class="row" style="margin-top:8px"><div><label>Pieces to add (minus to remove)</label><input id="skQty" inputmode="numeric" value="1"></div></div>
+  <div class="dlgbtns"><button class="btn" onclick="App.closeDlg('dlgStock')">Cancel</button><button class="btn pri" id="skOk">Add</button></div>
+</div></dialog>
+
 <dialog id="dlgPin"><div class="dlg">
   <h3>Owner PIN</h3>
   <div class="small muted" id="pinWhy" style="margin-bottom:8px"></div>
@@ -485,7 +548,7 @@ dialog::backdrop{background:rgba(10,8,5,.55)}
 const KEY = "hunter_billing_v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const num = v => { const n = parseFloat(String(v == null ? "" : v).replace(/[^0-9.\-]/g, "")); return isFinite(n) ? n : 0; };
+const num = v => { const t = String(v == null ? "" : v).replace(/[\s,₹]/g, ""); const n = /^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(t) ? parseFloat(t) : parseFloat(t.replace(/[^0-9.\-]/g, "")); return isFinite(n) ? n : 0; };
 const r2 = n => Math.round(n * 100) / 100;
 const inr = n => { n = r2(n); const neg = n < 0; n = Math.abs(n); const [i, d] = n.toFixed(2).split("."); let s = i.length > 3 ? i.slice(0, -3).replace(/\B(?=(\d{2})+(?!\d))/g, ",") + "," + i.slice(-3) : i; return (neg ? "-" : "") + "₹" + s + (d === "00" ? "" : "." + d); };
 const pad = (n, w) => String(n).padStart(w, "0");
@@ -574,8 +637,8 @@ function normBill(b) {
   if (!b || typeof b !== "object" || !b.id) return null;
   b.customer = (b.customer && typeof b.customer === "object") ? b.customer : { name: "", mobile: "" };
   b.customer.name = String(b.customer.name || ""); b.customer.mobile = String(b.customer.mobile || "");
-  b.items = Array.isArray(b.items) ? b.items.filter(i => i && typeof i === "object").map(i => Object.assign({ name: "", size: "", cat: "Other", qty: 0, mrp: 0, rate: 0, disc: 0, amt: 0 }, i)) : [];
-  b.pay = (b.pay && typeof b.pay === "object") ? Object.assign({ mode: "Cash", cash: 0, upi: 0, card: 0 }, b.pay) : { mode: "Cash", cash: +b.net || 0, upi: 0, card: 0 };
+  b.items = Array.isArray(b.items) ? b.items.filter(i => i && typeof i === "object").map(i => { const o = Object.assign({ name: "", size: "", cat: "Other", qty: 0, mrp: 0, rate: 0, disc: 0, amt: 0 }, i); ["qty", "mrp", "rate", "disc", "amt"].forEach(k => o[k] = +o[k] || 0); ["name", "size", "cat"].forEach(k => o[k] = String(o[k] == null ? "" : o[k])); return o; }) : [];
+  b.pay = (b.pay && typeof b.pay === "object") ? Object.assign({ mode: "Cash", cash: 0, upi: 0, card: 0 }, b.pay) : { mode: "Cash", cash: +b.net || 0, upi: 0, card: 0 }; ["cash", "upi", "card"].forEach(k => b.pay[k] = +b.pay[k] || 0); b.pay.mode = String(b.pay.mode || "Cash");
   ["net", "qty", "totalMrp", "itemDisc", "billDisc", "round", "received", "change"].forEach(k => b[k] = +b[k] || 0);
   b.no = String(b.no || "?"); b.store = String(b.store || "KL"); b.date = String(b.date || new Date(0).toISOString()); b.status = b.status === "cancelled" ? "cancelled" : "ok";
   b.staff = String(b.staff || ""); b.note = String(b.note || "");
@@ -596,7 +659,7 @@ function load() {
   const D2 = DEFAULTS().settings;
   st.stores = Object.assign(D2.stores, (st.stores && typeof st.stores === "object") ? st.stores : {});
   Object.keys(st.stores).forEach(k => { const v = st.stores[k]; st.stores[k] = Object.assign({ name: k, addr: "", phone: "" }, v && typeof v === "object" ? v : {}); });
-  st.nextNo = Object.assign({ KL: 1, KD: 1 }, (st.nextNo && typeof st.nextNo === "object") ? st.nextNo : {});
+  st.nextNo = Object.assign({ KL: 1, KD: 1 }, (st.nextNo && typeof st.nextNo === "object") ? st.nextNo : {}); Object.keys(st.nextNo).forEach(k => { st.nextNo[k] = Math.max(1, Math.floor(+st.nextNo[k] || 1)); });
   st.staff = Array.isArray(st.staff) && st.staff.length ? st.staff.map(String) : ["Owner"];
   st.cats = Array.isArray(st.cats) && st.cats.length ? st.cats.map(String) : D2.cats;
   if (st.cats.join("|") === OLD_DEFAULT_CATS) st.cats = D2.cats.slice(); // first version's short list → full menswear list
@@ -606,16 +669,21 @@ function load() {
   if (!st.contactSent || typeof st.contactSent !== "object" || Array.isArray(st.contactSent)) st.contactSent = {};
   if (!(st.store in st.stores)) st.store = "KL";
   DB.products = Array.isArray(DB.products) ? DB.products.filter(p => p && typeof p === "object" && p.id).map(p => Object.assign({ name: "", cat: "Other", size: "", code: "", mrp: 0, price: 0, cost: 0, stock: 0 }, p)) : [];
-  DB.products.forEach(p => { p.stock = Math.round(+p.stock || 0); p.mrp = +p.mrp || 0; p.price = +p.price || 0; p.code = String(p.code || ""); p.name = String(p.name); p.size = String(p.size || ""); });
+  DB.products.forEach(p => { p.stock = Math.round(+p.stock || 0); p.mrp = +p.mrp || 0; p.price = +p.price || 0; p.code = String(p.code || ""); p.name = String(p.name); p.size = String(p.size || ""); p.cat = String(p.cat || "Other"); p.cost = +p.cost || 0; p.id = String(p.id); });
   DB.bills = Array.isArray(DB.bills) ? DB.bills.map(normBill).filter(Boolean) : [];
   DB.custs = normCusts(DB.custs);
 }
-function persist() {
+let curView = "bill";
+function persist(noRevert) {
   try { localStorage.setItem(KEY, JSON.stringify(DB)); return true; }
-  catch (e) { alert("Could not save! Browser storage may be full. Please download a backup now. (" + e.message + ")"); return false; }
+  catch (e) {
+    alert("NOT SAVED! Phone storage for this app is full. Please download a backup now (Settings → Download backup). (" + e.message + ")");
+    if (noRevert !== true) { try { load(); refreshHeader(); show(curView); } catch (e2) {} toast.blockUntil = Date.now() + 1500; }
+    return false;
+  }
 }
 
-function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("show"), 2400); }
+function toast(msg) { if (toast.blockUntil && Date.now() < toast.blockUntil) return; const t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("show"), 2400); }
 function openDlg(id) { const d = $(id); if (!d.open) d.showModal(); }
 function closeDlg(id) { const d = $(id); if (d.open) d.close(); }
 function confirmDlg(title, msg, yesLabel) {
@@ -624,6 +692,15 @@ function confirmDlg(title, msg, yesLabel) {
     const done = v => { closeDlg("dlgConfirm"); $("cfYes").onclick = $("cfNo").onclick = null; res(v); };
     $("cfYes").onclick = () => done(true); $("cfNo").onclick = () => done(false);
     $("dlgConfirm").oncancel = e => { e.preventDefault(); done(false); };
+    openDlg("dlgConfirm");
+  });
+}
+function msgDlg(title, msg) {
+  if (!$("dlgConfirm") || $("dlgConfirm").open) { window.alert(title + "\n" + msg); return Promise.resolve(); }
+  return new Promise(res => {
+    $("cfTitle").textContent = title; $("cfMsg").textContent = msg; $("cfYes").textContent = "OK"; $("cfNo").style.display = "none";
+    const done = () => { closeDlg("dlgConfirm"); $("cfNo").style.display = ""; $("cfYes").onclick = $("cfNo").onclick = null; res(); };
+    $("cfYes").onclick = done; $("dlgConfirm").oncancel = e => { e.preventDefault(); done(); };
     openDlg("dlgConfirm");
   });
 }
@@ -638,10 +715,11 @@ function needPin(why) {
 }
 function pinOk() { if ($("pinIn").value === DB.settings.pin) { closeDlg("dlgPin"); const r = pinResolve; pinResolve = null; r && r(true); } else { $("pinErr").textContent = "Wrong PIN"; $("pinIn").select(); } }
 function pinCancel() { closeDlg("dlgPin"); const r = pinResolve; pinResolve = null; r && r(false); }
-$("pinIn").addEventListener("keydown", e => { if (e.key === "Enter") pinOk(); });
+$("pinIn").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); setTimeout(pinOk, 0); } });
 
 /* ---------------- tabs ---------------- */
 function show(v) {
+  curView = v;
   document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
   document.querySelectorAll(".view").forEach(s => s.classList.toggle("on", s.id === "v-" + v));
   if (v === "history") renderHistory();
@@ -722,7 +800,8 @@ $("sugg").addEventListener("mousedown", e => {
   const d = e.target.closest("div[data-i],div[data-q]"); if (!d) return; e.preventDefault();
   if (d.dataset.q) quickItemDlg($("itemSearch").value.trim()); else addProduct(suggList[+d.dataset.i]);
 });
-document.addEventListener("click", e => { if (!e.target.closest(".rel")) $("sugg").style.display = "none"; });
+document.addEventListener("click", e => { const rel = e.target.closest(".rel"); document.querySelectorAll(".sugg").forEach(sg => { if (!rel || !rel.contains(sg)) sg.style.display = "none"; }); });
+document.addEventListener("focusin", e => { const rel = e.target.closest && e.target.closest(".rel"); document.querySelectorAll(".sugg").forEach(sg => { if (!rel || !rel.contains(sg)) sg.style.display = "none"; }); });
 
 function addProduct(p) {
   if (!p) return;
@@ -794,7 +873,7 @@ $("itemRows").addEventListener("change", e => {
   const inp = e.target.closest("input[data-f]"); if (!inp) return;
   const c = cart.find(x => x.key === inp.closest("tr").dataset.k);
   if (c && inp.dataset.f === "qty" && c.qty === 0) { cart = cart.filter(x => x !== c); renderCart(); return; }
-  if (c) { const tr = inp.closest("tr"); tr.querySelector('[data-f="disc"]').value = c.disc || ""; tr.querySelector('[data-f="mrp"]').value = c.mrp; if (inp.dataset.f === "mrp" && c.mrp < c.rate) { c.mrp = c.rate; inp.value = c.mrp; toast("MRP cannot be below rate"); updateTotals(); } }
+  if (c) { const tr = inp.closest("tr"); if (inp.dataset.f === "qty") inp.value = c.qty; tr.querySelector('[data-f="disc"]').value = c.disc || ""; tr.querySelector('[data-f="mrp"]').value = c.mrp; if (inp.dataset.f === "mrp" && c.mrp < c.rate) { c.mrp = c.rate; inp.value = c.mrp; toast("MRP cannot be below rate"); updateTotals(); } }
 });
 $("itemRows").addEventListener("click", e => {
   if (!e.target.closest("[data-del]")) return;
@@ -935,7 +1014,7 @@ function saveBirthday() {
   if (!r.dob) { toast("Choose the birthday day and month"); $("bDobD").focus(); return; }
   const name = $("bName").value.trim(), before = JSON.stringify(DB.custs[mob] || null);
   saveCustDob(mob, name, r.dob, r.year);
-  if (!persist()) { const b = JSON.parse(before); if (b) DB.custs[mob] = b; else delete DB.custs[mob]; return; }
+  if (!persist(true)) { const b = JSON.parse(before); if (b) DB.custs[mob] = b; else delete DB.custs[mob]; return; }
   toast("🎂 Saved " + (name || mob) + " · " + dobLabel({ dob: r.dob, year: r.year }));
   resetBirthdayForm(); renderBirthdays(); checkBdayBanner();
 }
@@ -1076,7 +1155,7 @@ async function saveBill() {
     else if (mob && DB.custs[mob] && bill.customer.name) DB.custs[mob].name = bill.customer.name;
     DB.bills.push(bill);
     DB.settings.nextNo[s] = (DB.settings.nextNo[s] || 1) + 1;
-    if (!persist()) { DB.bills.pop(); DB.settings.nextNo[s]--; if (mob) { const cb = JSON.parse(custBefore); if (cb) DB.custs[mob] = cb; else delete DB.custs[mob]; } bill.items.forEach(it => { if (it.pid) { const p = DB.products.find(p => p.id === it.pid); if (p) p.stock += it.qty; } }); return; }
+    if (!persist(true)) { DB.bills.pop(); DB.settings.nextNo[s]--; if (mob) { const cb = JSON.parse(custBefore); if (cb) DB.custs[mob] = cb; else delete DB.custs[mob]; } bill.items.forEach(it => { if (it.pid) { const p = DB.products.find(p => p.id === it.pid); if (p) p.stock += it.qty; } }); return; }
     clearBill(false); refreshHeader();
     toast("✅ Bill " + no + " saved"); checkBdayBanner();
     showBill(bill, true);
@@ -1205,6 +1284,7 @@ async function shareBillImage(b) {
   toast("Bill photo downloaded — attach it in WhatsApp");
 }
 function printBill(b) {
+  $("printArea").className = ""; const st = $("pageStyle"); if (st) st.textContent = "@media print{@page{size:80mm auto;margin:3mm}}";
   $("printArea").innerHTML = "<pre style='white-space:pre-wrap;margin:0;font:inherit'>" + esc(billText(b, false)) + "</pre>";
   window.print();
 }
@@ -1227,9 +1307,10 @@ function showBill(b, fresh) {
 async function cancelBill(id) {
   const b = DB.bills.find(x => x.id === id); if (!b || b.status === "cancelled") return;
   if (!(await needPin("Enter owner PIN to cancel bill " + b.no))) return;
-  if (!(await confirmDlg("Cancel bill " + b.no + "?", "Stock of its items will be added back. The bill stays in the list marked CANCELLED and is left out of sales.", "Cancel bill"))) return;
+  const ownStore = !b.store || b.store === DB.settings.store;
+  if (!(await confirmDlg("Cancel bill " + b.no + "?", (ownStore ? "Stock of its items will be added back." : "This bill is from the other store (" + b.store + "), so stock on THIS phone will not change — add the stock on that store's phone.") + " The bill stays in the list marked CANCELLED and is left out of sales.", "Cancel bill"))) return;
   b.status = "cancelled"; b.cancelledAt = new Date().toISOString();
-  b.items.forEach(it => { if (it.pid) { const p = DB.products.find(p => p.id === it.pid); if (p) p.stock = (p.stock || 0) + it.qty; } });
+  if (ownStore) b.items.forEach(it => { if (it.pid) { const p = DB.products.find(p => p.id === it.pid); if (p) p.stock = (p.stock || 0) + it.qty; } });
   persist(); closeDlg("dlgBill"); renderHistory(); toast("Bill " + b.no + " cancelled");
 }
 
@@ -1257,11 +1338,13 @@ $("hRows").addEventListener("click", e => { const b = e.target.closest("[data-vi
 /* ---------------- PRODUCTS ---------------- */
 function nextCode() {
   let max = 1000;
-  DB.products.forEach(p => { const m = /^H(\d+)$/.exec(p.code || ""); if (m) max = Math.max(max, +m[1]); });
-  return "H" + (max + 1);
+  DB.products.forEach(p => { const m = /^H(\d+)$/i.exec(String(p.code || "").trim()); if (m) max = Math.max(max, +m[1]); });
+  let c = max + 1; const used = new Set(DB.products.map(p => String(p.code).trim().toLowerCase()));
+  while (used.has(("h" + c))) c++;
+  return "H" + c;
 }
 $("qCat").addEventListener("change", () => sizeListFor($("qCat").value));
-$("pCat").addEventListener("change", () => { sizeListFor($("pCat").value); if (!$("pName").value.trim()) $("pName").value = $("pCat").value; });
+$("pCat").addEventListener("change", () => { sizeListFor($("pCat").value); if (!$("pName").value.trim()) $("pName").value = $("pCat").value; multiSizes = []; renderMulti(); });
 $("pSize").addEventListener("focus", () => sizeListFor($("pCat").value));
 [["pSizeChips", "pSize"], ["qSizeChips", "qSize"]].forEach(([box, inp]) => {
   $(box).addEventListener("click", e => { const c = e.target.closest("[data-sz]"); if (!c) return; $(inp).value = c.dataset.sz; $(box).querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === c)); });
@@ -1270,6 +1353,7 @@ $("pSize").addEventListener("focus", () => sizeListFor($("pCat").value));
 $("qSize").addEventListener("focus", () => sizeListFor($("qCat").value));
 function resetProductForm() { ["pId", "pName", "pSize", "pCode", "pMrp", "pPrice", "pCost", "pStock"].forEach(id => $(id).value = ""); renderSizeChips("pSizeChips", "pSize", $("pCat").value); $("pName").focus(); }
 function saveProduct() {
+  if ($("pMulti").checked && !$("pId").value) return saveProductMulti();
   const id = $("pId").value, name = $("pName").value.trim();
   if (!name) { toast("Enter product name"); $("pName").focus(); return; }
   const mrp = num($("pMrp").value), price = $("pPrice").value.trim() === "" ? mrp : num($("pPrice").value);
@@ -1277,6 +1361,7 @@ function saveProduct() {
   if (!(price > 0)) { toast("Selling price must be more than ₹0"); $("pPrice").focus(); return; }
   if (price > mrp) { toast("Selling price is more than MRP — please check"); $("pPrice").focus(); return; }
   let code = $("pCode").value.trim() || nextCode();
+  if (!/^[\x21-\x7E]{1,30}$/.test(code)) { toast("Code: use only English letters, numbers or - / (no spaces)"); $("pCode").focus(); return; }
   const dup = DB.products.find(p => String(p.code).toLowerCase() === code.toLowerCase() && p.id !== id);
   if (dup) { toast("Code " + code + " is already used by " + dup.name); $("pCode").focus(); return; }
   const data = { name, cat: $("pCat").value, size: $("pSize").value.trim(), code, mrp: r2(mrp), price: r2(price), cost: r2(num($("pCost").value)), stock: Math.round(num($("pStock").value)) };
@@ -1288,8 +1373,250 @@ function saveProduct() {
   $("pSize").focus();
   renderProducts();
 }
+/* ---------- many sizes at once ---------- */
+let multiSizes = [];
+function multiOn() { return $("pMulti").checked && !$("pId").value; }
+function renderMulti() {
+  const on = multiOn();
+  $("pMultiBox").style.display = on ? "" : "none";
+  $("pStockWrap").style.display = on ? "none" : "";
+  $("pSize").disabled = on; $("pCode").disabled = on; if (!on) $("pMultiGrid").innerHTML = "";
+  $("pSizeLbl").textContent = on ? "Tap ALL sizes you are adding" : "Tap a size";
+  $("pSizeChips").querySelectorAll(".chip").forEach(c => c.classList.toggle("on", on ? multiSizes.includes(c.dataset.sz) : c.dataset.sz === $("pSize").value.trim()));
+  if (!on) return;
+  const keep = {}; $("pMultiGrid").querySelectorAll("input").forEach(i => keep[i.dataset.ms] = i.value);
+  $("pMultiGrid").innerHTML = multiSizes.map(z => `<div><label>Size ${esc(z)} · pcs</label><input data-ms="${esc(z)}" inputmode="numeric" placeholder="0" value="${esc(keep[z] || "")}"></div>`).join("");
+  $("pMultiMsg").textContent = multiSizes.length ? multiSizes.length + " size(s) selected — each becomes its own product with its own barcode." : "Tap the sizes above.";
+}
+$("pMulti").addEventListener("change", () => { multiSizes = []; renderMulti(); });
+$("pSizeChips").addEventListener("click", e => {
+  if (!multiOn()) return;
+  const c = e.target.closest("[data-sz]"); if (!c) return;
+  e.stopImmediatePropagation();
+  const z = c.dataset.sz; multiSizes = multiSizes.includes(z) ? multiSizes.filter(x => x !== z) : multiSizes.concat(z);
+  $("pSize").value = ""; renderMulti();
+}, true);
+function saveProductMulti() {
+  const name = $("pName").value.trim();
+  if (!name) { toast("Enter product name"); $("pName").focus(); return; }
+  const mrp = num($("pMrp").value), price = $("pPrice").value.trim() === "" ? mrp : num($("pPrice").value);
+  if (!(mrp > 0)) { toast("Enter MRP"); $("pMrp").focus(); return; }
+  if (!(price > 0)) { toast("Selling price must be more than ₹0"); $("pPrice").focus(); return; }
+  if (price > mrp) { toast("Selling price is more than MRP — please check"); $("pPrice").focus(); return; }
+  if (!multiSizes.length) { toast("Tap the sizes you are adding"); return; }
+  const cat = $("pCat").value, cost = r2(num($("pCost").value)), made = [], merged = [];
+  multiSizes.forEach(z => {
+    const inp = $("pMultiGrid").querySelector(`[data-ms="${CSS.escape(z)}"]`), stock = Math.round(num(inp ? inp.value : 0));
+    const ex = DB.products.find(p => p.name.toLowerCase() === name.toLowerCase() && String(p.size).toLowerCase() === z.toLowerCase() && p.cat === cat);
+    if (ex) { ex.stock = (ex.stock || 0) + stock; ex.mrp = r2(mrp); if ($("pPrice").value.trim() !== "") ex.price = r2(price); if (ex.price > ex.mrp) ex.price = ex.mrp; if (cost) ex.cost = cost; merged.push(z); return; }
+    DB.products.push({ id: uid(), created: new Date().toISOString(), name, cat, size: z, code: nextCode(), mrp: r2(mrp), price: r2(price), cost, stock });
+    made.push(z);
+  });
+  persist();
+  toast("Saved " + name + ": " + (made.length ? made.length + " new size(s) " : "") + (merged.length ? "· stock added to " + merged.join(", ") : ""));
+  multiSizes = []; $("pMultiGrid").innerHTML = ""; renderMulti(); renderProducts();
+}
+
+/* ---------- bulk add ---------- */
+function bulkRowHTML() {
+  return `<tr><td><input class="w-n" data-b="name" placeholder="e.g. Cargo Pant Olive"></td>
+    <td><select data-b="cat">${catOptionsHTML(false)}</select></td>
+    <td><input class="w-s" data-b="size" list="sizeList" placeholder="32"></td>
+    <td><input class="w-m" data-b="mrp" inputmode="decimal"></td>
+    <td><input class="w-m" data-b="price" inputmode="decimal" placeholder="=MRP"></td>
+    <td><input class="w-q" data-b="stock" inputmode="numeric" placeholder="0"></td>
+    <td><button class="btn sm danger" data-bdelrow title="Remove row">✕</button></td></tr>`;
+}
+function bulkAddRow(n) { const tb = $("bulkRows"); for (let i = 0; i < (n || 1); i++) tb.insertAdjacentHTML("beforeend", bulkRowHTML()); }
+$("bulkRows").addEventListener("click", e => { if (e.target.closest("[data-bdelrow]")) { e.target.closest("tr").remove(); $("bulkMsg").textContent = ""; if (!$("bulkRows").children.length) bulkAddRow(1); } });
+$("bulkRows").addEventListener("change", e => { const sel = e.target.closest('[data-b="cat"]'); if (sel) { const tr = sel.closest("tr"), nm = tr.querySelector('[data-b="name"]'); if (!nm.value.trim() || tr.dataset.auto === "1") { nm.value = sel.value; tr.dataset.auto = "1"; } sizeListFor(sel.value); } });
+$("bulkRows").addEventListener("input", e => { if (e.target.dataset.b === "name") e.target.closest("tr").dataset.auto = ""; e.target.closest("tr").style.background = ""; if ($("bulkMsg").style.color !== "var(--ok)") $("bulkMsg").textContent = ""; });
+$("bulkRows").addEventListener("focusin", e => { if (e.target.dataset.b === "size") sizeListFor(e.target.closest("tr").querySelector('[data-b="cat"]').value); });
+function bulkSave() {
+  const rows = [...$("bulkRows").querySelectorAll("tr")], errs = [], ok = [];
+  rows.forEach((tr, i) => {
+    const g = k => tr.querySelector(`[data-b="${k}"]`).value.trim();
+    const name = g("name"), mrpS = g("mrp"), priceS = g("price"), stockS = g("stock"), size = g("size");
+    if ((!name || (tr.dataset.auto === "1" && name === g("cat"))) && !mrpS && !priceS && !stockS && !size) return; // empty row
+    const mrp = num(mrpS), price = priceS === "" ? mrp : num(priceS);
+    tr.style.background = "";
+    if (!name) errs.push("Row " + (i + 1) + ": name missing");
+    else if (!(mrp > 0)) errs.push("Row " + (i + 1) + ": MRP missing");
+    else if (!(price > 0) || price > mrp) errs.push("Row " + (i + 1) + ": selling price must be ₹1 to MRP");
+    else { ok.push({ tr, priceGiven: priceS !== "", data: { name, cat: g("cat"), size, mrp: r2(mrp), price: r2(price), cost: 0, stock: Math.round(num(stockS)) } }); return; }
+    tr.style.background = "#fde2df";
+  });
+  if (errs.length) { $("bulkMsg").textContent = "⚠️ " + errs.join(" · ") + " — nothing saved, please fix the red rows."; $("bulkMsg").style.color = "var(--bad)"; return; }
+  if (!ok.length) { toast("Fill at least one row"); return; }
+  let added = 0, merged = 0;
+  ok.forEach(({ data, priceGiven }) => {
+    const ex = DB.products.find(p => p.name.toLowerCase() === data.name.toLowerCase() && String(p.size).toLowerCase() === data.size.toLowerCase() && p.cat === data.cat);
+    if (ex) { ex.stock = (ex.stock || 0) + data.stock; ex.mrp = data.mrp; if (priceGiven) ex.price = data.price; if (ex.price > ex.mrp) ex.price = ex.mrp; merged++; }
+    else { DB.products.push(Object.assign({ id: uid(), created: new Date().toISOString(), code: nextCode() }, data)); added++; }
+  });
+  persist();
+  $("bulkRows").innerHTML = ""; bulkAddRow(4);
+  $("bulkMsg").style.color = "var(--ok)"; $("bulkMsg").textContent = "✅ Saved " + added + " new product(s)" + (merged ? ", added stock to " + merged + " existing" : "") + ".";
+  renderProducts();
+}
+
+/* ---------- stock in ---------- */
+function stockInFind(q) {
+  q = String(q || "").trim(); if (!q) return null;
+  return findProductByCode(q) || (searchProducts(q).length === 1 ? searchProducts(q)[0] : null);
+}
+function stockIn(pFound) {
+  const qRaw = $("siQty").value.trim();
+  if (qRaw && !/^[-+]?\d{1,5}$/.test(qRaw)) {
+    // a barcode scanner typed a code into the Pieces box: treat it as the next scan
+    const p2 = stockInFind(qRaw);
+    $("siQty").value = "1";
+    if (p2) { $("siCode").value = p2.code; $("siMsg").style.color = ""; $("siMsg").textContent = "Scanned: " + p2.name + (p2.size ? " (" + p2.size + ")" : "") + " · now " + p2.stock + " pcs. Enter pieces and press Add stock."; $("siQty").select(); }
+    else { $("siMsg").style.color = "var(--bad)"; $("siMsg").textContent = "“" + qRaw + "” is not a number of pieces. Type only the number (e.g. 5)."; $("siQty").select(); }
+    return;
+  }
+  const p = pFound || stockInFind($("siCode").value);
+  const n = Math.round(num(qRaw));
+  if (!p) { $("siMsg").style.color = "var(--bad)"; $("siMsg").textContent = "No product with code “" + $("siCode").value.trim() + "”. Pick from the list or add it above first."; return; }
+  if (!n) { toast("Enter pieces"); $("siQty").focus(); return; }
+  if ((p.stock || 0) + n < 0) { $("siMsg").style.color = "var(--bad)"; $("siMsg").textContent = "Only " + p.stock + " pcs in stock — cannot remove " + (-n) + "."; $("siQty").select(); return; }
+  p.stock = (p.stock || 0) + n; persist();
+  $("siMsg").style.color = "var(--ok)"; $("siMsg").textContent = "✅ " + p.name + (p.size ? " (" + p.size + ")" : "") + " · " + (n > 0 ? "+" : "") + n + " → now " + p.stock + " pcs";
+  $("siCode").value = ""; $("siQty").value = "1"; $("siSugg").style.display = "none"; $("siCode").focus(); renderProducts();
+}
+let siList = [];
+$("siCode").addEventListener("input", () => {
+  const q = $("siCode").value; siList = searchProducts(q);
+  const box = $("siSugg");
+  if (!q.trim() || !siList.length) { box.style.display = "none"; return; }
+  box.innerHTML = siList.map((p, i) => `<div data-i="${i}"><span><b>${esc(p.name)}</b> ${p.size ? "· " + esc(p.size) : ""} <span class="muted small">${esc(p.code)}</span></span><span class="tag">${p.stock} pcs</span></div>`).join("");
+  box.style.display = "block";
+});
+$("siSugg").addEventListener("mousedown", e => { const d = e.target.closest("[data-i]"); if (!d) return; e.preventDefault(); const p = siList[+d.dataset.i]; $("siCode").value = p.code; $("siSugg").style.display = "none"; $("siQty").select(); });
+$("siCode").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); const p = stockInFind($("siCode").value); if (p) { $("siCode").value = p.code; $("siSugg").style.display = "none"; $("siQty").select(); } else stockIn(); } });
+$("siQty").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); stockIn(); } });
+
+/* ---------- Code 128 (set B) barcode ---------- */
+const C128 = ["212222","222122","222221","121223","121322","131222","122213","122312","132212","221213","221312","231212","112232","122132","122231","113222","123122","123221","223211","221132","221231","213212","223112","312131","311222","321122","321221","312212","322112","322211","212123","212321","232121","111323","131123","131321","112313","132113","132311","211313","231113","231311","112133","112331","132131","113123","113321","133121","313121","211331","231131","213113","213311","213131","311123","311321","331121","312113","312311","332111","314111","221411","431111","111224","111422","121124","121421","141122","141221","112214","112412","122114","122411","142112","142211","241211","221114","413111","241112","134111","111242","121142","121241","114212","124112","124211","411212","421112","421211","212141","214121","412121","111143","111341","131141","114113","114311","411113","411311","113141","114131","311141","411131","211412","211214","211232","2331112"];
+function code128svg(text, h) {
+  text = String(text).replace(/[^\x20-\x7e]/g, "");
+  const vals = [104].concat([...text].map(ch => ch.charCodeAt(0) - 32));
+  let sum = 104; vals.slice(1).forEach((v, i) => sum += v * (i + 1));
+  vals.push(sum % 103); vals.push(106);
+  let x = 10, bars = "";
+  vals.forEach(v => { const pat = C128[v]; for (let i = 0; i < pat.length; i++) { const w = +pat[i]; if (i % 2 === 0) bars += `M${x},0h${w}v${h}h-${w}z`; x += w; } });
+  const W = x + 10;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${h}" preserveAspectRatio="none" shape-rendering="crispEdges"><rect width="${W}" height="${h}" fill="#fff"/><path d="${bars}" fill="#000"/></svg>`;
+}
+
+/* ---------- label printing ---------- */
+const PAPERS = {
+  "a4": { page: "A4", margin: "8mm 7mm", cols: 3, w: "65mm", h: "27mm", fs: 9, bh: 9 },
+  "a4-40": { page: "A4", margin: "8mm 6mm", cols: 4, w: "49mm", h: "27mm", fs: 8, bh: 9 },
+  "roll50": { page: "50mm 25mm", margin: "0", cols: 1, w: "50mm", h: "25mm", fs: 8, bh: 9, roll: true },
+  "roll38": { page: "38mm 25mm", margin: "0", cols: 1, w: "38mm", h: "25mm", fs: 7, bh: 9, roll: true }
+};
+function currentProductList() {
+  const q = $("pSearch").value.trim().toLowerCase(), cat = $("pFilterCat").value, fs = $("pFilterStock").value;
+  return DB.products.filter(p => (!cat || p.cat === cat) && (!fs || (fs === "low" ? p.stock > 0 && p.stock <= 2 : p.stock <= 0)) && (!q || q.split(/\s+/).every(w => (p.name + " " + p.code + " " + p.size + " " + p.cat).toLowerCase().includes(w))))
+    .sort((a, b) => a.name.localeCompare(b.name) || String(a.size).localeCompare(String(b.size), undefined, { numeric: true }));
+}
+function printLabels(list) {
+  list = Array.isArray(list) ? list : currentProductList();
+  if (!list.length) { toast("No products in the list"); return; }
+  const qm = $("lbQty").value, P = PAPERS[$("lbPaper").value] || PAPERS.a4, pm = $("lbPrice").value;
+  const items = [];
+  list.forEach(p => { const n = qm === "stock" ? Math.max(0, p.stock) : +qm; for (let i = 0; i < n; i++) items.push(p); });
+  if (!items.length) { toast("These products have 0 stock — choose “1 of each”"); $("lbMsg").textContent = "Stock is 0, so no labels. Choose “1 of each” to print anyway."; return; }
+  if (items.length > 1500) { toast("Too many labels at once (" + items.length + ") — filter the list first"); return; }
+  const shop = DB.settings.shop || "HUNTER", narrow = $("lbPaper").value === "roll38";
+  const longCodes = narrow ? [...new Set(list.filter(p => String(p.code).length > 7).map(p => p.code))] : [];
+  const lab = p => `<div class="lbl" style="width:${P.w};height:${P.h};padding:1.5mm 2mm;${P.roll ? "page-break-after:always;" : "border:0.2mm dashed #bbb;"}font-size:${P.fs}px">
+      <div class="ln" style="font-size:${P.fs + 1}px">${narrow ? "" : esc(shop) + " · "}${esc(p.name)}</div>
+      <div style="width:100%;height:${P.bh}mm">${code128svg(p.code, 60)}</div>
+      <div class="lc">${esc(p.code)}</div>
+      <div><b>${p.size ? "Size " + esc(p.size) : ""}</b>${pm !== "none" ? (p.size ? " · " : "") + "MRP " + esc(inr(p.mrp)) + (pm === "both" && p.price < p.mrp ? " · <b>" + esc(inr(p.price)) + "</b>" : "") : ""}</div>
+    </div>`;
+  const pa = $("printArea");
+  pa.className = "labels";
+  pa.innerHTML = `<div class="lblsheet" style="grid-template-columns:repeat(${P.cols},${P.w})">` + items.map(lab).join("") + "</div>";
+  let st = $("pageStyle"); if (!st) { st = document.createElement("style"); st.id = "pageStyle"; document.head.appendChild(st); }
+  st.textContent = `@media print{@page{size:${P.page};margin:${P.margin}}}`;
+  $("lbMsg").textContent = items.length + " label(s) for " + list.length + " product(s) sent to print." + (longCodes.length ? " ⚠️ Codes " + longCodes.slice(0, 5).join(", ") + " are long for 38 mm labels and may not scan — use 50 mm labels or A4 for them." : "");
+  window.print();
+}
+window.addEventListener("afterprint", () => { const st = $("pageStyle"); if (st) st.textContent = ""; $("printArea").className = ""; });
+
+/* ---------- camera scanner ---------- */
+let scanTarget = "bill", scanStream = null, scanTimer = null, zxReader = null, scanDone = false, scanSession = 0;
+function loadZXing() {
+  if (window.ZXing) return Promise.resolve(window.ZXing);
+  return new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js"; sc.onload = () => window.ZXing ? res(window.ZXing) : rej(new Error("scanner not loaded")); sc.onerror = () => rej(new Error("no internet for scanner")); document.head.appendChild(sc); });
+}
+function scanFound(code) {
+  if (scanDone) return; scanDone = true;
+  try { navigator.vibrate && navigator.vibrate(80); } catch (e) {}
+  scanStop();
+  code = String(code).trim();
+  if (scanTarget === "stock") {
+    const p = stockInFind(code);
+    $("siCode").value = p ? p.code : code;
+    if (p) { $("siMsg").style.color = ""; $("siMsg").textContent = "Scanned: " + p.name + (p.size ? " (" + p.size + ")" : "") + " · now " + p.stock + " pcs. Enter pieces and press Add stock."; $("siQty").select(); }
+    else stockIn();
+    return;
+  }
+  const p = findProductByCode(code);
+  if (p) { addProduct(p); toast("✅ " + p.name + (p.size ? " (" + p.size + ")" : "") + " added"); }
+  else { $("itemSearch").value = code; toast("Code " + code + " not in products — add as quick item"); quickItemDlg(code); }
+}
+async function scanFor(target) {
+  scanStop(true);
+  const my = ++scanSession;
+  const alive = () => my === scanSession && $("dlgScan").open;
+  scanTarget = target; scanDone = false;
+  $("scanType").value = ""; $("scanMsg").textContent = "Starting camera…";
+  openDlg("dlgScan");
+  const vid = $("scanVid");
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { $("scanMsg").textContent = "Camera not available here. Open the app from its https link in Safari/Chrome, or type the code below."; return; }
+  try {
+    if ("BarcodeDetector" in window) {
+      const det = new window.BarcodeDetector({ formats: ["code_128", "ean_13", "ean_8", "upc_a", "upc_e", "code_39", "qr_code"] });
+      const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false });
+      if (!alive()) { stream.getTracks().forEach(t => t.stop()); return; }
+      scanStream = stream; vid.srcObject = scanStream; await vid.play();
+      if (!alive()) { scanStop(true); return; }
+      $("scanMsg").textContent = "Hold the barcode inside the yellow box.";
+      const tick = async () => { if (!scanStream || !alive()) return; try { const r = await det.detect(vid); if (r && r[0] && r[0].rawValue) return scanFound(r[0].rawValue); } catch (e) {} scanTimer = setTimeout(tick, 180); };
+      tick();
+    } else {
+      const ZX = await loadZXing();
+      if (!alive()) return;
+      const reader = new ZX.BrowserMultiFormatReader();
+      zxReader = reader;
+      $("scanMsg").textContent = "Hold the barcode inside the yellow box.";
+      await reader.decodeFromConstraints({ video: { facingMode: "environment" } }, vid, (res) => { if (res && alive()) scanFound(res.getText()); });
+      if (!alive()) { try { reader.reset(); } catch (e) {} }
+    }
+  } catch (e) {
+    if (!alive()) return;
+    $("scanMsg").textContent = (e && e.name === "NotAllowedError") ? "Camera permission was denied. Allow camera for this site in Settings, or type the code below." : "Camera could not start (" + (e && e.message || e) + "). Type the code below.";
+  }
+}
+function scanStop(keepOpen) {
+  if (keepOpen !== true) scanSession++;
+  clearTimeout(scanTimer);
+  try { zxReader && zxReader.reset(); } catch (e) {} zxReader = null;
+  if (scanStream) { scanStream.getTracks().forEach(t => t.stop()); scanStream = null; }
+  try { const v = $("scanVid"); const so = v.srcObject; if (so && so.getTracks) so.getTracks().forEach(t => t.stop()); v.pause(); v.srcObject = null; } catch (e) {}
+  if (keepOpen !== true) closeDlg("dlgScan");
+}
+function scanTyped() { const v = $("scanType").value.trim(); if (!v) { toast("Type the code"); return; } scanFound(v); }
+$("scanType").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); scanTyped(); } });
+$("dlgScan").addEventListener("cancel", e => { e.preventDefault(); scanStop(); });
+
 function renderProducts() {
-  renderSizeChips("pSizeChips", "pSize", $("pCat").value);
+  renderSizeChips("pSizeChips", "pSize", $("pCat").value); renderMulti();
+  if (!$("bulkRows").children.length) bulkAddRow(4);
   const q = $("pSearch").value.trim().toLowerCase(), cat = $("pFilterCat").value, fs = $("pFilterStock").value;
   const list = DB.products.filter(p => (!cat || p.cat === cat) && (!fs || (fs === "low" ? p.stock > 0 && p.stock <= 2 : p.stock <= 0)) && (!q || q.split(/\s+/).every(w => (p.name + " " + p.code + " " + p.size + " " + p.cat).toLowerCase().includes(w))))
     .sort((a, b) => a.name.localeCompare(b.name) || String(a.size).localeCompare(String(b.size), undefined, { numeric: true }));
@@ -1298,20 +1625,25 @@ function renderProducts() {
     <td class="small">${esc(p.code)}</td><td><b>${esc(p.name)}</b></td><td class="small">${esc(p.cat)}</td><td>${esc(p.size)}</td>
     <td class="num">${inr(p.mrp)}</td><td class="num">${inr(p.price)}</td>
     <td class="num"><span class="tag ${p.stock <= 0 ? "c" : p.stock <= 2 ? "low" : "ok"}">${p.stock}</span></td>
-    <td style="white-space:nowrap"><button class="btn sm" data-edit="${esc(p.id)}">Edit</button> <button class="btn sm" data-stock="${esc(p.id)}">+ Stock</button> <button class="btn sm danger" data-pdel="${esc(p.id)}">✕</button></td></tr>`).join("");
+    <td style="white-space:nowrap"><button class="btn sm" data-edit="${esc(p.id)}">Edit</button> <button class="btn sm" data-stock="${esc(p.id)}">+ Stock</button> <button class="btn sm" data-lbl="${esc(p.id)}" title="Print barcode label">🏷</button> <button class="btn sm danger" data-pdel="${esc(p.id)}">✕</button></td></tr>`).join("");
   const units = DB.products.reduce((s, p) => s + Math.max(0, p.stock), 0), val = DB.products.reduce((s, p) => s + Math.max(0, p.stock) * p.price, 0);
   $("pSummary").textContent = DB.products.length + " products · " + units + " pcs in stock · stock value " + inr(val) + " (selling price)" + (list.length > 500 ? " · showing first 500" : "");
 }
 ["pSearch", "pFilterCat", "pFilterStock"].forEach(id => $(id).addEventListener("input", renderProducts));
 $("pRows").addEventListener("click", async e => {
   const ed = e.target.closest("[data-edit]"), sk = e.target.closest("[data-stock]"), dl = e.target.closest("[data-pdel]");
-  if (ed) { const p = DB.products.find(x => x.id === ed.dataset.edit); if (!p) return; $("pId").value = p.id; $("pName").value = p.name; $("pCat").value = p.cat; $("pSize").value = p.size; $("pCode").value = p.code; $("pMrp").value = p.mrp; $("pPrice").value = p.price; $("pCost").value = p.cost || ""; $("pStock").value = p.stock; sizeListFor(p.cat); window.scrollTo({ top: 0, behavior: "smooth" }); $("pName").focus(); }
+  if (ed) { const p = DB.products.find(x => x.id === ed.dataset.edit); if (!p) return; $("pMulti").checked = false; multiSizes = []; renderMulti(); $("pId").value = p.id; $("pName").value = p.name; $("pCat").value = p.cat; $("pSize").value = p.size; $("pCode").value = p.code; $("pMrp").value = p.mrp; $("pPrice").value = p.price; $("pCost").value = p.cost || ""; $("pStock").value = p.stock; sizeListFor(p.cat); window.scrollTo({ top: 0, behavior: "smooth" }); $("pName").focus(); }
   if (sk) {
     const p = DB.products.find(x => x.id === sk.dataset.stock); if (!p) return;
-    const v = prompt("Add how many pcs of " + p.name + (p.size ? " (" + p.size + ")" : "") + "?\n(use minus for damaged/removed, e.g. -1)", "1");
-    if (v === null) return; const n = Math.round(num(v)); if (!n) return;
-    p.stock = (p.stock || 0) + n; persist(); renderProducts(); toast(p.name + ": stock now " + p.stock);
+    $("skTitle").textContent = "Add stock · " + p.name + (p.size ? " (" + p.size + ")" : "");
+    $("skNow").textContent = "Now in stock: " + p.stock + " pcs · code " + p.code;
+    $("skQty").value = "1";
+    $("skOk").onclick = () => { const raw = $("skQty").value.trim(); if (!/^[-+]?\d{1,5}$/.test(raw)) { toast("Type only the number of pieces (e.g. 5)"); $("skQty").select(); return; } const n = Math.round(num(raw)); if (!n) { toast("Enter pieces"); return; } if ((p.stock || 0) + n < 0) { toast("Only " + p.stock + " pcs in stock — cannot remove " + (-n)); return; } p.stock = (p.stock || 0) + n; persist(); closeDlg("dlgStock"); renderProducts(); toast(p.name + (p.size ? " (" + p.size + ")" : "") + ": stock now " + p.stock); };
+    $("skQty").onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); setTimeout(() => $("skOk").click(), 0); } };
+    openDlg("dlgStock"); setTimeout(() => $("skQty").select(), 50);
   }
+  const lb = e.target.closest("[data-lbl]");
+  if (lb) { const p = DB.products.find(x => x.id === lb.dataset.lbl); if (p) printLabels([p]); }
   if (dl) {
     const p = DB.products.find(x => x.id === dl.dataset.pdel); if (!p) return;
     if (!(await needPin("Enter owner PIN to delete a product"))) return;
@@ -1319,7 +1651,7 @@ $("pRows").addEventListener("click", async e => {
     DB.products = DB.products.filter(x => x !== p); persist(); renderProducts(); toast("Deleted");
   }
 });
-function csvCell(v) { v = String(v == null ? "" : v); if (/^[=+\-@]/.test(v)) v = "'" + v; return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+function csvCell(v) { v = String(v == null ? "" : v); if (/^[=+\-@]/.test(v) && !/^-?\d+(\.\d+)?$/.test(v)) v = "'" + v; return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
 function downloadFile(name, text, type) {
   const blob = new Blob([(type ? "" : "\ufeff") + text], { type: type || "text/csv;charset=utf-8" });
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
@@ -1348,11 +1680,12 @@ $("csvIn").addEventListener("change", async e => {
   const rows = parseCSV(await f.text()); if (rows.length < 2) { toast("CSV is empty"); return; }
   const h = rows[0].map(x => x.trim().toLowerCase());
   const ix = k => h.indexOf(k);
-  if (ix("name") < 0 || ix("mrp") < 0) { alert("CSV needs at least columns: name, mrp\nOptional: code, category, size, price, cost, stock"); return; }
-  let added = 0, updated = 0;
-  rows.slice(1).forEach(r => {
+  if (ix("name") < 0 || ix("mrp") < 0) { msgDlg("Wrong CSV", "CSV needs at least columns: name, mrp. Optional: code, category, size, price, cost, stock"); return; }
+  let added = 0, updated = 0, skipped = [];
+  rows.slice(1).forEach((r, ri) => {
+    if (!r.some(x => String(x || "").trim())) return;
     const g = k => ix(k) >= 0 ? String(r[ix(k)] || "").replace(/^'/, "").trim() : "";
-    const name = g("name"), mrp = num(g("mrp")); if (!name || !(mrp > 0)) return;
+    const name = g("name"), mrp = num(g("mrp")); if (!name || !(mrp > 0)) { skipped.push(ri + 2); return; }
     const code = g("code"), ex = code ? findProductByCode(code) : null;
     const has = k => ix(k) >= 0 && g(k) !== "";
     if (ex) {
@@ -1369,7 +1702,8 @@ $("csvIn").addEventListener("change", async e => {
       DB.products.push({ id: uid(), code: code || nextCode(), created: new Date().toISOString(), name, cat: g("category") || "Other", size: g("size"), mrp: r2(mrp), price, cost: r2(num(g("cost"))), stock: Math.round(num(g("stock"))) }); added++;
     }
   });
-  persist(); renderProducts(); toast("Imported: " + added + " new, " + updated + " updated");
+  persist(); renderProducts(); toast("Imported: " + added + " new, " + updated + " updated" + (skipped.length ? " · " + skipped.length + " row(s) skipped" : ""));
+  if (skipped.length) msgDlg("⚠️ Some rows skipped", skipped.length + " row(s) were NOT imported because name or MRP was missing/wrong — CSV line(s): " + skipped.slice(0, 30).join(", ") + (skipped.length > 30 ? " …" : "") + "\nTip: write MRP as a plain number like 1299 (no commas).");
 });
 
 /* ---------------- CUSTOMERS ---------------- */
@@ -1431,7 +1765,7 @@ function exportGoogleContacts(kind) {
   toast("📇 " + rows.length + " contact(s) in the file — now import it into each Google account");
 }
 // like csvCell but never adds a leading ' (Google would keep it in names and numbers like +91)
-function gcsvCell(v) { v = String(v == null ? "" : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+function gcsvCell(v) { v = String(v == null ? "" : v); if (/^[=@]/.test(v) || /^[-+][^\d\s]/.test(v)) v = "'" + v; return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
 function updateContactInfo() {
   if (!$("gcInfo")) return;
   const all = contactRows("all").length, fresh = contactRows("new").length, withB = [...customerIndex().values()].filter(c => c.dob && cleanMobile(c.mobile).length === 10).length;
@@ -1444,7 +1778,9 @@ function exportCustomersCSV() {
 }
 
 /* ---------------- REPORTS ---------------- */
+let curRange = "today";
 function setRange(r) {
+  curRange = r || "";
   const t = new Date(), d = n => { const x = new Date(t); x.setDate(x.getDate() + n); return dkey(x); };
   document.querySelectorAll("#rRange .chip").forEach(c => c.classList.toggle("on", c.dataset.r === r));
   if (r === "today") { $("rFrom").value = d(0); $("rTo").value = d(0); }
@@ -1480,14 +1816,15 @@ function reportData() {
 }
 function renderReports() {
   if (!$("rFrom").value && !$("rTo").value) { setRange("today"); return; }
+  if (curRange && renderReports.day !== dkey(new Date())) { renderReports.day = dkey(new Date()); setRange(curRange); return; }
   const R = reportData();
   const stat = (l, v) => `<div class="stat"><span>${esc(l)}</span><b>${esc(v)}</b></div>`;
   $("rStats").innerHTML = stat("Sales", inr(R.sales)) + stat("Bills", R.count) + stat("Pcs sold", R.qty) + stat("Avg bill", inr(R.count ? R.sales / R.count : 0)) + stat("Discount given", inr(R.disc)) + stat("Customers", R.customers.size)
     + (R.costKnown && R.count ? stat("Profit (approx)", inr(R.sales - R.cost)) : "") + (R.cancelled ? stat("Cancelled bills", R.cancelled) : "");
   const top = [...R.items.entries()].sort((a, b) => b[1].s - a[1].s).slice(0, 15);
-  $("rTop").innerHTML = top.length ? top.map(([k, v]) => `<tr><td>${esc(k)}</td><td class="num">${v.q}</td><td class="num">${inr(v.s)}</td></tr>`).join("") : `<tr><td colspan="3" class="muted">No sales in this period</td></tr>`;
-  $("rPay").innerHTML = Object.entries(R.pay).map(([k, v]) => `<tr><td>${k}</td><td class="num"><b>${inr(v)}</b></td></tr>`).join("");
-  $("rCat").innerHTML = [...R.cats.entries()].sort((a, b) => b[1].s - a[1].s).map(([k, v]) => `<tr><td>${esc(k)}</td><td class="num">${v.q} pcs</td><td class="num">${inr(v.s)}</td></tr>`).join("") || `<tr><td class="muted">—</td></tr>`;
+  $("rTop").innerHTML = top.length ? top.map(([k, v]) => `<tr><td>${esc(k)}</td><td class="num">${esc(v.q)}</td><td class="num">${inr(v.s)}</td></tr>`).join("") : `<tr><td colspan="3" class="muted">No sales in this period</td></tr>`;
+  $("rPay").innerHTML = Object.entries(R.pay).map(([k, v]) => `<tr><td>${esc(k)}</td><td class="num"><b>${inr(v)}</b></td></tr>`).join("");
+  $("rCat").innerHTML = [...R.cats.entries()].sort((a, b) => b[1].s - a[1].s).map(([k, v]) => `<tr><td>${esc(k)}</td><td class="num">${esc(v.q)} pcs</td><td class="num">${inr(v.s)}</td></tr>`).join("") || `<tr><td class="muted">—</td></tr>`;
   $("rStaff").innerHTML = [...R.staff.entries()].sort((a, b) => b[1].s - a[1].s).map(([k, v]) => `<tr><td>${esc(k)}</td><td class="num">${v.n} bills</td><td class="num">${inr(v.s)}</td></tr>`).join("") || `<tr><td class="muted">—</td></tr>`;
 }
 function shareReport() {
@@ -1521,7 +1858,7 @@ async function fillSettings() {
     <div><label>${esc(k)} store name</label><input data-st="${esc(k)}" data-f="name" value="${esc(S.stores[k].name)}"></div>
     <div style="flex:2 1 260px"><label>Address</label><input data-st="${esc(k)}" data-f="addr" value="${esc(S.stores[k].addr)}"></div>
     <div><label>Phone</label><input data-st="${esc(k)}" data-f="phone" value="${esc(S.stores[k].phone)}"></div></div>`).join("");
-  $("sNoBox").innerHTML = Object.keys(S.stores).map(k => `<div><label>Next ${esc(k)} bill no.</label><input data-no="${esc(k)}" inputmode="numeric" value="${S.nextNo[k] || 1}"></div>`).join("");
+  $("sNoBox").innerHTML = Object.keys(S.stores).map(k => `<div><label>Next ${esc(k)} bill no.</label><input data-no="${esc(k)}" inputmode="numeric" value="${esc(S.nextNo[k] || 1)}"></div>`).join("");
   $("dataInfo").textContent = DB.bills.length + " bills, " + DB.products.length + " products saved on this device · " + Math.round((localStorage.getItem(KEY) || "").length / 1024) + " KB used" + (S.lastBackup ? " · last backup " + fmtDT(S.lastBackup) : " · no backup yet");
 }
 $("sStore").addEventListener("change", async () => {
@@ -1566,25 +1903,27 @@ function exportBackup() {
   checkBackupBanner(); toast("Backup downloaded — send it to yourself on WhatsApp/Drive");
 }
 function readBackup(file) {
-  return file.text().then(t => { const j = JSON.parse(t); const d = j && j.data; if (!d || !Array.isArray(d.bills) || !d.settings) throw new Error("Not a HUNTER backup file"); return d; });
+  return file.text().then(t => { let j; try { j = JSON.parse(t); } catch (e) { throw new Error("This file is damaged or is not a backup"); } const d = j && j.data; if (!d || typeof d !== "object" || !Array.isArray(d.bills) || !d.settings || typeof d.settings !== "object") throw new Error("Not a HUNTER backup file"); if (!Array.isArray(d.products)) throw new Error("Not a full HUNTER backup file (products missing)"); if (!d.custs || typeof d.custs !== "object") d.custs = {}; return d; });
 }
 $("restoreIn").addEventListener("change", async e => {
   const f = e.target.files[0]; e.target.value = ""; if (!f) return;
-  let d; try { d = await readBackup(f); } catch (err) { alert("Cannot read this file: " + err.message); return; }
+  let d; try { d = await readBackup(f); } catch (err) { msgDlg("Cannot read this file", err.message + ". Choose the HUNTER_backup….json file."); return; }
   if (!(await needPin("Enter owner PIN to restore a backup"))) return;
   if (!(await confirmDlg("Restore backup?", "This REPLACES everything on this device with the backup (" + d.bills.length + " bills, " + d.products.length + " products). Take a backup of the current data first if unsure.", "Restore"))) return;
   const keepStore = DB.settings.store;
-  localStorage.setItem(KEY, JSON.stringify(d)); load(); DB.settings.store = keepStore in DB.settings.stores ? keepStore : DB.settings.store;
+  const oldRaw = localStorage.getItem(KEY);
+  try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (err) { msgDlg("NOT restored", "Phone storage is full. (" + err.message + ")"); try { if (oldRaw) localStorage.setItem(KEY, oldRaw); } catch (e2) {} return; }
+  load(); DB.settings.store = keepStore in DB.settings.stores ? keepStore : DB.settings.store;
   persist(); refreshHeader(); fillSettings(); toast("Backup restored");
 });
 $("mergeIn").addEventListener("change", async e => {
   const f = e.target.files[0]; e.target.value = ""; if (!f) return;
-  let d; try { d = await readBackup(f); } catch (err) { alert("Cannot read this file: " + err.message); return; }
+  let d; try { d = await readBackup(f); } catch (err) { msgDlg("Cannot read this file", err.message + ". Choose the HUNTER_backup….json file."); return; }
   const byId = new Map(DB.bills.map(b => [b.id, b])); let added = 0, cancelled = 0, clash = 0;
   const nos = new Set(DB.bills.map(b => b.no));
   d.bills.map(normBill).filter(Boolean).forEach(b => {
     const ex = byId.get(b.id);
-    if (ex) { if (b.status === "cancelled" && ex.status !== "cancelled") { ex.status = "cancelled"; ex.cancelledAt = b.cancelledAt || new Date().toISOString(); ex.items.forEach(it => { if (it.pid) { const p = DB.products.find(p => p.id === it.pid); if (p) p.stock = (p.stock || 0) + it.qty; } }); cancelled++; } return; }
+    if (ex) { if (b.status === "cancelled" && ex.status !== "cancelled") { ex.status = "cancelled"; ex.cancelledAt = b.cancelledAt || new Date().toISOString(); if (!ex.store || ex.store === DB.settings.store) ex.items.forEach(it => { if (it.pid) { const p = DB.products.find(p => p.id === it.pid); if (p) p.stock = (p.stock || 0) + it.qty; } }); cancelled++; } return; }
     if (nos.has(b.no)) clash++;
     DB.bills.push(b); byId.set(b.id, b); nos.add(b.no); added++;
   });
@@ -1596,7 +1935,13 @@ $("mergeIn").addEventListener("change", async e => {
     if (!mine) { DB.custs[m] = v; if (v.dob) bAdded++; }
     else { if (!mine.name && v.name) mine.name = v.name; if (!mine.dob && v.dob && !(mine.dobDeleted && mine.dobDeleted > (v.updated || ""))) { mine.dob = v.dob; mine.year = v.year; bAdded++; } } });
   persist(); refreshHeader(); fillSettings(); checkBdayBanner(); toast((bAdded ? bAdded + " birthday(s) + " : "") + "Merged " + added + " bill(s)" + (cancelled ? ", " + cancelled + " cancellation(s)" : "") + " from the other backup");
-  if (clash) alert("⚠️ " + clash + " merged bill(s) have the same bill number as a bill already here. This happens when two counters are set to the same store. Set each counter to its own store in Settings.");
+  if (clash) msgDlg("⚠️ Same bill numbers", clash + " merged bill(s) have the same bill number as a bill already here. This happens when two counters are set to the same store. Set each counter to its own store in Settings.");
+});
+
+/* ---------------- other tab / window saved ---------------- */
+window.addEventListener("storage", e => {
+  if (e.key !== KEY || e.newValue == null) return;
+  try { load(); refreshHeader(); if (curView !== "settings" && curView !== "bill") show(curView); else checkBdayBanner(); toast("Updated with changes from another window"); } catch (err) {}
 });
 
 /* ---------------- keys ---------------- */
@@ -1624,7 +1969,7 @@ function resetCats() {
   $("sCats").value = ALL_CATS.concat(mine).join(", ");
   toast("Full list added — press Save settings");
 }
-window.App = { resetCats, exportGoogleContacts, saveBirthday, resetBirthdayForm, exportBirthdaysCSV, goBirthdays, saveBill, clearBill, quickItemDlg, addQuick, closeDlg, saveProduct, resetProductForm, exportProductsCSV, exportCustomersCSV, exportBillsCSV, shareReport, saveSettings, exportBackup, pinOk, pinCancel };
+window.App = { scanFor, scanStop, scanTyped, stockIn, printLabels, bulkAddRow, bulkSave, resetCats, exportGoogleContacts, saveBirthday, resetBirthdayForm, exportBirthdaysCSV, goBirthdays, saveBill, clearBill, quickItemDlg, addQuick, closeDlg, saveProduct, resetProductForm, exportProductsCSV, exportCustomersCSV, exportBillsCSV, shareReport, saveSettings, exportBackup, pinOk, pinCancel };
 })();
 </script>
 </body>
