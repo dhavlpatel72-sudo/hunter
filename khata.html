@@ -1,0 +1,1755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111111">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="HUNTER Khata">
+<title>HUNTER Khata Book</title>
+<style>
+:root{
+  --bg:#f4f1ea; --card:#ffffff; --ink:#17150f; --muted:#6f6a5e; --line:#e4ded0;
+  --gold:#b8872b; --gold2:#e8c478; --dark:#121110; --ok:#1d7a46; --bad:#b3261e; --soft:#faf7f0;
+  --r:12px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.4;overflow-x:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+header.top{background:var(--dark);color:#fff;display:flex;align-items:center;gap:14px;padding:10px 16px;position:sticky;top:0;z-index:20}
+.brand{font-weight:800;letter-spacing:2px;font-size:19px;color:var(--gold2);white-space:nowrap}
+.brand small{display:block;font-size:10px;letter-spacing:1px;color:#bdb6a6;font-weight:500}
+.storepill{background:#2a2722;border:1px solid #4a443a;color:#f1e6cc;border-radius:999px;padding:5px 12px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
+nav.tabs{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav.tabs button{background:transparent;border:0;color:#cfc8b8;padding:8px 10px;border-radius:8px;font-weight:600;font-size:14px}
+nav.tabs button.on{background:var(--gold);color:#16130c}
+nav.tabs button i{font-style:normal}
+nav.tabs button b{font-weight:inherit}
+input,select,textarea{font-size:16px}
+main{max-width:1100px;margin:0 auto;padding:14px}
+.view{display:none}.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:12px;min-width:0}
+.card h2{margin:0 0 10px;font-size:17px}
+.card h3{margin:0 0 8px;font-size:15px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.row>*{flex:1 1 125px;min-width:0}
+label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px}
+input,select,textarea{width:100%;padding:10px 11px;border:1px solid #d6cfbf;border-radius:9px;background:#fff;min-height:44px;max-width:100%}
+input[readonly]{background:#f3efe6;color:#555}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold2);border-color:var(--gold)}
+.btn{border:1px solid #cfc6b2;background:#fff;border-radius:9px;padding:10px 14px;font-weight:700;min-height:44px}
+.btn.pri{background:var(--dark);color:#fff;border-color:var(--dark)}
+.btn.gold{background:var(--gold);color:#17130b;border-color:var(--gold)}
+.btn.wa{background:#1f9e53;color:#fff;border-color:#1f9e53}
+.btn.danger{color:var(--bad);border-color:#e7b9b5}
+.btn.sm{padding:6px 10px;min-height:36px;font-size:13px}
+.btn.full{width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap}
+.btnrow>.btn{flex:1 1 auto}
+@media(max-width:900px){nav.tabs{width:100%;margin-left:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}nav.tabs button{padding:3px 0;font-size:12px;line-height:1.15;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:rgba(255,255,255,.06);min-width:0}nav.tabs button i{font-size:17px;line-height:1.1}nav.tabs button b{white-space:nowrap;letter-spacing:-.3px;max-width:100%;overflow:hidden;text-overflow:ellipsis}header.top{flex-wrap:wrap;padding:6px 10px;gap:5px 10px}}
+@media(max-width:900px) and (max-height:500px){nav.tabs{grid-template-columns:repeat(9,minmax(0,1fr))}nav.tabs button{min-height:40px;gap:0}nav.tabs button i{font-size:14px}.brand{font-size:15px}.brand small{display:none}}
+@media(max-height:700px){header.top{padding:4px 8px;gap:4px 8px}.brand{font-size:15px;letter-spacing:1.5px;line-height:1.2}.brand small{display:none}.storepill{padding:2px 10px;font-size:12px}nav.tabs button{min-height:42px}}
+@media(max-width:350px){header.top{padding:5px 4px}nav.tabs{gap:2px}nav.tabs button{font-size:11px}nav.tabs button b{letter-spacing:-.6px}main{padding:10px 8px}.card{padding:11px}}
+.muted{color:var(--muted)}
+.small{font-size:12.5px}
+.big{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
+.neg{color:var(--bad);font-weight:700}
+.pos{color:var(--ok);font-weight:700}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid #d6cfbf;background:#fff;border-radius:999px;padding:8px 13px;font-weight:700;font-size:13px;min-height:38px}
+.chip.on{background:var(--dark);color:#fff;border-color:var(--dark)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.stat{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px;min-width:0;overflow-wrap:anywhere}
+.stat b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.stat span{font-size:11.5px;color:var(--muted);font-weight:700;text-transform:uppercase}
+.tag{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:#eee;white-space:nowrap}
+.tag.c{background:#fde2df;color:var(--bad)}
+.tag.ok{background:#dff3e6;color:var(--ok)}
+.tag.low{background:#fff0d0;color:#8a5a00}
+.banner{background:#fff6dd;border:1px solid #f0d58e;border-radius:10px;padding:10px 14px;margin-bottom:12px;display:none;gap:10px;align-items:center;flex-wrap:wrap}
+.banner.show{display:flex}
+.banner.bad{background:#fde2df;border-color:#e7a29b}
+dialog{border:0;border-radius:14px;padding:0;max-width:520px;width:calc(100% - 20px);box-shadow:0 20px 60px rgba(0,0,0,.3);max-height:calc(100% - 16px);overflow:auto}
+dialog::backdrop{background:rgba(10,8,5,.55)}
+.dlg{padding:16px}
+.dlg h3{margin:0 0 12px}
+.dlgbtns{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap;position:sticky;bottom:0;background:#fff;padding:10px 0 4px;z-index:2}
+.dlgbtns .btn{flex:1 1 auto}
+.fld{margin-bottom:10px}
+.err{color:var(--bad);font-weight:700;min-height:1em;margin-top:4px}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);bottom:auto;transform:translateX(-50%);background:var(--dark);color:#fff;padding:11px 18px;border-radius:10px;font-weight:600;z-index:1000;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
+.toast.show{opacity:1}
+.ro{opacity:.6}
+#cfChkW{display:flex;gap:10px;align-items:center;margin-top:12px;font-weight:700;text-transform:none;letter-spacing:normal;font-size:15px;color:inherit}#cfChkW input{width:22px;height:22px;flex:0 0 auto}#cfChkW[hidden]{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* dialogs: the sticky Cancel/Save bar must never hide the field being typed in (iPhone SE) */
+dialog{scroll-padding-bottom:var(--barh,84px);scroll-padding-top:8px}
+dialog .dlg:focus{outline:none}
+
+.empty{padding:18px;text-align:center;color:var(--muted)}
+/* Aaj */
+.daybar{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.daybar input{flex:1 1 140px;min-width:0;width:auto}
+.daybar .btn{flex:0 0 auto}
+.boxes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:640px){.boxes{grid-template-columns:minmax(0,1fr)}}
+.ln{display:flex;justify-content:space-between;gap:8px;padding:4px 0;font-variant-numeric:tabular-nums}
+.ln.tot{border-top:2px solid var(--ink);margin-top:4px;padding-top:8px;font-size:20px;font-weight:800}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tile{border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:10px 4px;font-weight:700;font-size:13px;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;min-width:0;overflow-wrap:anywhere}
+.tile i{font-style:normal;font-size:22px}
+.grp{margin-top:8px}
+.grp h4{margin:8px 0 2px;font-size:13px;display:flex;justify-content:space-between;gap:8px;color:var(--muted);text-transform:uppercase;letter-spacing:.3px}
+.ent{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);align-items:center;cursor:pointer}
+.ent>div:first-child{min-width:0;overflow-wrap:anywhere}
+.ent .am{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.list .it{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.list .it>div:first-child{min-width:0;overflow-wrap:anywhere}
+.list .it .am{text-align:right;font-weight:800;white-space:nowrap}
+.bar{height:10px;background:var(--gold);border-radius:6px;margin-top:3px}
+.barrow{padding:6px 0;border-bottom:1px solid var(--line)}
+/* statements: table on wide screens, cards at 430px and below */
+table{width:100%;border-collapse:collapse}
+th,td{padding:7px 5px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:13.5px}
+th{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.3px}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:430px){
+  table.st thead{display:none}
+  table.st,table.st tbody{display:block;width:100%}
+  table.st tr{display:flex;flex-wrap:wrap;gap:2px 12px;padding:8px 0;border-bottom:1px solid var(--line)}
+  table.st td{display:block;border:0;padding:0;text-align:left!important;min-width:0;overflow-wrap:anywhere}
+  table.st td.cn{flex:1 1 100%;font-weight:700}
+  table.st td[data-l]::before{content:attr(data-l) " ";font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase}
+}
+.totbox{background:var(--dark);color:#fff;border-radius:10px;padding:10px 12px;margin-bottom:10px}
+.totbox b{color:var(--gold2);font-size:20px}
+.savebar{position:sticky;bottom:0;z-index:15;background:var(--bg);padding:8px 0}
+.setup{max-width:560px;margin:0 auto}
+#printArea{display:none}
+@media print{
+  body.printing>*:not(#printArea){display:none!important}
+  body.printing #printArea{display:block}
+  #printArea{font-size:12px} #printArea table td,#printArea table th{font-size:11px}
+}
+</style>
+</head>
+<body>
+<header class="top" id="hdr">
+  <div class="brand">HUNTER · KHATA BOOK<small>ROJMEL · DAILY ACCOUNTS</small></div>
+  <div class="storepill" id="storePill">—</div>
+  <nav class="tabs" id="tabs">
+    <button data-v="aaj" class="on"><i>🏠</i> <b>Aaj</b></button>
+    <button data-v="vyapari"><i>📒</i> <b>Vyapari</b></button>
+    <button data-v="maal"><i>📦</i> <b>Maal</b></button>
+    <button data-v="angadia"><i>🚚</i> <b>Angadia</b></button>
+    <button data-v="staff"><i>👥</i> <b>Staff</b></button>
+    <button data-v="kharcha"><i>💸</i> <b>Kharcha</b></button>
+    <button data-v="lena"><i>🤝</i> <b>Lena/Dena</b></button>
+    <button data-v="report"><i>📊</i> <b>Report</b></button>
+    <button data-v="settings"><i>⚙️</i> <b>Settings</b></button>
+  </nav>
+</header>
+
+<main>
+  <div class="banner bad" id="dmgBanner"><span>⚠️ <b>Saved khata data could not be read.</b> A copy was kept and the app started fresh. Please restore your latest backup (Settings → Restore).</span></div>
+  <div class="banner" id="backupBanner"><span>💾 <b>Backup:</b> <span id="backupMsg"></span></span><button class="btn sm gold" data-act="backup">Download backup</button></div>
+
+  <!-- ============ SETUP (first run) ============ -->
+  <section class="view" id="v-setup">
+    <div class="setup">
+      <div class="card">
+        <h2>👋 Welcome — set up Khata Book</h2>
+        <div class="small muted" style="margin-bottom:10px">Do this once on each phone. You can change everything later in ⚙️ Settings.</div>
+        <div class="fld"><label for="suShop">Shop name</label><input id="suShop" value="HUNTER" maxlength="40"></div>
+        <div class="row">
+          <div class="fld"><label for="suKL">Store 1 (KL) name</label><input id="suKL" maxlength="40"></div>
+          <div class="fld"><label for="suKD">Store 2 (KD) name</label><input id="suKD" maxlength="40"></div>
+        </div>
+        <div class="small muted" id="suBillNote" style="margin:-4px 0 8px"></div>
+        <div class="fld"><label id="suStoreL">This phone is at (current store)</label><div class="chips" id="suStore" role="group" aria-labelledby="suStoreL"></div></div>
+        <div class="fld"><label for="suPin">Owner PIN (4–6 digits)</label><input id="suPin" type="password" inputmode="numeric" maxlength="6" value="0000" autocomplete="off"><div class="small muted">Default PIN is 0000. PIN is asked before deleting, editing old entries, changing a galla count, restore and merge.</div></div>
+      </div>
+      <div class="card">
+        <h2>💰 Opening balance (shuruaat)</h2>
+        <div class="small muted" style="margin-bottom:8px">Cash in the galla and money in the bank/UPI on the opening date. Only this phone's own store can be filled in. The other store's opening is set on that store's phone and comes here when you merge its backup.</div>
+        <div class="fld"><label for="suDay">Opening date</label><input type="date" id="suDay"></div>
+        <div id="suOpen"></div>
+        <div class="err" id="suErr"></div>
+        <button class="btn gold full" id="suSave">✅ Start Khata Book</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ AAJ ============ -->
+  <section class="view" id="v-aaj">
+    <div class="card">
+      <div class="daybar">
+        <button class="btn" id="dPrev" aria-label="Previous day">◀</button>
+        <input type="date" id="dDay" aria-label="Day shown">
+        <button class="btn" id="dNext" aria-label="Next day">▶</button>
+        <button class="btn gold" id="dToday">Today</button>
+      </div>
+      <div class="chips stsel" data-for="aaj" style="margin-top:8px"></div>
+      <div class="small muted" id="dInfo" style="margin-top:6px"></div>
+    </div>
+    <div class="banner bad" id="negBanner"></div>
+    <div class="boxes">
+      <div class="card" id="gallaBox"></div>
+      <div class="card" id="bankBox"></div>
+    </div>
+    <div class="card">
+      <h3>➕ Add entry</h3>
+      <div class="tiles" id="tiles">
+        <button class="tile" data-add="sale"><i>💰</i>Sale</button>
+        <button class="tile" data-add="expense"><i>💸</i>Expense</button>
+        <button class="tile" data-add="salary"><i>👤</i>Salary / Advance</button>
+        <button class="tile" data-add="suppay"><i>📒</i>Pay vyapari</button>
+        <button class="tile" data-add="purchase"><i>📦</i>Maal aaya</button>
+        <button class="tile" data-add="angadia"><i>🚚</i>Angadia</button>
+        <button class="tile" data-add="udhaar"><i>🧾</i>Udhaar received</button>
+        <button class="tile" data-add="income"><i>➕</i>Other income</button>
+        <button class="tile" data-add="lena"><i>🤝</i>Diya / Liya</button>
+      </div>
+      <button class="btn pri full" id="impBtn" style="margin-top:10px">📥 Import sale from HUNTER billing</button>
+    </div>
+    <div class="card"><h3 class="pos">⬇️ Money IN (aavak / jama)</h3><div id="lIn"></div></div>
+    <div class="card"><h3 class="neg">⬆️ Money OUT (jaavak / kharcha)</h3><div id="lOut"></div></div>
+    <div class="card"><h3>📝 Khata only (no cash moves)</h3><div id="lKhata"></div></div>
+    <div class="card"><h3>🪙 Galla count history</h3><div id="cntHist"></div></div>
+    <div class="btnrow" style="margin-bottom:14px"><button class="btn wa" id="aajWa">📲 WhatsApp</button><button class="btn" id="aajPrint">🖨 Print</button></div>
+  </section>
+
+  <!-- ============ VYAPARI ============ -->
+  <section class="view" id="v-vyapari">
+    <div id="vyList">
+      <div class="card" id="vyListCard">
+        <div class="chips stsel" data-for="vyapari"></div>
+        <div class="totbox" style="margin-top:10px" id="vyTot"></div>
+        <div class="row"><div><input id="vySearch" placeholder="Search" aria-label="Search vyapari" type="search"></div><div style="flex:0 0 auto"><button class="btn gold" id="vyAdd">➕ New vyapari</button></div></div>
+      </div>
+      <div class="card list" id="vyRows"></div>
+    </div>
+    <div id="vyStmt" style="display:none"></div>
+  </section>
+
+  <!-- ============ MAAL ============ -->
+  <section class="view" id="v-maal">
+    <div class="card">
+      <h2>📦 Maal aaya (daily purchase)</h2>
+      <div class="chips stsel" data-for="maal"></div>
+      <div class="chips rng" data-for="maal" style="margin-top:8px"></div>
+      <div class="row" style="margin-top:8px"><div><label for="maFrom">From</label><input type="date" id="maFrom"></div><div><label for="maTo">To</label><input type="date" id="maTo"></div></div>
+      <button class="btn gold full" style="margin-top:10px" data-add="purchase">➕ Maal aaya</button>
+    </div>
+    <div class="card" id="maSum"></div>
+    <div class="card list" id="maRows"></div>
+  </section>
+
+  <!-- ============ ANGADIA ============ -->
+  <section class="view" id="v-angadia">
+    <div class="card">
+      <h2>🚚 Angadia</h2>
+      <div class="small muted" style="margin-bottom:8px">Money sent to a vyapari through an angadia. Saving it adds a vyapari payment and the commission as an expense (Angadia commission).</div>
+      <div class="btnrow"><button class="btn gold" data-add="angadia">➕ Send money</button><button class="btn" id="anParty">➕ New angadia</button></div>
+      <div class="chips" id="anFilter" style="margin-top:10px"></div>
+    </div>
+    <div class="card list" id="anRows"></div>
+    <div class="card"><h3>Angadia parties</h3><div class="list" id="anParties"></div></div>
+  </section>
+
+  <!-- ============ STAFF ============ -->
+  <section class="view" id="v-staff">
+    <div id="sfList">
+      <div class="card"><div class="totbox" id="sfTot"></div><button class="btn gold full" id="sfAdd">➕ New staff</button></div>
+      <div class="card list" id="sfRows"></div>
+    </div>
+    <div id="sfStmt" style="display:none"></div>
+  </section>
+
+  <!-- ============ KHARCHA ============ -->
+  <section class="view" id="v-kharcha">
+    <div class="card">
+      <h2>💸 Kharcha (expenses)</h2>
+      <div class="chips stsel" data-for="kharcha"></div>
+      <div class="chips rng" data-for="kharcha" style="margin-top:8px"></div>
+      <div class="row" style="margin-top:8px"><div><label for="khFrom">From</label><input type="date" id="khFrom"></div><div><label for="khTo">To</label><input type="date" id="khTo"></div><div><label for="khCat">Category</label><select id="khCat"></select></div></div>
+      <button class="btn gold full" style="margin-top:10px" data-add="expense">➕ Add expense</button>
+    </div>
+    <div class="card"><div class="stats" id="khStats"></div></div>
+    <div class="card"><h3>Where money goes</h3><div id="khBars"></div></div>
+    <div class="card list" id="khRows"></div>
+  </section>
+
+  <!-- ============ LENA / DENA ============ -->
+  <section class="view" id="v-lena">
+    <div id="lnList">
+      <div class="card"><h2>🤝 Lena / Dena</h2><div class="small muted" style="margin-bottom:8px">Money given to (diya) or taken from (liya) any person — friends, family, other shops.</div><div class="totbox" id="lnTot"></div><div class="btnrow"><button class="btn gold" data-add="lena">➕ Diya / Liya</button><button class="btn" id="lnAdd">➕ New person</button></div></div>
+      <div class="card list" id="lnRows"></div>
+    </div>
+    <div id="lnStmt" style="display:none"></div>
+  </section>
+
+  <!-- ============ REPORT ============ -->
+  <section class="view" id="v-report">
+    <div class="card">
+      <div class="btnrow" style="margin-bottom:10px"><button class="btn wa" id="rpWa">📲 Send</button><button class="btn" id="rpCsv">⬇️ CSV</button><button class="btn" id="rpPrint">🖨 Print</button></div>
+      <div class="chips stsel" data-for="report"></div>
+      <div class="chips rng" data-for="report" style="margin-top:8px"></div>
+      <div class="row" style="margin-top:8px"><div><label for="rpFrom">From</label><input type="date" id="rpFrom"></div><div><label for="rpTo">To</label><input type="date" id="rpTo"></div></div>
+    </div>
+    <div class="card"><h3 id="rpTitle"></h3><div class="stats" id="rpStats"></div></div>
+    <div class="card"><h3>Details</h3><table id="rpTbl"><tbody></tbody></table></div>
+    <div class="card"><h3>Day by day</h3><table class="st" id="rpDays"><thead><tr><th>Date</th><th class="num">Sale</th><th class="num">IN</th><th class="num">OUT</th><th class="num">Galla close</th><th class="num">Count diff</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <!-- ============ SETTINGS ============ -->
+  <section class="view" id="v-settings">
+    <div class="card">
+      <h2>🏪 Shop &amp; this phone</h2>
+      <div class="fld"><label for="stShop">Shop name</label><input id="stShop" class="sf" maxlength="40"></div>
+      <div class="row"><div class="fld"><label for="stKL">Store KL name</label><input id="stKL" class="sf" maxlength="40"></div><div class="fld"><label for="stKD">Store KD name</label><input id="stKD" class="sf" maxlength="40"></div></div>
+      <div class="small muted" id="stBillNote" style="margin:-4px 0 8px"></div>
+      <div class="fld"><label for="stStore">This phone's store</label><select id="stStore" class="sf"></select></div>
+      <button class="btn pri" id="stSaveShop">Save</button>
+    </div>
+    <div class="card">
+      <h2>🔒 Owner PIN</h2>
+      <div class="row"><div class="fld"><label for="stPin">New PIN (4–6 digits)</label><input id="stPin" class="sf" type="password" inputmode="numeric" maxlength="6" autocomplete="off"></div></div>
+      <button class="btn pri" id="stSavePin">Change PIN</button>
+    </div>
+    <div class="card">
+      <h2>💰 Opening balances</h2>
+      <div class="small muted" style="margin-bottom:8px">Cash in galla and bank/UPI money at the start of the opening date. Galla closing of each day becomes the next day's opening automatically.</div>
+      <div id="stOpen"></div>
+      <button class="btn pri" id="stSaveOpen">Save opening</button>
+    </div>
+    <div class="card">
+      <h2>🏷 Expense categories</h2>
+      <div class="list" id="stCats"></div>
+      <div class="row" style="margin-top:8px"><div><label for="stNewCat" class="sr">New expense category</label><input id="stNewCat" class="sf" placeholder="New category" aria-label="New expense category" maxlength="40"></div><div style="flex:0 0 auto"><button class="btn gold" id="stAddCat">Add</button></div></div>
+    </div>
+    <div class="card">
+      <h2>💾 Backup, restore &amp; merge</h2>
+      <div class="small muted" id="stBackupInfo" style="margin-bottom:8px"></div>
+      <div class="btnrow">
+        <button class="btn gold" data-act="backup">💾 Download backup</button>
+        <button class="btn" id="stRestoreBtn">♻️ Restore backup</button>
+        <button class="btn" id="stMergeBtn">🔀 Merge other phone's backup</button>
+      </div>
+      <input type="file" id="stRestoreFile" accept=".json,application/json,text/plain" style="display:none">
+      <input type="file" id="stMergeFile" accept=".json,application/json,text/plain" style="display:none">
+      <div class="small muted" style="margin-top:8px">Merge = add the other store's phone backup into this phone. Both phones end up with the same khata. Do it both ways (KL ↔ KD) every day or two.</div>
+      <label style="margin-top:10px;display:flex;gap:8px;align-items:center;text-transform:none;font-size:14px;color:var(--ink)"><input type="checkbox" id="stRemind" style="width:auto;min-height:0"> Remind me daily to download a backup</label>
+    </div>
+    <div class="card"><h2>❓ Unknown date</h2><div class="small muted" style="margin-bottom:6px">Entries whose date was broken (from an old or damaged backup). They are not counted anywhere until you set a date.</div><div class="list" id="stUnknown"></div></div>
+    <div class="card"><h2>🧾 Billing app</h2><a class="btn gold" href="./index.html" style="display:inline-block;text-decoration:none">Open HUNTER Billing</a><div class="small muted" style="margin-top:6px">Khata Book only reads billing data (to import sales). It never changes your bills.</div></div>
+  </section>
+</main>
+
+<div id="printArea"></div>
+<div class="toast" id="toast"></div>
+
+<dialog id="dlgForm"><div class="dlg" tabindex="-1">
+  <h3 id="fmTitle"></h3>
+  <div id="fmBody"></div>
+  <div class="err" id="fmErr"></div>
+  <div class="dlgbtns" id="fmBtns"></div>
+</div></dialog>
+
+<dialog id="dlgInfo"><div class="dlg" tabindex="-1">
+  <h3 id="inTitle"></h3>
+  <div id="inBody"></div>
+  <div class="dlgbtns" id="inBtns"></div>
+</div></dialog>
+
+<dialog id="dlgPin"><div class="dlg" tabindex="-1">
+  <h3>🔒 Owner PIN</h3>
+  <div class="small muted" id="pinWhy" style="margin-bottom:8px"></div>
+  <label for="pinIn" class="sr">PIN</label><input id="pinIn" type="password" inputmode="numeric" maxlength="6" autocomplete="off">
+  <div class="err" id="pinErr"></div>
+  <div class="dlgbtns"><button class="btn" id="pinNo">Cancel</button><button class="btn pri" id="pinYes">OK</button></div>
+</div></dialog>
+
+<dialog id="dlgConfirm"><div class="dlg" tabindex="-1">
+  <h3 id="cfTitle">Are you sure?</h3>
+  <div id="cfMsg" class="muted" style="white-space:pre-line"></div>
+  <label id="cfChkW" class="small" hidden><input type="checkbox" id="cfChk" style="width:auto"><span id="cfChkL"></span></label>
+  <div class="dlgbtns"><button class="btn" id="cfNo">No</button><button class="btn danger" id="cfYes">Yes</button></div>
+</div></dialog>
+
+<dialog id="dlgMsg"><div class="dlg" tabindex="-1">
+  <h3 id="msTitle"></h3>
+  <div id="msMsg" style="white-space:pre-line"></div>
+  <div class="dlgbtns"><button class="btn pri" id="msOk">OK</button></div>
+</div></dialog>
+
+<script>
+"use strict";
+(function () {
+/* ================= basics ================= */
+const KEY = "hunter_khata_v1", BKEY = "hunter_billing_v1";
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const num = v => { const t = String(v == null ? "" : v).replace(/[\s,₹]/g, ""); if (!/^[-+]?(\d+\.?\d*|\.\d+)$/.test(t)) return NaN; return parseFloat(t); };
+const r2 = n => Math.round(n * 100) / 100;
+const P = x => Math.round(fin(x) * 100); // rupees → paise (integer)
+const inr = n => { n = +n; if (!isFinite(n)) n = 0; n = r2(n); const neg = n < 0; n = Math.abs(n); if (n > 1e15) n = 1e15; const [i, d] = n.toFixed(2).split("."); const s = i.length > 3 ? i.slice(0, -3).replace(/\B(?=(\d{2})+(?!\d))/g, ",") + "," + i.slice(-3) : i; return (neg ? "-" : "") + "₹" + s + (d === "00" ? "" : "." + d); };
+const inrP = p => inr(p / 100);
+const pad = (n, w) => String(n).padStart(w, "0");
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const dkey = d => { d = new Date(d); return d.getFullYear() + "-" + pad(d.getMonth() + 1, 2) + "-" + pad(d.getDate(), 2); };
+const todayKey = () => dkey(new Date());
+const nowISO = () => new Date().toISOString();
+const isObj = o => !!o && typeof o === "object" && !Array.isArray(o);
+const S_ = v => (v == null || typeof v === "object") ? "" : String(v);
+const fin = v => { v = typeof v === "string" && v.trim() === "" ? 0 : +v; return isFinite(v) ? v : 0; };
+const fin0 = v => Math.max(0, fin(v));
+const MAXAMT = 1e7;
+const isoOk = x => typeof x === "string" && x !== "" && isFinite(new Date(x).getTime());
+const dayStr = x => { x = S_(x); if (!/^\d{4}-\d{2}-\d{2}$/.test(x)) return ""; const y = +x.slice(0, 4), m = +x.slice(5, 7), d = +x.slice(8), t = new Date(y, m - 1, d); return y >= 1900 && y <= 2200 && t.getFullYear() === y && t.getMonth() === m - 1 && t.getDate() === d ? x : ""; };
+const monStr = x => { x = S_(x); return /^\d{4}-(0[1-9]|1[0-2])$/.test(x) && +x.slice(0, 4) >= 1900 && +x.slice(0, 4) <= 2200 ? x : ""; };
+const addDays = (day, n) => { const y = +day.slice(0, 4), m = +day.slice(5, 7), d = +day.slice(8); return dkey(new Date(y, m - 1, d + n)); };
+const addMon = (mon, n) => { const y = +mon.slice(0, 4), m = +mon.slice(5, 7) - 1 + n; return (y + Math.floor(m / 12)) + "-" + pad(((m % 12) + 12) % 12 + 1, 2); };
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const fmtDay = d => /^\d{4}-\d{2}-\d{2}$/.test(d) ? d.slice(8) + "-" + d.slice(5, 7) + "-" + d.slice(0, 4) : (d ? S_(d) : "❓ no date");
+const fmtMon = m => /^\d{4}-\d{2}$/.test(m) ? MONTHS[+m.slice(5) - 1] + " " + m.slice(0, 4) : S_(m);
+const WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const wday = d => WD[new Date(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8)).getDay()];
+const cleanPhone = m => { let d = String(m || "").replace(/\D/g, ""); if (d.length === 12 && d.startsWith("91")) d = d.slice(2); if (d.length === 11 && d.startsWith("0")) d = d.slice(1); return d; };
+const delFlag = v => { if (v === true || v === "true") return "true"; return typeof v === "string" && /^\d{4}-\d{2}-\d{2}T/.test(v) && isoOk(v) ? v : ""; };
+const updOf = v => isoOk(v) ? new Date(v).toISOString() : "1970-01-01T00:00:00.000Z";
+const amtErr = v => { const n = num(v); if (!(n > 0) || P(n) <= 0) return "Amount must be more than ₹0"; if (n > MAXAMT) return "Amount too big (max ₹1,00,00,000)"; return ""; };
+const clampAmt = v => { const n = r2(fin0(v)); return n > MAXAMT ? MAXAMT : n; };
+
+const ANGC = "Angadia commission";
+const DEF_CATS = ["Tea/Snacks (chai-nasta)", "Light bill", "Rent", "Transport", "Packing bags", "Repair", "Advertising", ANGC, "Water", "Mobile/Internet", "Other"];
+const STORES = ["KL", "KD"];
+const TYPES = ["sale", "expense", "salary", "suppay", "purchase", "supret", "udhaar", "income", "lena", "imp"];
+const MODE_L = { cash: "Cash", upi: "UPI", card: "Card", bank: "Bank", cheque: "Cheque", none: "—" };
+const M_SALE = [["cash", "Cash"], ["upi", "UPI"], ["card", "Card"]];
+const M_PAY = [["cash", "Cash"], ["upi", "UPI"], ["bank", "Bank"]];
+const M_SUP = [["cash", "Cash"], ["upi", "UPI"], ["bank", "Bank"], ["cheque", "Cheque"]];
+const SALK = { salary: "Salary (pagar)", advance: "Advance (upad)", bonus: "Bonus", deduction: "Deduction (kapat)", advcut: "Advance cut (upad vasool)" };
+const IMPK = {
+  scash: { d: "in", b: "cash", l: "Sale · Cash (billing)" }, supi: { d: "in", b: "bank", l: "Sale · UPI (billing)" }, scard: { d: "in", b: "bank", l: "Sale · Card (billing)" },
+  sdue: { d: null, b: null, l: "Udhaar sale (billing) — not cash" },
+  ucash: { d: "in", b: "cash", l: "Udhaar received · Cash (billing)" }, uupi: { d: "in", b: "bank", l: "Udhaar received · UPI/Card/Bank (billing)" },
+  rcash: { d: "out", b: "cash", l: "Refund · Cash (returns / advance back)" }, rupi: { d: "out", b: "bank", l: "Refund · UPI/Bank (returns / advance back)" }
+};
+const IMP_ORDER = ["scash", "supi", "scard", "sdue", "ucash", "uupi", "rcash", "rupi"];
+const boxOf = m => m === "cash" ? "cash" : (m === "upi" || m === "card" || m === "bank" || m === "cheque") ? "bank" : null;
+
+/* ================= data ================= */
+const DEFAULTS = () => ({
+  app: "hunter_khata", v: 1,
+  settings: {
+    shop: "HUNTER", stores: { KL: { name: "HUNTER Kalol" }, KD: { name: "HUNTER Kadi" } }, store: "KL", pin: "0000",
+    expCats: DEF_CATS.slice(), setupDone: false, lastBackup: "", remind: true,
+    opening: { KL: { cash: 0, bank: 0, day: "", at: 0, by: "" }, KD: { cash: 0, bank: 0, day: "", at: 0, by: "" } }
+  },
+  entries: [], suppliers: [], staff: [], people: [], angadias: [], ang: [], counts: []
+});
+let DB;
+const COLS = ["entries", "suppliers", "staff", "people", "angadias", "ang", "counts"];
+
+function normEntry(x) {
+  const id = S_(x.id); if (!id) return null;
+  const type = TYPES.includes(x.type) ? x.type : null; if (!type) return null;
+  const e = { id, type, store: STORES.includes(x.store) ? x.store : "KL", day: dayStr(x.day), amount: clampAmt(x.amount), mode: "none", cat: "", kind: "", party: S_(x.party), month: monStr(x.month), billNo: S_(x.billNo).slice(0, 40), note: S_(x.note).slice(0, 200), ang: S_(x.ang), n: Math.max(0, Math.floor(fin(x.n))), created: updOf(x.created), upd: updOf(x.upd), deleted: delFlag(x.deleted) };
+  const m = S_(x.mode);
+  if (type === "sale") e.mode = ["cash", "upi", "card"].includes(m) ? m : "cash";
+  else if (type === "expense" || type === "udhaar" || type === "income" || type === "lena") e.mode = ["cash", "upi", "bank", "card"].includes(m) ? m : "cash";
+  else if (type === "suppay") e.mode = ["cash", "upi", "bank", "cheque"].includes(m) ? m : "cash";
+  if (type === "expense") e.cat = S_(x.cat).trim().slice(0, 40) || "Other";
+  if (type === "salary") { e.kind = SALK[x.kind] ? x.kind : "salary"; e.mode = ["deduction", "advcut"].includes(e.kind) ? "none" : (["cash", "upi", "bank"].includes(m) ? m : "cash"); }
+  if (type === "lena") e.kind = x.kind === "liya" ? "liya" : "diya";
+  if (type === "imp") { if (!IMPK[x.kind]) return null; e.kind = x.kind; e.mode = IMPK[x.kind].b === "cash" ? "cash" : IMPK[x.kind].b === "bank" ? "bank" : "none"; e.amount = r2(fin0(x.amount)); if (e.amount > MAXAMT) e.amount = MAXAMT; }
+  return e;
+}
+function normSup(x) { const id = S_(x.id); if (!id) return null; const o = isObj(x.open) ? x.open : {}; return { id, name: S_(x.name).trim().slice(0, 60) || "(no name)", city: S_(x.city).slice(0, 40), phone: S_(x.phone).slice(0, 20), open: { KL: clampAmt(o.KL), KD: clampAmt(o.KD) }, upd: updOf(x.upd), deleted: delFlag(x.deleted), rest: x.rest === "1" ? "1" : "" }; }
+function normStaff(x) { const id = S_(x.id); if (!id) return null; const join = dayStr(x.join); return { id, name: S_(x.name).trim().slice(0, 60) || "(no name)", phone: S_(x.phone).slice(0, 20), salary: clampAmt(x.salary), join, from: monStr(x.from) || (join ? join.slice(0, 7) : ""), store: STORES.includes(x.store) ? x.store : "" /* "" = works in both stores */, upd: updOf(x.upd), deleted: delFlag(x.deleted), rest: x.rest === "1" ? "1" : "" }; }
+function normPerson(x) { const id = S_(x.id); if (!id) return null; return { id, name: S_(x.name).trim().slice(0, 60) || "(no name)", phone: S_(x.phone).slice(0, 20), city: S_(x.city).slice(0, 40), upd: updOf(x.upd), deleted: delFlag(x.deleted), rest: x.rest === "1" ? "1" : "" }; }
+function normAng(x) { const id = S_(x.id); if (!id) return null; return { id, store: STORES.includes(x.store) ? x.store : "KL", day: dayStr(x.day), party: S_(x.party), supplier: S_(x.supplier), amount: clampAmt(x.amount), comm: clampAmt(x.comm), mode: ["cash", "upi", "bank"].includes(x.mode) ? x.mode : "cash", slip: S_(x.slip).slice(0, 40), note: S_(x.note).slice(0, 200), status: x.status === "delivered" ? "delivered" : "sent", dday: x.status === "delivered" ? dayStr(x.dday) : "", dupd: x.status === "delivered" && isoOk(x.dupd) ? new Date(x.dupd).toISOString() : "", created: updOf(x.created), upd: updOf(x.upd), deleted: delFlag(x.deleted) }; }
+/* stable id for a galla count whose date is broken: the same on every load and every phone, never growing.
+   an id already made here ("cnt|KL|?…") is kept; old ids that grew ("cnt|KL|?cnt|KL|?…") are collapsed to one prefix;
+   the rest comes from the record's own id (or its date text, or a fingerprint of its contents), so two different counts never share an id */
+function hash53(str) { let h1 = 0xdeadbeef, h2 = 0x41c6ce57; for (let i = 0; i < str.length; i++) { const c = str.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677); } h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909); h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909); return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36); }
+function undatedCountId(x, store) {
+  const pre = "cnt|" + store + "|?";
+  let rest = S_(x.id), grew = false;
+  while (/^cnt\|(KL|KD)\|\?/.test(rest)) { rest = rest.replace(/^cnt\|(KL|KD)\|\?/, ""); grew = true; }          // repeated "cnt|S|?" prefixes → one
+  if (!grew) rest = rest.replace(/^cnt\|(KL|KD)\|/, "");                                                         // an old dated id "cnt|KL|<bad day>" → "<bad day>"
+  if (!rest) rest = S_(x.day) ? "d:" + S_(x.day) : "";
+  if (!rest) rest = "h:" + hash53(JSON.stringify([store, x.counted, x.expected, S_(x.note), Array.isArray(x.hist) ? x.hist.length : 0, S_(x.created)]));
+  if (rest.length > 80) rest = rest.slice(0, 60) + "~" + hash53(rest);                                              // long: shortened, still unique
+  return pre + rest;
+}
+function normCount(x) { const store = STORES.includes(x.store) ? x.store : ""; const day = dayStr(x.day); if (!store) return null; const hist = Array.isArray(x.hist) ? x.hist.filter(isObj).slice(-30).map(h => ({ counted: clampAmt(h.counted), expected: r2(Math.max(-MAXAMT * 100, Math.min(MAXAMT * 100, fin(h.expected)))), at: updOf(h.at), what: h.what === "removed" ? "removed" : "changed" })) : []; return { id: day ? "cnt|" + store + "|" + day : undatedCountId(x, store) /* broken date: kept, listed under Unknown date */, store, day, counted: clampAmt(x.counted), expected: r2(Math.max(-MAXAMT * 100, Math.min(MAXAMT * 100, fin(x.expected)))), note: S_(x.note).slice(0, 200), hist, upd: updOf(x.upd), deleted: delFlag(x.deleted) }; }
+const NORM = { entries: normEntry, suppliers: normSup, staff: normStaff, people: normPerson, angadias: normPerson, ang: normAng, counts: normCount };
+
+function pickRec0(a, b) { // same id on both sides: newest change wins; ties are settled the same way on every phone
+  if (a.upd !== b.upd) return a.upd > b.upd ? a : b;
+  if (!!a.deleted !== !!b.deleted) return a.deleted ? a : b;
+  return JSON.stringify(a) >= JSON.stringify(b) ? a : b;
+}
+function pickRec(a, b) {
+  const w = pickRec0(a, b);
+  // angadia: delivery ("✅ Pahonchi gayu") has its own stamp, so an edit on one phone and a delivery on the other both survive
+  if ("status" in w && !w.deleted && (a.status === "delivered" || b.status === "delivered")) {
+    const ds = [a, b].filter(x => x.status === "delivered").sort((x, y) => x.dupd === y.dupd ? (x.dday < y.dday ? -1 : 1) : x.dupd < y.dupd ? -1 : 1), d = ds[ds.length - 1];
+    if (w.status !== "delivered" || w.dupd !== d.dupd || w.dday !== d.dday) return Object.assign({}, w, { status: "delivered", dday: d.dday, dupd: d.dupd });
+  }
+  return w;
+}
+function normArr(arr, fn) {
+  const m = new Map();
+  (Array.isArray(arr) ? arr : []).forEach(x => { if (!isObj(x)) return; let r = null; try { r = fn(x); } catch (e) { r = null; } if (!r) return; const o = m.get(r.id); m.set(r.id, o ? pickRec(o, r) : r); });
+  return [...m.values()];
+}
+function normSettings(s0, keepStore) {
+  const D = DEFAULTS().settings, s = isObj(s0) ? s0 : {};
+  const st = {};
+  st.shop = S_(s.shop).trim().slice(0, 40) || "HUNTER";
+  st.stores = {}; STORES.forEach(k => { const v = isObj(s.stores) && isObj(s.stores[k]) ? s.stores[k] : {}; st.stores[k] = { name: S_(v.name).trim().slice(0, 40) || D.stores[k].name }; });
+  st.store = STORES.includes(s.store) ? s.store : "KL";
+  if (keepStore) st.store = keepStore;
+  st.pin = /^\d{4,6}$/.test(S_(s.pin)) ? S_(s.pin) : "0000";
+  const cats = Array.isArray(s.expCats) ? s.expCats.map(S_).map(x => x.trim().slice(0, 40)).filter(Boolean) : [];
+  st.expCats = [...new Set(cats.length ? cats : D.expCats)]; if (!st.expCats.includes(ANGC)) st.expCats.push(ANGC);
+  st.setupDone = s.setupDone === true;
+  st.lastBackup = isoOk(s.lastBackup) ? s.lastBackup : "";
+  st.remind = s.remind !== false;
+  st.opening = {}; STORES.forEach(k => { const o = isObj(s.opening) && isObj(s.opening[k]) ? s.opening[k] : {}; const at = Math.max(0, Math.floor(fin(o.at))); const day = dayStr(o.day); const by = STORES.includes(o.by) ? o.by : ""; st.opening[k] = at > 0 && day ? { cash: clampAmt(o.cash), bank: clampAmt(o.bank), day, at, by } : at > 0 ? { cash: 0, bank: 0, day: "", at, by } /* cleared on purpose: the stamp travels in merges */ : { cash: 0, bank: 0, day: "", at: 0, by: "" }; });
+  return st;
+}
+function normDB(d, keepStore) {
+  const D = DEFAULTS(); if (!isObj(d)) d = {};
+  const out = { app: "hunter_khata", v: 1, settings: normSettings(d.settings, keepStore) };
+  COLS.forEach(k => { out[k] = normArr(d[k], NORM[k]); });
+  syncAngIn(out);
+  restoreParties(out);
+  return out;
+}
+/* a vyapari / staff / person / angadia deleted on one phone while the other phone still has live entries for it
+   (e.g. after a merge) comes back, marked "(restored — has entries)", so its dues stay in every total and the Report */
+function partyUse(db) {
+  const u = { suppliers: new Set(), staff: new Set(), people: new Set(), angadias: new Set() };
+  db.entries.forEach(e => { if (e.deleted || !e.party) return; if (e.type === "suppay" || e.type === "purchase" || e.type === "supret") u.suppliers.add(e.party); else if (e.type === "salary") u.staff.add(e.party); else if (e.type === "lena") u.people.add(e.party); });
+  db.ang.forEach(a => { if (a.deleted) return; if (a.supplier) u.suppliers.add(a.supplier); if (a.party) u.angadias.add(a.party); });
+  return u;
+}
+function restoreParties(db) {
+  const u = partyUse(db); let n = 0;
+  Object.keys(u).forEach(k => db[k].forEach(x => { if (x.deleted && u[k].has(x.id)) {
+    // the restore is a change of its own: newer than both the record and its deletion, so it keeps winning the next merge of the same file
+    const t = Math.max(new Date(x.upd).getTime() || 0, x.deleted !== "true" ? new Date(x.deleted).getTime() || 0 : 0) + 1;
+    x.upd = new Date(t).toISOString(); x.deleted = ""; x.rest = "1"; n++; } }));
+  return n;
+}
+const restTag = x => x && x.rest ? ' <span class="tag low">(restored — has entries)</span>' : "";
+/* angadia entry → its linked vyapari payment + commission expense (same upd, same deleted) */
+function syncAngIn(db) {
+  const idx = new Map(db.entries.map((e, i) => [e.id, i])), angIds = new Set();
+  db.ang.forEach(a => {
+    angIds.add(a.id);
+    const base = { store: a.store, day: a.day, mode: a.mode, ang: a.id, created: a.created, upd: a.upd, deleted: a.deleted, kind: "", month: "", billNo: "", n: 0 };
+    const pay = Object.assign({ id: "angp|" + a.id, type: "suppay", amount: a.amount, cat: "", party: a.supplier, note: "Angadia" + (a.slip ? " · slip " + a.slip : "") }, base);
+    const setRec = rec => { const n = normEntry(rec); if (!n) return; const i = idx.get(n.id); if (i != null) db.entries[i] = n; else { idx.set(n.id, db.entries.length); db.entries.push(n); } };
+    setRec(pay);
+    const cid = "angc|" + a.id;
+    if (a.comm > 0) setRec(Object.assign({ id: cid, type: "expense", amount: a.comm, cat: ANGC, party: "", note: "Angadia commission" + (a.slip ? " · slip " + a.slip : "") }, base));
+    else if (idx.has(cid)) setRec(Object.assign({}, db.entries[idx.get(cid)], { upd: a.upd, deleted: a.deleted || a.upd }));
+  });
+  // linked records whose angadia entry is gone (damaged data): remove from the books
+  db.entries.forEach(e => { if (e.ang && !angIds.has(e.ang) && !e.deleted) { e.deleted = "true"; } });
+}
+let loadDamaged = false;
+function load() {
+  let raw = null, parsed = null;
+  try { raw = localStorage.getItem(KEY); } catch (e) { raw = null; }
+  if (raw) { try { parsed = JSON.parse(raw); } catch (e) { parsed = undefined; } }
+  if (raw && !isObj(parsed)) { try { localStorage.setItem(KEY + "_damaged_" + Date.now(), raw); } catch (e) {} parsed = null; loadDamaged = true; }
+  DB = normDB(parsed || DEFAULTS());
+  flowsCache = null;
+}
+function persist() {
+  try { localStorage.setItem(KEY, JSON.stringify(DB)); flowsCache = null; return true; }
+  catch (e) { flowsCache = null; msgDlg("❌ NOT SAVED", "Phone storage is full or blocked. Please download a backup now (Settings → 💾 Download backup) — it works even now.\n(" + e.message + ")"); return false; }
+}
+/* change data safely: on a failed save everything goes back to how it was */
+function commit(fn) {
+  const before = JSON.stringify(DB);
+  try { fn(); } catch (e) { DB = JSON.parse(before); flowsCache = null; msgDlg("Not saved", "Something went wrong: " + e.message); return false; }
+  if (!persist()) { DB = JSON.parse(before); flowsCache = null; return false; }
+  return true;
+}
+
+/* ================= UI helpers ================= */
+function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("show"), 1800); } // top of screen, short: never hides the galla Closing figure
+function openDlg(id) { const d = $(id); if (!d.open) d.showModal(); barPad(d); }
+function closeDlg(id) { const d = $(id); if (d.open) d.close(); }
+function confirmDlg(title, msg, yes, chk) { // chk: optional {label, on} → a checkbox; its state is read with $("cfChk").checked after "Yes"
+  return new Promise(res => {
+    $("cfTitle").textContent = title; $("cfMsg").textContent = msg; $("cfYes").textContent = yes || "Yes";
+    $("cfChkW").hidden = !chk; $("cfChkL").textContent = chk ? chk.label : ""; $("cfChk").checked = !!(chk && chk.on);
+    const done = v => { closeDlg("dlgConfirm"); $("cfYes").onclick = $("cfNo").onclick = null; res(v); };
+    $("cfYes").onclick = () => done(true); $("cfNo").onclick = () => done(false);
+    $("dlgConfirm").oncancel = e => { e.preventDefault(); done(false); };
+    openDlg("dlgConfirm");
+  });
+}
+const msgQ = [];
+function msgDlg(title, msg) {
+  return new Promise(res => {
+    const show = () => {
+      $("msTitle").textContent = title; $("msMsg").textContent = msg;
+      const done = () => { closeDlg("dlgMsg"); $("msOk").onclick = null; res(); const n = msgQ.shift(); if (n) n(); };
+      $("msOk").onclick = done; $("dlgMsg").oncancel = e => { e.preventDefault(); done(); };
+      openDlg("dlgMsg");
+    };
+    if ($("dlgMsg").open) msgQ.push(show); else show();
+  });
+}
+let pinRes = null;
+function needPin(why) {
+  return new Promise(res => {
+    if (pinRes) { const r = pinRes; pinRes = null; r(false); }
+    pinRes = res; $("pinWhy").textContent = why || ""; $("pinIn").value = ""; $("pinErr").textContent = "";
+    $("dlgPin").oncancel = e => { e.preventDefault(); pinCancel(); };
+    openDlg("dlgPin"); setTimeout(() => $("pinIn").focus(), 50);
+  });
+}
+function pinOk() { if ($("pinIn").value === DB.settings.pin) { closeDlg("dlgPin"); const r = pinRes; pinRes = null; r && r(true); } else { $("pinErr").textContent = "Wrong PIN"; $("pinIn").select(); } }
+function pinCancel() { closeDlg("dlgPin"); const r = pinRes; pinRes = null; r && r(false); }
+$("pinYes").onclick = pinOk; $("pinNo").onclick = pinCancel;
+$("pinIn").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); pinOk(); } });
+function infoDlg(title, html, btns) {
+  $("inTitle").textContent = title; $("inBody").innerHTML = html;
+  const box = $("inBtns"); box.innerHTML = "";
+  (btns || [["OK", "pri", () => closeDlg("dlgInfo")]]).forEach(([l, cls, fn]) => { const b = document.createElement("button"); b.className = "btn " + (cls || ""); b.textContent = l; b.onclick = () => guard(b, fn); box.appendChild(b); });
+  $("dlgInfo").oncancel = null;
+  openDlg("dlgInfo");
+}
+/* double-tap guard: only the pressed button waits; other buttons stay usable */
+async function guard(btn, fn) {
+  if (btn && btn.dataset.busy) return;
+  if (btn) { btn.dataset.busy = "1"; btn.disabled = true; }
+  try { await fn(); } catch (e) { msgDlg("Error", e && e.message ? e.message : String(e)); }
+  finally { if (btn) { delete btn.dataset.busy; btn.disabled = false; } }
+}
+function onBtn(el, fn) { el.addEventListener("click", e => guard(el, () => fn(e))); }
+function staleMsg(what) { return msgDlg("Not saved", (what || "This entry") + " was changed or deleted on another screen meanwhile. Nothing was saved — please open it again."); }
+function waOpen(text, phone) { const p = cleanPhone(phone); const url = "https://wa.me/" + (p.length === 10 ? "91" + p : "") + "?text=" + encodeURIComponent(text); const w = window.open(url, "_blank"); if (!w) location.href = url; }
+function printHTML(title, html) {
+  const a = $("printArea"); a.innerHTML = `<h2 style="margin:0">${esc(DB.settings.shop)} · ${esc(title)}</h2><div class="small">Printed ${esc(fmtDay(todayKey()))}</div>` + html;
+  document.body.classList.add("printing");
+  const off = () => { document.body.classList.remove("printing"); window.removeEventListener("afterprint", off); };
+  window.addEventListener("afterprint", off);
+  setTimeout(() => { try { window.print(); } catch (e) {} setTimeout(off, 1500); }, 50);
+}
+function downloadText(name, text, type) {
+  const blob = new Blob([text], { type: type || "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 8000);
+}
+const csvCell = v => { v = String(v == null ? "" : v); if (/^[=+\-@]/.test(v) && !/^-?\d+(\.\d+)?$/.test(v)) v = "'" + v; return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+const storeName = k => k === "ALL" ? "Both stores" : ((DB.settings.stores[k] || {}).name || k);
+const shortStore = k => k === "ALL" ? "Both" : storeName(k).replace(/^HUNTER\s*/i, "") || k;
+const live = arr => arr.filter(x => !x.deleted);
+const supById = id => DB.suppliers.find(s => s.id === id && !s.deleted);
+const staffById = id => DB.staff.find(s => s.id === id && !s.deleted);
+const personById = id => DB.people.find(s => s.id === id && !s.deleted);
+const angPartyById = id => DB.angadias.find(s => s.id === id && !s.deleted);
+const anyName = (arr, id) => { const x = arr.find(s => s.id === id); return x ? x.name + (x.deleted ? " (deleted)" : "") : "(unknown)"; };
+
+/* ================= the money flow of an entry ================= */
+function flowOf(e) {
+  switch (e.type) {
+    case "sale": case "udhaar": case "income": return { d: "in", b: boxOf(e.mode) };
+    case "expense": case "suppay": return { d: "out", b: boxOf(e.mode) };
+    case "salary": return ["salary", "advance", "bonus"].includes(e.kind) ? { d: "out", b: boxOf(e.mode) } : { d: null, b: null };
+    case "lena": return { d: e.kind === "liya" ? "in" : "out", b: boxOf(e.mode) };
+    case "imp": return { d: IMPK[e.kind].d, b: IMPK[e.kind].b };
+    default: return { d: null, b: null };
+  }
+}
+function grpOf(e) {
+  switch (e.type) {
+    case "sale": return "Sale (vechan)";
+    case "udhaar": return "Udhaar received (jama)";
+    case "income": return "Other income";
+    case "expense": return e.cat;
+    case "suppay": return e.ang ? "Vyapari payment via Angadia" : "Vyapari payment";
+    case "salary": return SALK[e.kind];
+    case "lena": return e.kind === "liya" ? "Liya (taken from)" : "Diya (given to)";
+    case "imp": return e.kind[0] === "s" ? "Sale from billing" : e.kind[0] === "u" ? "Udhaar received (billing)" : "Refunds (billing)";
+    case "purchase": return "📦 Maal aaya";
+    case "supret": return "Return / discount from vyapari";
+  }
+  return e.type;
+}
+function entTitle(e) {
+  const bits = [];
+  if (e.type === "imp") bits.push(IMPK[e.kind].l + (e.n && e.kind[0] === "s" ? " · " + e.n + " bill(s)" : "")); // bill count only on the Sale lines
+  if (e.type === "suppay" || e.type === "purchase" || e.type === "supret") bits.push(anyName(DB.suppliers, e.party));
+  if (e.type === "salary") bits.push(anyName(DB.staff, e.party) + (e.month ? " · " + fmtMon(e.month) : ""));
+  if (e.type === "lena") bits.push(anyName(DB.people, e.party));
+  if (e.type === "purchase" && e.billNo) bits.push("bill " + e.billNo);
+  if (e.type === "expense" && e.ang) { const a = DB.ang.find(x => x.id === e.ang); if (a) bits.push(anyName(DB.angadias, a.party)); }
+  if (e.note) bits.push(e.note);
+  if (e.mode !== "none" && e.type !== "imp") bits.push(MODE_L[e.mode]);
+  return bits.join(" · ") || grpOf(e);
+}
+
+/* ================= galla & bank boxes ================= */
+let flowsCache = null;
+function flows() {
+  if (flowsCache) return flowsCache;
+  const F = {}; STORES.forEach(s => F[s] = new Map());
+  DB.entries.forEach(e => {
+    if (e.deleted || !e.day) return;
+    const f = flowOf(e); if (!f.d || !f.b) return;
+    const m = F[e.store]; let o = m.get(e.day); if (!o) { o = { ci: 0, co: 0, bi: 0, bo: 0 }; m.set(e.day, o); }
+    const p = P(e.amount);
+    if (f.b === "cash") { if (f.d === "in") o.ci += p; else o.co += p; } else { if (f.d === "in") o.bi += p; else o.bo += p; }
+  });
+  const C = {}; STORES.forEach(s => C[s] = DB.counts.filter(c => !c.deleted && c.day && c.store === s).sort((a, b) => a.day < b.day ? -1 : 1));
+  flowsCache = { F, C };
+  return flowsCache;
+}
+function countOn(s, day) { return flows().C[s].find(c => c.day === day) || null; }
+function boxes1(s, D) {
+  const { F, C } = flows(), O = DB.settings.opening[s], oSet = O.at > 0 && O.day && O.day <= D;
+  let base = 0, fromI = "", bbase = 0, bfromI = "";
+  if (oSet) { base = P(O.cash); fromI = O.day; bbase = P(O.bank); bfromI = O.day; }
+  let last = null; C[s].forEach(c => { if (c.day < D && (!oSet || c.day >= O.day)) last = c; });
+  if (last) { base = P(last.counted); fromI = addDays(last.day, 1); }
+  const r = { open: base, ci: 0, co: 0, bopen: bbase, bi: 0, bo: 0 };
+  F[s].forEach((o, d) => {
+    if (d < D) { if (!fromI || d >= fromI) r.open += o.ci - o.co; if (!bfromI || d >= bfromI) r.bopen += o.bi - o.bo; }
+    else if (d === D) { r.ci = o.ci; r.co = o.co; r.bi = o.bi; r.bo = o.bo; }
+  });
+  r.close = r.open + r.ci - r.co; r.bclose = r.bopen + r.bi - r.bo;
+  const c = countOn(s, D); r.count = c; r.diff = c ? P(c.counted) - r.close : 0;
+  r.carry = c ? P(c.counted) : r.close; // what tomorrow opens with
+  return r;
+}
+function boxes(st, D) {
+  if (st !== "ALL") return boxes1(st, D);
+  const t = { open: 0, ci: 0, co: 0, close: 0, bopen: 0, bi: 0, bo: 0, bclose: 0, diff: 0, carry: 0, count: null, counts: [] };
+  STORES.forEach(s => { const r = boxes1(s, D); ["open", "ci", "co", "close", "bopen", "bi", "bo", "bclose", "diff", "carry"].forEach(k => t[k] += r[k]); if (r.count) t.counts.push(r.count); });
+  return t;
+}
+
+/* ================= state ================= */
+let curView = "aaj";
+const ui = { day: todayKey(), dayTouched: 0, store: "KL", rng: { maal: "month", kharcha: "month", report: "today" }, anFilter: "sent", vyOpen: "", sfOpen: "", lnOpen: "", vyFrom: "", vyTo: "" };
+const inStore = (x, st) => st === "ALL" || x.store === st;
+
+/* ================= header / tabs ================= */
+function refreshHeader() {
+  $("storePill").textContent = "📍 " + shortStore(DB.settings.store);
+  document.querySelectorAll(".stsel").forEach(box => {
+    box.innerHTML = ["KL", "KD", "ALL"].map(k => `<button class="chip${ui.store === k ? " on" : ""}" data-st="${k}">${esc(k === "ALL" ? "Both" : shortStore(k))}</button>`).join("");
+  });
+  backupBanner();
+}
+document.addEventListener("click", e => { const c = e.target.closest(".stsel [data-st]"); if (!c) return; ui.store = c.dataset.st; refreshHeader(); render(); });
+function backupBanner() {
+  const b = $("backupBanner"), s = DB.settings;
+  if (!s.setupDone || !s.remind) { b.classList.remove("show"); return; }
+  const lb = s.lastBackup, since = COLS.reduce((n, k) => n + DB[k].filter(x => !lb || x.upd > lb || (x.dupd && x.dupd > lb)).length, 0);
+  const days = lb ? (Date.now() - new Date(lb).getTime()) / 864e5 : 999;
+  if (since > 0 && days >= 1) { $("backupMsg").textContent = (lb ? "last backup " + Math.floor(days) + " day(s) ago" : "no backup yet") + " · " + since + " change(s) not in a backup. Download it and keep it in WhatsApp / Drive."; b.classList.add("show"); }
+  else b.classList.remove("show");
+}
+function show(v) {
+  if (!DB.settings.setupDone) v = "setup";
+  curView = v;
+  $("tabs").style.display = v === "setup" ? "none" : "";
+  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+  document.querySelectorAll(".view").forEach(s => s.classList.toggle("on", s.id === "v-" + v));
+  render();
+  window.scrollTo(0, 0);
+}
+$("tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.v === "vyapari") ui.vyOpen = ""; if (b.dataset.v === "staff") ui.sfOpen = ""; if (b.dataset.v === "lena") ui.lnOpen = ""; show(b.dataset.v); });
+function render() {
+  flowsCache = null;
+  try {
+    ({ setup: renderSetup, aaj: renderAaj, vyapari: renderVy, maal: renderMaal, angadia: renderAng, staff: renderStaff, kharcha: renderKh, lena: renderLena, report: renderReport, settings: fillSettings })[curView]();
+  } catch (e) { console.error(e); toast("Display problem: " + e.message); }
+  backupBanner();
+}
+
+/* ================= SETUP ================= */
+function billingRaw() { try { const raw = localStorage.getItem(BKEY); if (raw == null) return { err: "missing" }; const d = JSON.parse(raw); if (!isObj(d)) return { err: "corrupt" }; return { d }; } catch (e) { return { err: "corrupt" }; } }
+function billingStores() { const r = billingRaw(); if (!r.d || !isObj(r.d.settings) || !isObj(r.d.settings.stores)) return null; const o = {}; STORES.forEach(k => { const v = r.d.settings.stores[k]; if (isObj(v) && S_(v.name).trim()) o[k] = S_(v.name).trim().slice(0, 40); }); return Object.keys(o).length ? { names: o, store: STORES.includes(r.d.settings.store) ? r.d.settings.store : "" } : null; }
+let suStore = "KL";
+function renderSetup() {
+  if (renderSetup.done) return; renderSetup.done = true;
+  const bs = billingStores();
+  STORES.forEach(k => { const el = $("su" + k); el.value = (bs && bs.names[k]) || DB.settings.stores[k].name; el.readOnly = !!(bs && bs.names[k]); });
+  $("suBillNote").textContent = bs ? "Store names come from the HUNTER billing app on this phone (read-only)." : "";
+  if (bs && bs.store) suStore = bs.store;
+  $("suDay").value = todayKey();
+  const chips = () => { $("suStore").innerHTML = STORES.map(k => `<button class="chip${suStore === k ? " on" : ""}" data-k="${k}">${k} · ${esc($("su" + k).value || k)}</button>`).join(""); };
+  $("suOpen").innerHTML = STORES.map(k => `<div class="small muted" id="suOS${k}" style="margin-top:6px"></div><div class="row" id="suOW${k}"><div class="fld"><label for="suC${k}">${k} cash in galla ₹</label><input id="suC${k}" inputmode="decimal" placeholder="not set"></div><div class="fld"><label for="suB${k}">${k} bank / UPI ₹</label><input id="suB${k}" inputmode="decimal" placeholder="not set"></div></div>`).join("");
+  // only this phone's own store opening can be typed here; the other store's is set on that store's phone
+  const roOpen = () => STORES.forEach(k => { const own = k === suStore; ["suC", "suB"].forEach(f => { const el = $(f + k); el.readOnly = !own; el.disabled = !own; if (!own) el.value = ""; }); $("suOW" + k).classList.toggle("ro", !own); $("suOS" + k).textContent = own ? "" : "🔒 " + k + " opening is read-only — set on the " + k + " phone"; });
+  chips(); roOpen(); $("suStore").onclick = e => { const c = e.target.closest("[data-k]"); if (c) { suStore = c.dataset.k; chips(); roOpen(); } };
+}
+onBtn($("suSave"), async () => {
+  const err = m => { $("suErr").textContent = m; toast(m); };
+  const pin = $("suPin").value.trim(); if (!/^\d{4,6}$/.test(pin)) return err("PIN must be 4 to 6 digits");
+  const day = dayStr($("suDay").value); if (!day) return err("Choose the opening date");
+  const op = {};
+  for (const k of STORES) {
+    if (k !== suStore) continue; // the other store's opening belongs to that store's phone
+    const c = $("suC" + k).value.trim(), b = $("suB" + k).value.trim();
+    for (const [v, l] of [[c, "cash"], [b, "bank"]]) { if (v === "") continue; const n = num(v); if (!(n >= 0)) return err(k + " opening " + l + ": type a number"); if (n > MAXAMT) return err("Amount too big (max ₹1,00,00,000)"); }
+    op[k] = { cash: c === "" ? 0 : r2(num(c)), bank: b === "" ? 0 : r2(num(b)), day, at: Date.now(), by: k };
+  }
+  const ok = commit(() => {
+    const s = DB.settings; s.shop = $("suShop").value.trim().slice(0, 40) || "HUNTER";
+    STORES.forEach(k => { s.stores[k].name = $("su" + k).value.trim().slice(0, 40) || s.stores[k].name; });
+    s.store = suStore; s.pin = pin; s.setupDone = true;
+    STORES.forEach(k => { if (op[k]) s.opening[k] = op[k]; });
+  });
+  if (!ok) return;
+  ui.store = DB.settings.store; ui.day = todayKey();
+  refreshHeader(); show("aaj"); toast("✅ Khata Book is ready");
+});
+
+/* ================= AAJ ================= */
+function dayEntries(st, D) { return DB.entries.filter(e => !e.deleted && e.day === D && inStore(e, st)); }
+function groupHTML(list, sign) {
+  if (!list.length) return '<div class="empty">No entries</div>';
+  const g = new Map(); list.forEach(e => { const k = grpOf(e); if (!g.has(k)) g.set(k, []); g.get(k).push(e); });
+  return [...g.entries()].map(([k, arr]) => `<div class="grp"><h4><span>${esc(k)}</span><span>${inrP(arr.reduce((s, e) => s + P(e.amount), 0))}</span></h4>` + arr.map(e => entRow(e, sign)).join("") + "</div>").join("");
+}
+function entRow(e, sign) {
+  const tags = (ui.store === "ALL" ? ` <span class="tag">${esc(e.store)}</span>` : "") + (e.type === "imp" ? ' <span class="tag low">billing</span>' : "") + (e.ang ? ' <span class="tag low">angadia</span>' : "");
+  return `<div class="ent" data-ent="${esc(e.id)}"><div><div>${esc(entTitle(e))}${tags}</div></div><div class="am ${sign === "+" ? "pos" : sign === "-" ? "neg" : ""}">${sign || ""}${inr(e.amount)}</div></div>`;
+}
+function renderAaj() {
+  if (!dayStr(ui.day)) ui.day = todayKey();
+  $("dDay").value = ui.day;
+  const D = ui.day, st = ui.store, B = boxes(st, D), td = todayKey();
+  $("dInfo").textContent = wday(D) + " · " + fmtDay(D) + (D === td ? " · today" : D > td ? " · future date" : "") + " · " + storeName(st);
+  const cnt = st === "ALL" ? null : B.count;
+  $("gallaBox").innerHTML = `<h3>🪙 Galla (cash)</h3>
+    <div class="ln"><span>Opening</span><b>${inrP(B.open)}</b></div>
+    <div class="ln"><span>+ Cash IN</span><b class="pos">${inrP(B.ci)}</b></div>
+    <div class="ln"><span>− Cash OUT</span><b class="neg">${inrP(B.co)}</b></div>
+    <div class="ln tot"><span>Closing</span><span class="${B.close < 0 ? "neg" : ""}">${inrP(B.close)}</span></div>
+    ${st === "ALL" ? (B.counts.length ? `<div class="small">Counted: ${B.counts.map(c => esc(c.store) + " " + inr(c.counted)).join(", ")} · difference ${diffTxt(B.diff)}</div>` : '<div class="small muted">Pick one store to count the galla.</div>')
+      : cnt ? `<div style="margin-top:6px"><b>Counted ${inr(cnt.counted)}</b> · ${diffTxt(B.diff)}<div class="small muted">Tomorrow opens with the counted cash.</div></div><button class="btn sm" style="margin-top:6px" id="cntBtn">✏️ Change count</button>`
+      : `<button class="btn gold full" style="margin-top:8px" id="cntBtn">🪙 Count galla</button>`}`;
+  $("bankBox").innerHTML = `<h3>🏦 UPI / Bank</h3>
+    <div class="ln"><span>Opening</span><b>${inrP(B.bopen)}</b></div>
+    <div class="ln"><span>+ IN (UPI, card, bank)</span><b class="pos">${inrP(B.bi)}</b></div>
+    <div class="ln"><span>− OUT</span><b class="neg">${inrP(B.bo)}</b></div>
+    <div class="ln tot"><span>Closing</span><span>${inrP(B.bclose)}</span></div>`;
+  const nb = $("negBanner");
+  if (B.close < 0) { nb.innerHTML = "⚠️ <b>Galla is negative (" + esc(inrP(B.close)) + ").</b> More cash went out than there was. Check for a missing cash IN entry or a wrong OUT entry (maybe it was paid by UPI/bank)."; nb.classList.add("show"); } else nb.classList.remove("show");
+  const list = dayEntries(st, D).sort((a, b) => a.created < b.created ? -1 : 1);
+  $("lIn").innerHTML = groupHTML(list.filter(e => flowOf(e).d === "in" && flowOf(e).b), "+");
+  $("lOut").innerHTML = groupHTML(list.filter(e => flowOf(e).d === "out" && flowOf(e).b), "-");
+  $("lKhata").innerHTML = groupHTML(list.filter(e => !flowOf(e).d || !flowOf(e).b), "");
+  const cb = $("cntBtn"); if (cb) onBtn(cb, () => countDlg());
+  const hs = DB.counts.filter(c => !c.deleted && c.day && inStore(c, st)).sort((a, b) => a.day < b.day ? 1 : -1).slice(0, 15);
+  $("cntHist").innerHTML = hs.length ? hs.map(c => { const b = boxes1(c.store, c.day); return `<div class="ent" data-cday="${esc(c.day)}" data-cst="${esc(c.store)}"><div>${esc(fmtDay(c.day))} · ${esc(c.store)}${c.note ? " · " + esc(c.note) : ""}${c.hist.length ? `<div class="small muted">${c.hist.slice(-3).map(h => (h.what === "removed" ? "removed " : "was ") + inr(h.counted) + " (" + fmtDay(dkey(h.at)) + ")").map(esc).join(" · ")}</div>` : ""}</div><div class="am">${inr(c.counted)}<div class="small">${diffTxt(b.diff)}</div></div></div>`; }).join("") : '<div class="empty">No galla counts yet. Count the cash at closing time and tap 🪙 Count galla.</div>';
+}
+function diffTxt(p) { return p === 0 ? '<span class="pos">matches ✅</span>' : p < 0 ? `<span class="neg">short ${esc(inrP(-p))}</span>` : `<span class="pos">excess ${esc(inrP(p))}</span>`; }
+$("cntHist").addEventListener("click", e => { const r = e.target.closest("[data-cday]"); if (!r) return; ui.day = r.dataset.cday; ui.store = r.dataset.cst; ui.dayTouched = Date.now(); refreshHeader(); renderAaj(); window.scrollTo(0, 0); });
+$("dDay").addEventListener("change", () => { const d = dayStr($("dDay").value); if (d) { ui.day = d; ui.dayTouched = Date.now(); } renderAaj(); });
+$("dPrev").onclick = () => { ui.day = addDays(ui.day, -1); ui.dayTouched = Date.now(); renderAaj(); };
+$("dNext").onclick = () => { ui.day = addDays(ui.day, 1); ui.dayTouched = Date.now(); renderAaj(); };
+$("dToday").onclick = () => { ui.day = todayKey(); ui.dayTouched = 0; renderAaj(); };
+document.addEventListener("click", e => { const t = e.target.closest("[data-add]"); if (!t) return; guard(t, () => addEntry(t.dataset.add)); });
+["lIn", "lOut", "lKhata", "maRows", "khRows"].forEach(id => $(id).addEventListener("click", e => { const r = e.target.closest("[data-ent]"); if (r) guard(null, () => openEntry(r.dataset.ent)); }));
+
+/* galla count */
+async function countDlg() {
+  const st = ui.store, D = ui.day;
+  if (st === "ALL") { toast("Pick one store (KL or KD) to count its galla"); return; }
+  if (D > todayKey()) { msgDlg("Future date", "You cannot count the galla for a future date (" + fmtDay(D) + ")."); return; }
+  const old = countOn(st, D), oldUpd = old ? old.upd : "";
+  if (old && !(await needPin("Enter owner PIN to change the galla count of " + fmtDay(D)))) return;
+  const B = boxes1(st, D);
+  const fields = [{ k: "counted", l: "Cash counted in galla ₹", t: "amt", req: false, v: old ? String(old.counted) : "", hint: "Book closing: " + inrP(B.close) }, { k: "note", l: "Note", t: "text", v: old ? old.note : "" }];
+  const btns = old ? [["🗑 Remove count", "danger", async () => {
+    if (!(await confirmDlg("Remove galla count?", "Count " + inr(old.counted) + " on " + fmtDay(D) + " will be removed. Tomorrow will open with the book closing again.", "Remove"))) return false;
+    const c = countOn(st, D); if (!c || c.upd !== oldUpd) { staleMsg("This galla count"); return true; }
+    const ok = commit(() => { const x = DB.counts.find(y => y.id === c.id); x.hist.push({ counted: x.counted, expected: x.expected, at: nowISO(), what: "removed" }); x.deleted = nowISO(); x.upd = nowISO(); });
+    if (ok) { toast("Galla count removed"); render(); } return ok;
+  }]] : [];
+  formDlg((old ? "✏️ Change" : "🪙") + " galla count · " + st + " · " + fmtDay(D), fields, async v => {
+    const raw = String(v.counted).trim(); const n = num(raw);
+    if (raw === "" || !(n >= 0)) return "Type the cash counted (0 or more)";
+    if (n > MAXAMT) return "Amount too big (max ₹1,00,00,000)";
+    if (dayStr(D) && D > todayKey()) return "You cannot count the galla for a future date";
+    const c2 = countOn(st, D); if ((c2 ? c2.upd : "") !== oldUpd) { staleMsg("This galla count"); return true; }
+    const B2 = boxes1(st, D), id = "cnt|" + st + "|" + D, now = nowISO();
+    const ok = commit(() => {
+      let x = DB.counts.find(y => y.id === id);
+      if (!x) { x = { id, store: st, day: D, counted: 0, expected: 0, note: "", hist: [], upd: now, deleted: "" }; DB.counts.push(x); }
+      else if (!x.deleted) x.hist.push({ counted: x.counted, expected: x.expected, at: now, what: "changed" });
+      x.counted = r2(n); x.expected = r2(B2.close / 100); x.note = String(v.note || "").trim().slice(0, 200); x.deleted = ""; x.upd = now;
+    });
+    if (!ok) return false;
+    const d = P(n) - B2.close; toast("🪙 Saved · " + (d === 0 ? "matches" : d < 0 ? "short " + inrP(-d) : "excess " + inrP(d))); render(); return true;
+  }, btns);
+}
+
+/* ================= generic form dialog ================= */
+let fmSave = null;
+function fieldHTML(f) {
+  const id = "f_" + f.k, v = f.v == null ? "" : f.v;
+  let inp = "";
+  if (f.t === "amt") inp = `<input id="${id}" inputmode="decimal" autocomplete="off" value="${esc(v)}" placeholder="₹">`;
+  else if (f.t === "text") inp = `<input id="${id}" autocomplete="off" maxlength="${f.max || 120}" value="${esc(v)}" placeholder="${esc(f.ph || "")}">`;
+  else if (f.t === "date") inp = `<input id="${id}" type="date" value="${esc(v)}">`;
+  else if (f.t === "sel") inp = `<select id="${id}">${f.opts.map(([a, b]) => `<option value="${esc(a)}"${a === v ? " selected" : ""}>${esc(b)}</option>`).join("")}</select>`;
+  else if (f.t === "chips") inp = `<div class="chips" id="${id}" role="group" aria-labelledby="l_${f.k}" data-val="${esc(v)}">${f.opts.map(([a, b]) => `<button type="button" class="chip${a === v ? " on" : ""}" data-cv="${esc(a)}">${esc(b)}</button>`).join("")}</div>`;
+  const lab = f.t === "chips" ? `<label id="l_${f.k}">${esc(f.l)}</label>` : `<label for="${id}">${esc(f.l)}</label>`;
+  return `<div class="fld" id="w_${f.k}"${f.hide ? ' style="display:none"' : ""}>${f.pre ? `<div class="totbox" id="p_${f.k}" style="margin:0 0 10px;text-align:left;font-size:14px">${esc(f.pre)}</div>` : ""}${lab}${inp}${f.hint ? `<div class="small muted" id="h_${f.k}">${esc(f.hint)}</div>` : ""}</div>`;
+}
+function fval(k) { const el = $("f_" + k); if (!el) return undefined; return el.classList.contains("chips") ? el.dataset.val : el.value; }
+function formDlg(title, fields, onSave, extra, onChange) {
+  $("fmTitle").textContent = title; $("fmErr").textContent = "";
+  $("fmBody").innerHTML = fields.map(fieldHTML).join("");
+  $("fmBody").onclick = e => { const c = e.target.closest("[data-cv]"); if (!c) return; const box = c.parentElement; box.dataset.val = c.dataset.cv; box.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === c)); onChange && onChange(); };
+  $("fmBody").onchange = () => onChange && onChange();
+  const box = $("fmBtns"); box.innerHTML = "";
+  const close = () => { fmSave = null; closeDlg("dlgForm"); };
+  const mk = (l, cls, fn) => { const b = document.createElement("button"); b.className = "btn " + cls; b.textContent = l; b.onclick = () => guard(b, async () => { const r = await fn(); if (r === true) close(); }); box.appendChild(b); };
+  mk("Cancel", "", async () => true);
+  (extra || []).forEach(x => mk(x[0], x[1], x[2]));
+  fmSave = async () => {
+    const v = {}; fields.forEach(f => v[f.k] = fval(f.k));
+    for (const f of fields) if (f.t === "amt" && f.req !== false && !($("w_" + f.k).style.display === "none")) { const m = amtErr(v[f.k]); if (m) { $("fmErr").textContent = f.l.replace(/ ₹$/, "") + ": " + m; toast(m); return false; } }
+    const r = await onSave(v);
+    if (typeof r === "string") { $("fmErr").textContent = r; toast(r); return false; }
+    return r;
+  };
+  mk("✅ Save", "gold", () => fmSave());
+  $("dlgForm").oncancel = e => { e.preventDefault(); close(); };
+  openDlg("dlgForm"); onChange && onChange();
+  dlgFocus(fields);
+}
+/* never auto-focus the Date field (on a phone it pops up the date wheel): touch → nothing, keyboard → the Amount field */
+const isTouch = () => { try { return matchMedia("(pointer:coarse)").matches || "ontouchstart" in window; } catch (e) { return false; } };
+function dlgFocus(fields) {
+  const box = $("dlgForm").querySelector(".dlg"), a = fields && fields.find(f => f.t === "amt" && f.k === "amount") ? $("f_amount") : null;
+  if (!isTouch() && a) { try { a.focus({ preventScroll: true }); } catch (e) { a.focus(); } return; }
+  try { box.focus({ preventScroll: true }); } catch (e) { box.focus(); }
+  $("dlgForm").scrollTop = 0;
+}
+/* the sticky Cancel/Save bar: scroll padding = its height, and a focused field is scrolled into view (also after the keyboard opens) */
+function barPad(dlg) { const bar = dlg.querySelector(".dlgbtns"); if (bar) dlg.style.setProperty("--barh", (bar.offsetHeight + 12) + "px"); }
+document.addEventListener("focusin", e => {
+  const t = e.target, dlg = t && t.closest && t.closest("dialog"); if (!dlg || !t.matches("input,select,textarea")) return;
+  barPad(dlg);
+  const go = () => { if (document.activeElement !== t) return; const bar = dlg.querySelector(".dlgbtns"), r = t.getBoundingClientRect(), d = dlg.getBoundingClientRect(), bh = bar ? bar.offsetHeight : 0;
+    if (r.bottom > d.bottom - bh - 6 || r.top < d.top + 4) { try { t.scrollIntoView({ block: "center" }); } catch (err) { t.scrollIntoView(); } } };
+  go(); setTimeout(go, 350);
+});
+function storeField(v) { return { k: "store", l: "Store", t: "chips", v: v || (ui.store === "ALL" ? DB.settings.store : ui.store), opts: STORES.map(k => [k, k + " · " + shortStore(k)]) }; }
+function dayField(v) { return { k: "day", l: "Date", t: "date", v: v || (curView === "aaj" ? ui.day : todayKey()) }; }
+function monthOpts() { const cur = todayKey().slice(0, 7), o = []; for (let i = 1; i >= -14; i--) { const m = addMon(cur, i); o.push([m, fmtMon(m) + (i === 0 ? " (this month)" : "")]); } return o; }
+const optsOf = (arr, ph) => [["", ph]].concat(live(arr).sort((a, b) => a.name.localeCompare(b.name)).map(x => [x.id, x.name + (x.city ? " · " + x.city : "")]));
+
+/* ================= add / edit entries ================= */
+const TITLES = { sale: "💰 Sale", expense: "💸 Expense (kharcha)", salary: "👤 Salary / Advance", suppay: "📒 Pay vyapari", purchase: "📦 Maal aaya (purchase)", supret: "↩️ Return / discount from vyapari", udhaar: "🧾 Udhaar received", income: "➕ Other income", lena: "🤝 Diya / Liya" };
+function entryFields(type, e, preset) {
+  const p = preset || {};
+  const F = [dayField(e ? e.day : p.day), storeField(e ? e.store : p.store)];
+  if (type === "sale") F.push({ k: "amount", l: "Amount ₹", t: "amt", v: e ? e.amount : "" }, { k: "mode", l: "Paid by", t: "chips", v: e ? e.mode : "cash", opts: M_SALE });
+  if (type === "expense") { const cats = DB.settings.expCats.slice(); if (e && !cats.includes(e.cat)) cats.push(e.cat); F.push({ k: "cat", l: "Category", t: "sel", v: e ? e.cat : (p.cat || cats[0]), opts: cats.map(c => [c, c]) }, { k: "amount", l: "Amount ₹", t: "amt", v: e ? e.amount : "" }, { k: "mode", l: "Paid by", t: "chips", v: e ? e.mode : "cash", opts: M_PAY }); }
+  if (type === "salary") { const m0 = todayKey().slice(0, 7); F.push({ k: "party", l: "Staff", t: "sel", v: e ? e.party : (p.party || ""), opts: optsOf(DB.staff, "— choose staff —") }, { k: "kind", l: "Type", t: "chips", v: e ? e.kind : (p.kind || "salary"), opts: Object.entries(SALK) }, { k: "month", l: "For month", t: "sel", v: e ? e.month : (p.kind && p.kind !== "salary" ? m0 : addMon(m0, -1)), opts: monthOpts() }, { k: "amount", l: "Amount ₹", t: "amt", v: e ? e.amount : "" }, { k: "mode", l: "Paid by", t: "chips", v: e && e.mode !== "none" ? e.mode : "cash", opts: M_PAY }); }
+  if (type === "suppay" || type === "purchase" || type === "supret") { F.push({ k: "party", l: "Vyapari (supplier)", t: "sel", v: e ? e.party : (p.party || ""), opts: optsOf(DB.suppliers, "— choose vyapari —") }); if (!e && !p.party) F.push({ k: "newName", l: "…or new vyapari name", t: "text", v: "", ph: "only if not in the list" }); }
+  if (type === "purchase") F.push({ k: "billNo", l: "Bill no.", t: "text", v: e ? e.billNo : "", max: 40 }, { k: "amount", l: "Bill amount ₹", t: "amt", v: e ? e.amount : "", hint: "Khata entry: vyapari's due goes up. No cash leaves the galla." });
+  if (type === "suppay") F.push({ k: "amount", l: "Amount paid ₹", t: "amt", v: e ? e.amount : "" }, { k: "mode", l: "Paid by", t: "chips", v: e ? e.mode : "cash", opts: M_SUP });
+  if (type === "supret") F.push({ k: "amount", l: "Amount ₹", t: "amt", v: e ? e.amount : "", hint: "Maal sent back or discount: vyapari's due goes down. No cash moves." });
+  if (type === "udhaar" || type === "income") F.push({ k: "amount", l: "Amount ₹", t: "amt", v: e ? e.amount : "" }, { k: "mode", l: "Received by", t: "chips", v: e ? e.mode : "cash", opts: M_PAY });
+  if (type === "lena") { F.push({ k: "party", l: "Person", t: "sel", v: e ? e.party : (p.party || ""), opts: optsOf(DB.people, "— choose person —") }); if (!e && !p.party) F.push({ k: "newName", l: "…or new person name", t: "text", v: "", ph: "only if not in the list" }); F.push({ k: "kind", l: "Diya or Liya", t: "chips", v: e ? e.kind : (p.kind || "diya"), opts: [["diya", "Diya (I gave) ⬆️"], ["liya", "Liya (I took) ⬇️"]] }, { k: "amount", l: "Amount ₹", t: "amt", v: e ? e.amount : "" }, { k: "mode", l: "By", t: "chips", v: e ? e.mode : "cash", opts: M_PAY }); }
+  F.push({ k: "note", l: type === "udhaar" ? "Customer name / note" : "Note", t: "text", v: e ? e.note : "", max: 200 });
+  return F;
+}
+function salaryChange() { const k = fval("kind"); const w = $("w_mode"); if (w) w.style.display = (k === "deduction" || k === "advcut") ? "none" : ""; }
+async function addEntry(type, preset) {
+  if (type === "angadia") return angForm(null, preset);
+  if (type === "salary" && !live(DB.staff).length) { toast("Add a staff member first (👥 Staff tab)"); show("staff"); return; }
+  formDlg(TITLES[type], entryFields(type, null, preset), v => saveEntry(type, null, v), null, type === "salary" ? salaryChange : null);
+}
+/* party: chosen from the list (re-checked at save) or a new name */
+function resolveParty(type, v, out) {
+  const arr = type === "lena" ? DB.people : DB.suppliers, what = type === "lena" ? "person" : "vyapari";
+  const nm = String(v.newName || "").trim();
+  if (v.party) { if (!arr.find(x => x.id === v.party && !x.deleted)) return "This " + what + " was deleted on another screen — choose again"; out.party = v.party; return ""; }
+  if (!nm) return "Choose a " + what + " (or type a new name)";
+  const ex = live(arr).find(x => x.name.toLowerCase() === nm.toLowerCase());
+  if (ex) { out.party = ex.id; return ""; }
+  out.newRec = type === "lena" ? normPerson({ id: uid(), name: nm, upd: nowISO() }) : normSup({ id: uid(), name: nm, upd: nowISO() });
+  out.newArr = type === "lena" ? "people" : "suppliers"; out.party = out.newRec.id; return "";
+}
+async function saveEntry(type, old, v) {
+  const day = dayStr(v.day); if (!day) return "Choose a valid date";
+  if (!STORES.includes(v.store)) return "Choose the store";
+  const out = {};
+  if (["suppay", "purchase", "supret", "lena"].includes(type)) { const m = resolveParty(type, v, out); if (m) return m; }
+  if (type === "salary") { if (!v.party) return "Choose the staff member"; if (!staffById(v.party)) return "This staff member was deleted on another screen — choose again"; out.party = v.party; if (!monStr(v.month)) return "Choose the month"; }
+  if (type === "expense" && !String(v.cat || "").trim()) return "Choose a category";
+  if (old) { const cur = DB.entries.find(x => x.id === old.id); if (!cur || cur.deleted || cur.upd !== old.upd) { staleMsg(); return true; } }
+  const now = nowISO();
+  const rec = normEntry({ id: old ? old.id : uid(), type, store: v.store, day, amount: r2(num(v.amount)), mode: v.mode, cat: v.cat, kind: v.kind, party: out.party || "", month: v.month, billNo: v.billNo, note: String(v.note || "").trim(), created: old ? old.created : now, upd: now });
+  const ok = commit(() => {
+    if (out.newRec) DB[out.newArr].push(out.newRec);
+    if (old) { const i = DB.entries.findIndex(x => x.id === old.id); DB.entries[i] = rec; } else DB.entries.push(rec);
+  });
+  if (!ok) return false;
+  toast((old ? "✏️ Updated · " : "✅ Saved · ") + grpOf(rec) + " " + inr(rec.amount) + afterTxt(rec));
+  render(); return true;
+}
+function afterTxt(e) {
+  if (["suppay", "purchase", "supret"].includes(e.type)) return " · " + supBalTxt(supBal(e.party, "ALL"));
+  if (e.type === "lena") return " · " + lenaTxt(personBal(e.party));
+  return "";
+}
+async function openEntry(id) {
+  const e = DB.entries.find(x => x.id === id && !x.deleted); if (!e) return;
+  if (e.ang) { const a = DB.ang.find(x => x.id === e.ang); if (a) return angOpen(a.id); }
+  if (e.type === "imp") {
+    infoDlg("📥 From billing", `<div>${esc(IMPK[e.kind].l)}</div><div class="big">${inr(e.amount)}</div><div class="small muted">${esc(fmtDay(e.day))} · ${esc(storeName(e.store))}${e.n && e.kind[0] === "s" ? " · " + e.n + " bill(s)" : ""}. To change it, fix the bills in the billing app and press 📥 Import again — it replaces the old import.</div>`,
+      [["🗑 Delete", "danger", async () => { closeDlg("dlgInfo"); await delEntry(e); }], ["OK", "pri", () => closeDlg("dlgInfo")]]);
+    return;
+  }
+  if (e.day && e.day < todayKey() && !(await needPin("Enter owner PIN to change an entry of " + fmtDay(e.day)))) return;
+  const cur = DB.entries.find(x => x.id === id); if (!cur || cur.deleted || cur.upd !== e.upd) { staleMsg(); return; }
+  formDlg("✏️ " + TITLES[e.type], entryFields(e.type, e), v => saveEntry(e.type, e, v), [["🗑 Delete", "danger", async () => delEntry(e)]], e.type === "salary" ? salaryChange : null);
+}
+async function delEntry(e) {
+  if (!(await needPin("Enter owner PIN to delete this entry"))) return false;
+  if (!(await confirmDlg("Delete entry?", grpOf(e) + " " + inr(e.amount) + " on " + fmtDay(e.day) + " will be removed.", "Delete"))) return false;
+  const cur = DB.entries.find(x => x.id === e.id); if (!cur || cur.deleted || cur.upd !== e.upd) { staleMsg(); return true; }
+  const ok = commit(() => { const x = DB.entries.find(y => y.id === e.id); x.deleted = nowISO(); x.upd = x.deleted; });
+  if (ok) { toast("🗑 Deleted"); render(); }
+  return ok;
+}
+
+/* ================= billing import ================= */
+function billRead() {
+  const r = billingRaw();
+  if (r.err === "missing") return { err: "No HUNTER billing data on this phone. Open the billing app (same website) on this phone first, make bills there, then import." };
+  if (r.err) return { err: "HUNTER billing data on this phone could not be read (damaged). Nothing was imported. Open the billing app and restore its backup." };
+  const d = r.d; const arr = k => d[k] == null ? [] : Array.isArray(d[k]) ? d[k] : null;
+  if (arr("bills") === null || arr("returns") === null || arr("custPayments") === null) return { err: "HUNTER billing data looks damaged (lists missing). Nothing was imported." };
+  return { d };
+}
+const recDay = x => dayStr(x.day) || (isoOk(x.date) ? dkey(x.date) : "");
+function billingDay(d, s, D) {
+  const r = { has: false, bills: 0, cancelled: 0, credit: 0, k: { scash: 0, supi: 0, scard: 0, sdue: 0, ucash: 0, uupi: 0, rcash: 0, rupi: 0 }, flags: [] };
+  const flag = m => { if (!r.flags.includes(m)) r.flags.push(m); };
+  (d.bills || []).forEach(b => {
+    if (!isObj(b) || !isoOk(b.date) || dkey(b.date) !== D || (S_(b.store) || "KL") !== s) return;
+    r.has = true;
+    if (b.status === "cancelled") { r.cancelled++; return; }
+    r.bills++;
+    let c = 0, u = 0, k = 0, du = 0;
+    // part paid by credit note: NOT cash (the billing cash book leaves it out too) — shown only as an info line
+    const cr = isObj(b.credit) ? Math.max(0, P(b.credit.total)) : 0;
+    if (isFinite(cr)) r.credit += cr;
+    if (isObj(b.pay)) {
+      c = P(b.pay.cash); u = P(b.pay.upi); k = P(b.pay.card); du = P(b.pay.due);
+      if (c < 0 || u < 0 || k < 0 || du < 0) { flag("negative payment on bill " + S_(b.no)); c = Math.max(0, c); u = Math.max(0, u); k = Math.max(0, k); du = Math.max(0, du); }
+      const numField = ["cash", "upi", "card", "due"].some(f => { const v = b.pay[f]; return typeof v === "number" ? isFinite(v) : (typeof v === "string" && v.trim() !== "" && isFinite(+v)); });
+      if (!numField && b.credit == null && c + u + k + du === 0 && fin(b.net) > 0) { // old v8 bill: only a payment mode, no amounts, no credit note
+        const net = P(b.net), m = S_(b.pay.mode);
+        if (m === "UPI") u = net; else if (m === "Card") k = net; else if (m === "Due") du = net; else { c = net; if (m !== "Cash") flag("bill " + S_(b.no) + ": payment mode \"" + m + "\" counted as cash"); }
+      }
+    } else { c = Math.max(0, P(b.net)); }
+    r.k.scash += c; r.k.supi += u; r.k.scard += k; r.k.sdue += du;
+  });
+  (d.custPayments || []).forEach(p => {
+    if (!isObj(p) || delFlag(p.deleted) || recDay(p) !== D || (S_(p.store) || "KL") !== s) return;
+    r.has = true;
+    const kind = p.kind || "in", a = Math.max(0, P(p.amount)), cash = !["UPI", "Card", "Bank"].includes(S_(p.mode));
+    if (kind === "in") r.k[cash ? "ucash" : "uupi"] += a;
+    else if (kind === "payback") r.k[cash ? "rcash" : "rupi"] += a;
+  });
+  (d.returns || []).forEach(x => {
+    if (!isObj(x) || recDay(x) !== D || (S_(x.store) || "KL") !== s) return;
+    r.has = true;
+    const mode = ["Cash", "UPI", "Credit note", "Due"].includes(x.mode) ? x.mode : "Cash", amount = fin0(x.amount);
+    let money = mode === "Due" ? 0 : amount; // old returns without parts: by their mode (as the billing app does)
+    if (x.parts != null) { const q = isObj(x.parts) ? x.parts : {}; const pt = { due: fin0(q.due), credit: fin0(q.credit), money: fin0(q.money), round: fin0(q.round) }; if (Math.abs(r2(pt.due + pt.credit + pt.money + pt.round) - amount) <= 0.005) money = pt.money; }
+    if (mode === "Cash") r.k.rcash += P(money); else if (mode === "UPI") r.k.rupi += P(money);
+  });
+  IMP_ORDER.forEach(k => { if (!isFinite(r.k[k])) { r.k[k] = 0; flag(IMPK[k].l + " could not be read — check billing data"); } if (r.k[k] > MAXAMT * 100) { r.k[k] = MAXAMT * 100; flag(IMPK[k].l + " over ₹1 crore — check billing data"); } });
+  return r;
+}
+function impOf(s, D) { return DB.entries.filter(e => !e.deleted && e.type === "imp" && e.store === s && e.day === D); }
+async function importDlg() {
+  const D = ui.day, sts = ui.store === "ALL" ? STORES : [ui.store];
+  if (D > todayKey()) { msgDlg("Future date", "Cannot import sales for a future date."); return; }
+  const br = billRead(); if (br.err) { msgDlg("📥 Import from billing", br.err); return; }
+  const warnTop = [], parts = [];
+  sts.forEach(s => {
+    const r = billingDay(br.d, s, D), old = impOf(s, D), oldIn = old.reduce((t, e) => t + (IMPK[e.kind].d === "in" ? P(e.amount) : 0), 0);
+    const typed = dayEntries(s, D).filter(e => e.type === "sale" || e.type === "udhaar");
+    if (typed.length) warnTop.push(`⚠️ <b>${esc(shortStore(s))}: you also typed ${typed.length} sale/udhaar entr${typed.length > 1 ? "ies" : "y"} by hand (${esc(inrP(typed.reduce((t, e) => t + P(e.amount), 0)))})</b> for this day. If they are the same sales, they will be counted twice — delete the hand-typed ones after importing.`);
+    if (!r.has) { parts.push(`<div class="card" style="margin:8px 0"><b>${esc(shortStore(s))}: no bills on this phone</b>${old.length ? " — kept existing import " + esc(inrP(oldIn)) : " — nothing to import"} (${esc(fmtDay(D))})</div>`); return; }
+    const crLine = r.credit ? `<div class="small muted crinfo">ℹ️ Paid by credit note ${esc(inrP(r.credit))} (no cash) — not imported</div>` : "";
+    const rows = (IMP_ORDER.filter(k => r.k[k]).map(k => `<div class="ln"><span>${esc(IMPK[k].l)}</span><b>${esc(inrP(r.k[k]))}</b></div>`).join("") || (r.credit ? "" : '<div class="muted">All zero (e.g. only cancelled bills).</div>')) + crLine;
+    parts.push(`<div class="card" style="margin:8px 0"><b>${esc(storeName(s))}</b> · ${r.bills} bill(s)${r.cancelled ? " + " + r.cancelled + " cancelled (left out)" : ""}${rows}${old.length ? `<div class="small muted">Replaces the earlier import (${esc(inrP(oldIn))} in).</div>` : ""}${r.flags.length ? `<div class="neg small">⚠️ ${r.flags.map(esc).join("<br>⚠️ ")}</div>` : ""}</div>`);
+  });
+  const html = (warnTop.length ? `<div class="banner bad show" style="display:block">${warnTop.join("<br>")}</div>` : "") + parts.join("") + '<div class="small muted">Only sales, udhaar received and refunds are imported. Billing purchases, expenses and supplier khata are NOT imported — add them here.</div>';
+  infoDlg("📥 Import · " + fmtDay(D), html, [["Cancel", "", () => closeDlg("dlgInfo")], ["📥 Import", "gold", () => { closeDlg("dlgInfo"); return doImport(D, sts); }]]);
+}
+async function doImport(D, sts) {
+  const br = billRead(); if (br.err) { msgDlg("📥 Import", br.err); return; } // read again: billing may have changed meanwhile
+  const now = nowISO(); let n = 0; const kept = [];
+  const ok = commit(() => {
+    sts.forEach(s => {
+      const r = billingDay(br.d, s, D);
+      if (!r.has) { if (impOf(s, D).length) kept.push(shortStore(s)); return; }
+      IMP_ORDER.forEach(k => {
+        const id = "imp|" + s + "|" + D + "|" + k, amt = r2(r.k[k] / 100), x = DB.entries.find(e => e.id === id);
+        if (amt > 0) {
+          if (x && !x.deleted && x.amount === amt && x.n === r.bills) return;
+          const rec = normEntry({ id, type: "imp", kind: k, store: s, day: D, amount: amt, n: r.bills, created: x ? x.created : now, upd: now });
+          if (x) DB.entries[DB.entries.indexOf(x)] = rec; else DB.entries.push(rec); n++;
+        } else if (x && !x.deleted) { x.deleted = now; x.upd = now; n++; }
+      });
+    });
+  });
+  if (!ok) return;
+  render(); toast("📥 Imported" + (n ? " (" + n + " line(s) updated)" : " — no change") + (kept.length ? " · kept existing " + kept.join(", ") : ""));
+}
+onBtn($("impBtn"), importDlg);
+
+/* ================= VYAPARI ================= */
+function supRows(id, st) {
+  const s = DB.suppliers.find(x => x.id === id); const rows = [];
+  if (s) STORES.forEach(k => { if ((st === "ALL" || st === k) && s.open[k]) rows.push({ day: "", t: "Opening due" + (st === "ALL" ? " · " + k : ""), p: P(s.open[k]), sort: "" }); });
+  DB.entries.forEach(e => {
+    if (e.deleted || e.party !== id || !e.day || !inStore(e, st)) return;
+    if (e.type === "purchase") rows.push({ day: e.day, t: "📦 Maal aaya" + (e.billNo ? " · bill " + e.billNo : ""), p: P(e.amount), e });
+    else if (e.type === "suppay") { const a = e.ang ? DB.ang.find(x => x.id === e.ang) : null; rows.push({ day: e.day, t: a ? "🚚 Payment via Angadia " + anyName(DB.angadias, a.party) + (a.slip ? " · slip " + a.slip : "") + (a.status === "delivered" ? " · ✅ Pahonchi gayu" : " · 🚚 sent") : "💵 Payment · " + MODE_L[e.mode], p: -P(e.amount), e }); }
+    else if (e.type === "supret") rows.push({ day: e.day, t: "↩️ Return / discount", p: -P(e.amount), e });
+  });
+  rows.sort((a, b) => a.day === b.day ? ((a.e ? a.e.created : "") < (b.e ? b.e.created : "") ? -1 : 1) : a.day < b.day ? -1 : 1);
+  return rows;
+}
+function supBal(id, st) { return supRows(id, st).reduce((t, r) => t + r.p, 0); }
+function supBalTxt(p) { return p > 0 ? "Due " + inrP(p) + " (to pay)" : p < 0 ? "Advance " + inrP(-p) + " (they owe you maal)" : "Settled ₹0"; }
+function supBalHTML(p) { return p > 0 ? `<span class="neg">Due ${esc(inrP(p))}</span>` : p < 0 ? `<span class="pos">Advance ${esc(inrP(-p))}</span><div class="small muted">they owe you maal</div>` : '<span class="muted">Settled</span>'; }
+const vyChips = document.querySelector('#v-vyapari .stsel');
+function renderVy() {
+  if (ui.vyOpen && supById(ui.vyOpen)) return renderVyStmt();
+  ui.vyOpen = ""; $("vyStmt").style.display = "none"; $("vyList").style.display = "";
+  if (vyChips.parentElement !== $("vyListCard")) { $("vyListCard").prepend(vyChips); vyChips.style.marginTop = ""; } $("vyStmt").innerHTML = ""; // one store-chip set only: back in the list card
+  const q = $("vySearch").value.trim().toLowerCase(), st = ui.store;
+  const list = live(DB.suppliers).map(s => ({ s, b: supBal(s.id, st) })).filter(x => !q || (x.s.name + " " + x.s.city).toLowerCase().includes(q)).sort((a, b) => b.b - a.b || a.s.name.localeCompare(b.s.name));
+  const all = live(DB.suppliers).map(s => supBal(s.id, st)), due = all.filter(x => x > 0).reduce((t, x) => t + x, 0), adv = all.filter(x => x < 0).reduce((t, x) => t - x, 0);
+  $("vyTot").innerHTML = `Total due to vyapari (${esc(storeName(st))})<br><b>${esc(inrP(due))}</b>${adv ? `<div class="small">Advance with vyapari: ${esc(inrP(adv))} (they owe you maal)</div>` : ""}`;
+  $("vyRows").innerHTML = list.length ? list.map(x => `<div class="it" data-sup="${esc(x.s.id)}"><div><b>${esc(x.s.name)}</b>${restTag(x.s)}<div class="small muted">${esc([x.s.city, x.s.phone].filter(Boolean).join(" · ") || "—")}</div></div><div class="am">${supBalHTML(x.b)}</div></div>`).join("") : `<div class="empty">${q ? "No vyapari matches" : "No vyapari yet. Tap ➕ New vyapari."}</div>`;
+}
+$("vySearch").addEventListener("input", () => renderVy());
+$("vyRows").addEventListener("click", e => { const r = e.target.closest("[data-sup]"); if (!r) return; ui.vyOpen = r.dataset.sup; ui.vyFrom = ""; ui.vyTo = ""; renderVy(); window.scrollTo(0, 0); });
+onBtn($("vyAdd"), () => supForm(null));
+function supForm(s) {
+  const F = [{ k: "name", l: "Vyapari name", t: "text", v: s ? s.name : "", max: 60 }, { k: "city", l: "City", t: "text", v: s ? s.city : "", max: 40 }, { k: "phone", l: "Phone (WhatsApp)", t: "text", v: s ? s.phone : "", max: 20 }];
+  STORES.forEach(k => F.push({ k: "op" + k, l: "Opening due · " + k + " ₹", t: "amt", req: false, v: s && s.open[k] ? s.open[k] : "", hint: "Money you already owed this vyapari before starting (" + shortStore(k) + "). Leave empty if none." }));
+  formDlg(s ? "✏️ Edit vyapari" : "➕ New vyapari", F, async v => {
+    const name = String(v.name).trim(); if (!name) return "Type the vyapari name";
+    if (live(DB.suppliers).some(x => x.name.toLowerCase() === name.toLowerCase() && (!s || x.id !== s.id))) return "A vyapari with this name already exists";
+    const op = {}; for (const k of STORES) { const t = String(v["op" + k]).trim(); if (t === "") { op[k] = 0; continue; } const n = num(t); if (!(n >= 0)) return "Opening due: type a number"; if (n > MAXAMT) return "Amount too big (max ₹1,00,00,000)"; op[k] = r2(n); }
+    if (s) { const cur = DB.suppliers.find(x => x.id === s.id); if (!cur || cur.deleted || cur.upd !== s.upd) { staleMsg("This vyapari"); return true; } }
+    if (s && STORES.some(k => op[k] !== s.open[k]) && !(await needPin("Enter owner PIN to change the opening due"))) return false;
+    if (s) { const cur = DB.suppliers.find(x => x.id === s.id); if (!cur || cur.deleted || cur.upd !== s.upd) { staleMsg("This vyapari"); return true; } }
+    const rec = normSup({ id: s ? s.id : uid(), name, city: v.city, phone: v.phone, open: op, upd: nowISO() });
+    if (!commit(() => { const i = DB.suppliers.findIndex(x => x.id === rec.id); if (i >= 0) DB.suppliers[i] = rec; else DB.suppliers.push(rec); })) return false;
+    toast("✅ Saved " + rec.name); render(); return true;
+  }, s ? [["🗑 Delete", "danger", async () => {
+    const n = DB.entries.filter(e => !e.deleted && e.party === s.id).length + DB.ang.filter(a => !a.deleted && a.supplier === s.id).length;
+    if (n) { msgDlg("Cannot delete", s.name + " has " + n + " entr" + (n > 1 ? "ies" : "y") + ". Delete those first."); return false; }
+    if (!(await needPin("Enter owner PIN to delete vyapari " + s.name))) return false;
+    const cur = DB.suppliers.find(x => x.id === s.id); if (!cur || cur.deleted || cur.upd !== s.upd) { staleMsg("This vyapari"); return true; }
+    if (DB.entries.some(e => !e.deleted && e.party === s.id)) { staleMsg("This vyapari"); return true; }
+    if (!commit(() => { cur.deleted = nowISO(); cur.upd = cur.deleted; })) return false;
+    ui.vyOpen = ""; toast("Deleted"); render(); return true;
+  }]] : null);
+}
+function stmtTable(rows, from, to, sign) {
+  // rows: {day,t,p,e}; brought forward = everything before "from"
+  let bal = 0, bf = 0; const shown = [];
+  rows.forEach(r => { if (to && r.day && r.day > to) return; bal += r.p; if (from && (!r.day || r.day < from)) { bf = bal; return; } shown.push(Object.assign({ bal }, r)); });
+  return { bf, shown, closeBal: bal };
+}
+function renderVyStmt() {
+  const s = supById(ui.vyOpen), st = ui.store; $("vyList").style.display = "none"; const box = $("vyStmt"); box.style.display = "";
+  const T = stmtTable(supRows(s.id, st), ui.vyFrom, ui.vyTo);
+  box.innerHTML = `<div class="card"><button class="btn sm" id="vyBack">◀ All vyapari</button>
+    <h2 style="margin-top:8px">📒 ${esc(s.name)}${restTag(s)}</h2><div class="small muted">${esc([s.city, s.phone].filter(Boolean).join(" · "))}</div>
+    <div id="vyChipSlot"></div>
+    <div class="totbox" style="margin-top:10px">${esc(storeName(st))}${ui.vyTo ? " · till " + esc(fmtDay(ui.vyTo)) : ""}<br><b>${esc(supBalTxt(T.closeBal))}</b></div>
+    <div class="tiles"><button class="tile" id="vyMaal"><i>📦</i>Maal aaya</button><button class="tile" id="vyPay"><i>💵</i>Payment</button><button class="tile" id="vyAng"><i>🚚</i>Via Angadia</button><button class="tile" id="vyRet"><i>↩️</i>Return / discount</button><button class="tile" id="vyEdit"><i>✏️</i>Edit</button><button class="tile" id="vyWa"><i>📲</i>WhatsApp</button></div>
+    <div class="row" style="margin-top:10px"><div><label for="vyFrom">From</label><input type="date" id="vyFrom" value="${esc(ui.vyFrom)}"></div><div><label for="vyTo">To</label><input type="date" id="vyTo" value="${esc(ui.vyTo)}"></div></div>
+    <div class="btnrow" style="margin-top:8px"><button class="btn sm" id="vyAll">All dates</button><button class="btn sm" id="vyPrint">🖨 Print</button></div></div>
+    <div class="card"><table class="st"><thead><tr><th>Date</th><th>Details</th><th class="num">Amount</th><th class="num">Balance</th></tr></thead><tbody>
+    ${T.bf || ui.vyFrom ? `<tr><td class="cn" colspan="2">Brought forward</td><td></td><td class="num" data-l="Balance">${esc(balShort(T.bf))}</td></tr>` : ""}
+    ${T.shown.map(r => `<tr${r.e ? ` data-ent="${esc(r.e.id)}" style="cursor:pointer"` : ""}><td class="cn">${esc(r.day ? fmtDay(r.day) : "Start")}${r.e && st === "ALL" ? ` <span class="tag">${esc(r.e.store)}</span>` : ""}</td><td>${esc(r.t)}${r.e && r.e.note && !r.e.ang ? `<div class="small muted">${esc(r.e.note)}</div>` : ""}</td><td class="num ${r.p > 0 ? "neg" : "pos"}" data-l="Amount">${r.p > 0 ? "+" : "−"}${esc(inrP(Math.abs(r.p)))}</td><td class="num" data-l="Balance">${esc(balShort(r.bal))}</td></tr>`).join("") || '<tr><td colspan="4" class="empty">No entries in these dates</td></tr>'}
+    </tbody></table></div>`;
+  $("vyChipSlot").replaceWith(vyChips); vyChips.style.marginTop = "8px"; // the one store-chip set of this tab moves here (no hidden copy)
+  refreshHeader();
+  $("vyBack").onclick = () => { ui.vyOpen = ""; renderVy(); };
+  const P0 = { party: s.id, store: st === "ALL" ? DB.settings.store : st, day: todayKey() };
+  onBtn($("vyMaal"), () => addEntry("purchase", P0)); onBtn($("vyPay"), () => addEntry("suppay", P0)); onBtn($("vyRet"), () => addEntry("supret", P0)); onBtn($("vyAng"), () => angForm(null, { supplier: s.id }));
+  onBtn($("vyEdit"), () => supForm(s));
+  onBtn($("vyWa"), () => waOpen(supText(s, st, T), s.phone));
+  onBtn($("vyPrint"), () => printHTML("Vyapari " + s.name, box.querySelector("table").outerHTML.replace(/<button[^>]*>.*?<\/button>/g, "") + "<p><b>" + esc(supBalTxt(T.closeBal)) + "</b></p>"));
+  $("vyFrom").onchange = () => { ui.vyFrom = dayStr($("vyFrom").value); renderVyStmt(); };
+  $("vyTo").onchange = () => { ui.vyTo = dayStr($("vyTo").value); renderVyStmt(); };
+  $("vyAll").onclick = () => { ui.vyFrom = ui.vyTo = ""; renderVyStmt(); };
+  box.querySelector("tbody").onclick = e => { const r = e.target.closest("[data-ent]"); if (r) guard(null, () => openEntry(r.dataset.ent)); };
+}
+const balShort = p => p > 0 ? "Due " + inrP(p) : p < 0 ? "Adv " + inrP(-p) : "₹0";
+function supText(s, st, T) {
+  const L = ["*" + DB.settings.shop + "* — khata with *" + s.name + "*", storeName(st) + (ui.vyFrom || ui.vyTo ? " · " + (ui.vyFrom ? fmtDay(ui.vyFrom) : "start") + " to " + (ui.vyTo ? fmtDay(ui.vyTo) : "today") : ""), ""];
+  if (ui.vyFrom) L.push("Brought forward: " + balShort(T.bf));
+  T.shown.slice(-40).forEach(r => L.push((r.day ? fmtDay(r.day) : "Start") + " · " + r.t + " · " + (r.p > 0 ? "+" : "-") + inrP(Math.abs(r.p))));
+  L.push("", "*" + supBalTxt(T.closeBal) + "*");
+  return L.join("\n");
+}
+
+/* ================= MAAL ================= */
+function rngDays(k) {
+  const r = ui.rng[k], td = todayKey();
+  if (r === "today") return [td, td];
+  if (r === "yday") { const y = addDays(td, -1); return [y, y]; }
+  if (r === "week") { const dow = (new Date(+td.slice(0, 4), +td.slice(5, 7) - 1, +td.slice(8)).getDay() + 6) % 7; return [addDays(td, -dow), td]; }
+  if (r === "month") return [td.slice(0, 8) + "01", td];
+  if (r === "last") { const m = addMon(td.slice(0, 7), -1); return [m + "-01", addDays(td.slice(0, 8) + "01", -1)]; }
+  if (r === "all") return ["", ""];
+  return null; // custom: keep typed dates
+}
+const RNG = { maal: [["today", "Today"], ["month", "This month"], ["last", "Last month"], ["all", "All"]], kharcha: [["today", "Today"], ["month", "This month"], ["last", "Last month"], ["all", "All"]], report: [["today", "Today"], ["yday", "Yesterday"], ["week", "This week"], ["month", "This month"], ["last", "Last month"], ["custom", "Custom"]] };
+const RNGIN = { maal: ["maFrom", "maTo"], kharcha: ["khFrom", "khTo"], report: ["rpFrom", "rpTo"] };
+function applyRng(k) {
+  document.querySelectorAll(`.rng[data-for="${k}"]`).forEach(b => b.innerHTML = RNG[k].map(([a, l]) => `<button class="chip${ui.rng[k] === a ? " on" : ""}" data-r="${a}">${l}</button>`).join(""));
+  const d = rngDays(k), [f, t] = RNGIN[k]; if (d) { $(f).value = d[0]; $(t).value = d[1]; }
+  return [dayStr($(f).value), dayStr($(t).value)];
+}
+document.addEventListener("click", e => { const c = e.target.closest(".rng [data-r]"); if (!c) return; const k = c.parentElement.dataset.for; ui.rng[k] = c.dataset.r; if (c.dataset.r === "custom") { const d = rngDays("report") || [todayKey(), todayKey()]; if (!$(RNGIN[k][0]).value) { $(RNGIN[k][0]).value = d[0]; $(RNGIN[k][1]).value = d[1]; } } render(); });
+Object.entries(RNGIN).forEach(([k, ids]) => ids.forEach(id => $(id).addEventListener("change", () => { ui.rng[k] = "custom"; render(); })));
+const inRng = (d, f, t) => !!d && (!f || d >= f) && (!t || d <= t);
+function renderMaal() {
+  const [f, t] = applyRng("maal"), st = ui.store;
+  const list = DB.entries.filter(e => !e.deleted && e.type === "purchase" && inStore(e, st) && inRng(e.day, f, t)).sort((a, b) => a.day === b.day ? (a.created < b.created ? 1 : -1) : a.day < b.day ? 1 : -1);
+  const tot = list.reduce((s, e) => s + P(e.amount), 0), by = new Map(); list.forEach(e => by.set(e.party, (by.get(e.party) || 0) + P(e.amount)));
+  $("maSum").innerHTML = `<div class="totbox">Maal aaya · ${esc(storeName(st))} · ${list.length} bill(s)<br><b>${esc(inrP(tot))}</b></div>` + (by.size ? [...by.entries()].sort((a, b) => b[1] - a[1]).map(([id, p]) => `<div class="ln"><span>${esc(anyName(DB.suppliers, id))}</span><b>${esc(inrP(p))}</b></div>`).join("") : "");
+  $("maRows").innerHTML = list.length ? list.map(e => `<div class="it" data-ent="${esc(e.id)}"><div><b>${esc(anyName(DB.suppliers, e.party))}</b>${st === "ALL" ? ` <span class="tag">${esc(e.store)}</span>` : ""}<div class="small muted">${esc(fmtDay(e.day))}${e.billNo ? " · bill " + esc(e.billNo) : ""}${e.note ? " · " + esc(e.note) : ""}</div></div><div class="am">${inr(e.amount)}</div></div>`).join("") : '<div class="empty">No maal aaya in these dates</div>';
+}
+
+/* ================= ANGADIA ================= */
+function angPartyForm(a) {
+  formDlg(a ? "✏️ Edit angadia" : "➕ New angadia", [{ k: "name", l: "Angadia name", t: "text", v: a ? a.name : "", max: 60 }, { k: "city", l: "City", t: "text", v: a ? a.city : "", max: 40 }, { k: "phone", l: "Phone", t: "text", v: a ? a.phone : "", max: 20 }], async v => {
+    const name = String(v.name).trim(); if (!name) return "Type the angadia name";
+    if (live(DB.angadias).some(x => x.name.toLowerCase() === name.toLowerCase() && (!a || x.id !== a.id))) return "This angadia already exists";
+    if (a) { const cur = DB.angadias.find(x => x.id === a.id); if (!cur || cur.deleted || cur.upd !== a.upd) { staleMsg("This angadia"); return true; } }
+    const rec = normPerson({ id: a ? a.id : uid(), name, city: v.city, phone: v.phone, upd: nowISO() });
+    if (!commit(() => { const i = DB.angadias.findIndex(x => x.id === rec.id); if (i >= 0) DB.angadias[i] = rec; else DB.angadias.push(rec); })) return false;
+    toast("✅ Saved " + name); render(); return true;
+  });
+}
+onBtn($("anParty"), () => angPartyForm(null));
+$("anParties").addEventListener("click", e => { const r = e.target.closest("[data-anp]"); if (r) { const a = angPartyById(r.dataset.anp); if (a) angPartyForm(a); } });
+function angForm(a, preset) {
+  if (!live(DB.angadias).length) { toast("Add an angadia first"); if (curView !== "angadia") show("angadia"); angPartyForm(null); return; }
+  const p = preset || {};
+  formDlg(a ? "✏️ Angadia entry" : "🚚 Send money by angadia", [
+    { k: "day", l: "Date", t: "date", v: a ? a.day : (curView === "aaj" ? ui.day : todayKey()) }, storeField(a ? a.store : null),
+    { k: "party", l: "Angadia", t: "sel", v: a ? a.party : "", opts: optsOf(DB.angadias, "— choose angadia —") },
+    { k: "supplier", l: "To vyapari", t: "sel", v: a ? a.supplier : (p.supplier || ""), opts: optsOf(DB.suppliers, "— choose vyapari —") },
+    { k: "amount", l: "Amount for vyapari ₹", t: "amt", v: a ? a.amount : "" },
+    { k: "comm", l: "Commission ₹ (empty = 0)", t: "amt", req: false, v: a && a.comm ? a.comm : "" },
+    { k: "mode", l: "Paid from", t: "chips", v: a ? a.mode : "cash", opts: M_PAY },
+    { k: "slip", l: "Slip / token no.", t: "text", v: a ? a.slip : "", max: 40 },
+    { k: "note", l: "Note", t: "text", v: a ? a.note : "", max: 200 }
+  ], async v => {
+    const day = dayStr(v.day); if (!day) return "Choose a valid date";
+    if (!v.party) return "Choose the angadia"; if (!angPartyById(v.party)) return "This angadia was deleted on another screen — choose again";
+    if (!v.supplier) return "Choose the vyapari"; if (!supById(v.supplier)) return "This vyapari was deleted on another screen — choose again";
+    const ct = String(v.comm).trim(); let comm = 0; if (ct !== "") { const n = num(ct); if (!(n >= 0)) return "Commission: type a number"; if (n > MAXAMT) return "Amount too big (max ₹1,00,00,000)"; comm = r2(n); }
+    let cur = null; if (a) { cur = DB.ang.find(x => x.id === a.id); if (!cur || cur.deleted || cur.upd !== a.upd) { staleMsg("This angadia entry"); return true; } }
+    const now = nowISO();
+    const rec = normAng({ id: a ? a.id : uid(), store: v.store, day, party: v.party, supplier: v.supplier, amount: r2(num(v.amount)), comm, mode: v.mode, slip: v.slip, note: String(v.note || "").trim(), status: cur ? cur.status : "sent", dday: cur ? cur.dday : "", dupd: cur ? cur.dupd : "", created: a ? a.created : now, upd: now });
+    if (!commit(() => { const i = DB.ang.findIndex(x => x.id === rec.id); if (i >= 0) DB.ang[i] = rec; else DB.ang.push(rec); syncAngIn(DB); })) return false;
+    toast("🚚 Saved · " + inr(rec.amount) + " to " + supById(rec.supplier).name + (comm ? " + commission " + inr(comm) : "") + " · " + supBalTxt(supBal(rec.supplier, "ALL")));
+    render(); return true;
+  }, a ? [["🗑 Delete", "danger", () => angDel(a)]] : null);
+}
+async function angOpen(id) {
+  const a = DB.ang.find(x => x.id === id && !x.deleted); if (!a) return;
+  const btns = [["Close", "", () => closeDlg("dlgInfo")]];
+  if (a.status !== "delivered") btns.push(["✅ Pahonchi gayu", "gold", async () => { closeDlg("dlgInfo"); await angDeliver(a); }]);
+  btns.push(["✏️ Edit", "", async () => { closeDlg("dlgInfo"); if (a.day < todayKey() && !(await needPin("Enter owner PIN to change an old angadia entry"))) return; const cur = DB.ang.find(x => x.id === a.id); if (!cur || cur.deleted || cur.upd !== a.upd) { staleMsg("This angadia entry"); return; } angForm(cur); }]);
+  btns.push(["🗑 Delete", "danger", async () => { closeDlg("dlgInfo"); await angDel(a); }]);
+  infoDlg("🚚 Angadia · " + fmtDay(a.day), `<div class="ln"><span>Angadia</span><b>${esc(anyName(DB.angadias, a.party))}</b></div><div class="ln"><span>To vyapari</span><b>${esc(anyName(DB.suppliers, a.supplier))}</b></div><div class="ln"><span>Amount</span><b>${inr(a.amount)}</b></div><div class="ln"><span>Commission</span><b>${inr(a.comm)}</b></div><div class="ln"><span>Paid from</span><b>${esc(MODE_L[a.mode])} · ${esc(a.store)}</b></div>${a.slip ? `<div class="ln"><span>Slip</span><b>${esc(a.slip)}</b></div>` : ""}<div class="ln"><span>Status</span><b>${a.status === "delivered" ? "✅ Pahonchi gayu (delivered)" + (a.dday ? " " + esc(fmtDay(a.dday)) : "") : "🚚 Sent"}</b></div>${a.note ? `<div class="small muted">${esc(a.note)}</div>` : ""}`, btns);
+}
+async function angDeliver(a) {
+  if (!(await confirmDlg("Mark delivered?", inr(a.amount) + " to " + anyName(DB.suppliers, a.supplier) + " — ✅ Pahonchi gayu (delivered)?", "✅ Yes, delivered"))) return;
+  const cur = DB.ang.find(x => x.id === a.id); if (!cur || cur.deleted || cur.upd !== a.upd) { staleMsg("This angadia entry"); return; }
+  if (cur.status === "delivered") { toast("Already delivered"); render(); return; }
+  if (!commit(() => { cur.status = "delivered"; cur.dday = todayKey(); cur.dupd = nowISO(); })) return;
+  toast("✅ Pahonchi gayu · " + inr(cur.amount)); render();
+}
+async function angDel(a) {
+  if (!(await needPin("Enter owner PIN to delete this angadia entry"))) return false;
+  if (!(await confirmDlg("Delete angadia entry?", inr(a.amount) + " to " + anyName(DB.suppliers, a.supplier) + " on " + fmtDay(a.day) + ". Its vyapari payment" + (a.comm ? " and the commission " + inr(a.comm) : "") + " will be removed too.", "Delete"))) return false;
+  const cur = DB.ang.find(x => x.id === a.id); if (!cur || cur.deleted || cur.upd !== a.upd) { staleMsg("This angadia entry"); return true; }
+  if (!commit(() => { cur.deleted = nowISO(); cur.upd = cur.deleted; syncAngIn(DB); })) return false;
+  toast("🗑 Angadia entry deleted (payment" + (a.comm ? " + commission" : "") + " reversed)"); render(); return true;
+}
+function renderAng() {
+  $("anFilter").innerHTML = [["sent", "🚚 Sent (not delivered)"], ["delivered", "✅ Delivered"], ["all", "All"]].map(([k, l]) => `<button class="chip${ui.anFilter === k ? " on" : ""}" data-af="${k}">${l}</button>`).join("");
+  const list = live(DB.ang).filter(a => a.day && (ui.anFilter === "all" || a.status === ui.anFilter)).sort((a, b) => a.day === b.day ? (a.created < b.created ? 1 : -1) : a.day < b.day ? 1 : -1).slice(0, 300);
+  const pend = live(DB.ang).filter(a => a.status === "sent").reduce((t, a) => t + P(a.amount), 0);
+  $("anRows").innerHTML = (pend ? `<div class="small" style="margin-bottom:6px">Not yet delivered: <b>${esc(inrP(pend))}</b></div>` : "") + (list.length ? list.map(a => `<div class="it" data-ang="${esc(a.id)}"><div><b>${esc(anyName(DB.suppliers, a.supplier))}</b> <span class="tag ${a.status === "delivered" ? "ok" : "low"}">${a.status === "delivered" ? "✅ Pahonchi gayu" : "🚚 Sent"}</span><div class="small muted">${esc(fmtDay(a.day))} · ${esc(anyName(DB.angadias, a.party))} · ${esc(a.store)}${a.slip ? " · slip " + esc(a.slip) : ""}${a.comm ? " · comm " + esc(inr(a.comm)) : ""}</div></div><div class="am">${inr(a.amount)}</div></div>`).join("") : '<div class="empty">No angadia entries here</div>');
+  const ps = live(DB.angadias).sort((a, b) => a.name.localeCompare(b.name));
+  $("anParties").innerHTML = ps.length ? ps.map(a => { const ls = live(DB.ang).filter(x => x.party === a.id); return `<div class="it" data-anp="${esc(a.id)}"><div><b>${esc(a.name)}</b>${restTag(a)}<div class="small muted">${esc([a.city, a.phone].filter(Boolean).join(" · ") || "—")}</div></div><div class="am small">${ls.length} entr${ls.length === 1 ? "y" : "ies"}<br>${esc(inrP(ls.reduce((t, x) => t + P(x.amount), 0)))}</div></div>`; }).join("") : '<div class="empty">No angadia yet. Tap ➕ New angadia.</div>';
+}
+$("anFilter").addEventListener("click", e => { const c = e.target.closest("[data-af]"); if (c) { ui.anFilter = c.dataset.af; renderAng(); } });
+$("anRows").addEventListener("click", e => { const r = e.target.closest("[data-ang]"); if (r) guard(null, () => angOpen(r.dataset.ang)); });
+
+/* ================= STAFF ================= */
+function staffCalc(s) {
+  const cur = todayKey().slice(0, 7), last = addMon(cur, -1), M = new Map();
+  const mo = m => { if (!M.has(m)) M.set(m, { m, earned: 0, paid: 0, adv: 0, bonus: 0, ded: 0, cut: 0 }); return M.get(m); };
+  if (s.salary > 0 && s.from) for (let m = s.from, i = 0; m <= cur && i < 600; m = addMon(m, 1), i++) mo(m).earned = m <= last ? P(s.salary) : 0;
+  const ents = DB.entries.filter(e => !e.deleted && e.type === "salary" && e.party === s.id && e.day);
+  ents.forEach(e => { const o = mo(e.month || e.day.slice(0, 7)), p = P(e.amount); ({ salary: () => o.paid += p, advance: () => o.adv += p, bonus: () => o.bonus += p, deduction: () => o.ded += p, advcut: () => o.cut += p })[e.kind](); });
+  const months = [...M.values()].sort((a, b) => a.m < b.m ? -1 : 1);
+  let due = 0; months.forEach(o => { o.ended = o.m <= last; o.net = (o.ended ? o.earned : 0) - o.ded - o.cut - o.paid; if (o.ended) due += o.net; });
+  const advLeft = months.reduce((t, o) => t + o.adv - o.cut, 0);
+  return { months, dueEnded: due, advLeft, cur, ents };
+}
+function staffDueTxt(s, c) {
+  if (!(s.salary > 0)) return "Salary not set";
+  const d = c.dueEnded; return d > 0 ? "Salary due " + inrP(d) : d < 0 ? "Paid extra " + inrP(-d) : "Salary settled";
+}
+function renderStaff() {
+  if (ui.sfOpen && staffById(ui.sfOpen)) return renderStaffStmt();
+  ui.sfOpen = ""; $("sfStmt").style.display = "none"; $("sfList").style.display = "";
+  const list = live(DB.staff).sort((a, b) => a.name.localeCompare(b.name));
+  let due = 0, adv = 0; const rows = list.map(s => { const c = staffCalc(s); if (s.salary > 0 && c.dueEnded > 0) due += c.dueEnded; if (c.advLeft > 0) adv += c.advLeft; return `<div class="it" data-sf="${esc(s.id)}"><div><b>${esc(s.name)}</b>${restTag(s)}<div class="small muted">${s.salary > 0 ? esc(inr(s.salary)) + " / month" : "Salary not set"}${s.from ? " · from " + esc(fmtMon(s.from)) : ""}${s.store ? " · " + esc(shortStore(s.store)) + " only" : ""}</div></div><div class="am small">${s.salary > 0 ? (c.dueEnded > 0 ? `<span class="neg">${esc(staffDueTxt(s, c))}</span>` : esc(staffDueTxt(s, c))) : '<span class="tag low">Salary not set</span>'}${c.advLeft > 0 ? `<div>Advance to recover ${esc(inrP(c.advLeft))}</div>` : ""}</div></div>`; });
+  $("sfTot").innerHTML = `Staff salary due (ended months)<br><b>${esc(inrP(due))}</b>${adv ? `<div class="small">Advance to recover: ${esc(inrP(adv))}</div>` : ""}`;
+  // salary entries whose staff member is missing (damaged data): visible here; their cash still counts in the galla
+  const unk = unknownSal();
+  if (unk.length) rows.push(`<div class="it" data-sfunk="1"><div><b>❓ Unknown staff</b><div class="small muted">${unk.length} salary entr${unk.length === 1 ? "y" : "ies"} without a staff member — tap to fix</div></div><div class="am">${esc(inrP(unk.reduce((t, e) => t + P(e.amount), 0)))}</div></div>`);
+  $("sfRows").innerHTML = rows.length ? rows.join("") : '<div class="empty">No staff yet. Tap ➕ New staff.</div>';
+}
+function unknownSal() { return DB.entries.filter(e => !e.deleted && e.type === "salary" && !DB.staff.some(x => x.id === e.party)); }
+function unknownSalDlg() {
+  const unk = unknownSal().sort((a, b) => a.day < b.day ? 1 : -1);
+  if (!unk.length) { closeDlg("dlgInfo"); render(); return; }
+  infoDlg("❓ Unknown staff", `<div class="small muted" style="margin-bottom:6px">These salary entries have no staff member (damaged data). Their cash is still counted. Tap one to choose the right staff member or delete it.</div><div class="list" id="sfUnkList">${unk.map(e => `<div class="it" data-ent="${esc(e.id)}"><div><b>${esc(SALK[e.kind])}</b>${e.month ? " · " + esc(fmtMon(e.month)) : ""}<div class="small muted">${esc(fmtDay(e.day))} · ${esc(e.store)}${e.mode !== "none" ? " · " + esc(MODE_L[e.mode]) : ""}${e.note ? " · " + esc(e.note) : ""}</div></div><div class="am">${inr(e.amount)}</div></div>`).join("")}</div>`);
+  $("sfUnkList").onclick = ev => { const r = ev.target.closest("[data-ent]"); if (r) { closeDlg("dlgInfo"); guard(null, () => openEntry(r.dataset.ent)); } };
+}
+$("sfRows").addEventListener("click", e => { if (e.target.closest("[data-sfunk]")) { unknownSalDlg(); return; } });
+$("sfRows").addEventListener("click", e => { const r = e.target.closest("[data-sf]"); if (r) { ui.sfOpen = r.dataset.sf; renderStaff(); window.scrollTo(0, 0); } });
+onBtn($("sfAdd"), () => staffForm(null));
+function staffForm(s) {
+  formDlg(s ? "✏️ Edit staff" : "➕ New staff", [{ k: "name", l: "Name", t: "text", v: s ? s.name : "", max: 60 }, { k: "phone", l: "Phone", t: "text", v: s ? s.phone : "", max: 20 }, { k: "salary", l: "Monthly salary ₹", t: "amt", req: false, v: s && s.salary ? s.salary : "", hint: "Leave empty if not decided yet" }, { k: "join", l: "Joining date", t: "date", v: s ? s.join : todayKey() }, { k: "store", l: "Works at (for the store Report)", t: "chips", v: s ? s.store || "" : "", opts: [["", "Both stores"]].concat(STORES.map(k => [k, k + " · " + shortStore(k)])) }, { k: "from", l: "Salary counted from (month)", t: "sel", v: s ? s.from : todayKey().slice(0, 7), opts: (() => { const o = monthOpts(); const v = s && s.from; if (v && !o.some(x => x[0] === v)) o.push([v, fmtMon(v)]); return o; })() }], async v => {
+    const name = String(v.name).trim(); if (!name) return "Type the name";
+    if (live(DB.staff).some(x => x.name.toLowerCase() === name.toLowerCase() && (!s || x.id !== s.id))) return "This staff name already exists";
+    const t = String(v.salary).trim(); let sal = 0; if (t !== "") { const m = amtErr(t); if (m) return "Salary: " + m; sal = r2(num(t)); }
+    if (!monStr(v.from)) return "Choose the month salary is counted from";
+    if (s) { const cur = DB.staff.find(x => x.id === s.id); if (!cur || cur.deleted || cur.upd !== s.upd) { staleMsg("This staff member"); return true; } }
+    const rec = normStaff({ id: s ? s.id : uid(), name, phone: v.phone, salary: sal, join: v.join, from: v.from, store: v.store, upd: nowISO() });
+    if (!commit(() => { const i = DB.staff.findIndex(x => x.id === rec.id); if (i >= 0) DB.staff[i] = rec; else DB.staff.push(rec); })) return false;
+    toast("✅ Saved " + name); render(); return true;
+  }, s ? [["🗑 Delete", "danger", async () => {
+    if (DB.entries.some(e => !e.deleted && e.type === "salary" && e.party === s.id)) { msgDlg("Cannot delete", s.name + " has salary entries. Delete those first."); return false; }
+    if (!(await needPin("Enter owner PIN to delete staff " + s.name))) return false;
+    const cur = DB.staff.find(x => x.id === s.id); if (!cur || cur.deleted || cur.upd !== s.upd) { staleMsg("This staff member"); return true; }
+    if (!commit(() => { cur.deleted = nowISO(); cur.upd = cur.deleted; })) return false; ui.sfOpen = ""; render(); return true;
+  }]] : null);
+}
+function renderStaffStmt() {
+  const s = staffById(ui.sfOpen), c = staffCalc(s); $("sfList").style.display = "none"; const box = $("sfStmt"); box.style.display = "";
+  box.innerHTML = `<div class="card"><button class="btn sm" id="sfBack">◀ All staff</button><h2 style="margin-top:8px">👤 ${esc(s.name)}${restTag(s)}</h2><div class="small muted">${s.salary > 0 ? esc(inr(s.salary)) + " / month" : "Salary not set"}${s.join ? " · joined " + esc(fmtDay(s.join)) : ""}${s.from ? " · counted from " + esc(fmtMon(s.from)) : ""}</div>
+    <div class="totbox" style="margin-top:10px"><b>${esc(staffDueTxt(s, c))}</b>${c.advLeft > 0 ? `<div>Advance to recover: ${esc(inrP(c.advLeft))}</div>` : c.advLeft < 0 ? `<div>Advance cut more than given: ${esc(inrP(-c.advLeft))}</div>` : ""}<div class="small">Salary for a month is due only after the month ends.</div></div>
+    <div class="tiles">${Object.entries(SALK).map(([k, l]) => `<button class="tile" data-sk="${k}"><i>${{ salary: "💵", advance: "🤲", bonus: "🎁", deduction: "➖", advcut: "✂️" }[k]}</i>${esc(l)}</button>`).join("")}<button class="tile" id="sfEdit"><i>✏️</i>Edit</button></div>
+    <div class="btnrow" style="margin-top:8px"><button class="btn wa" id="sfWa">📲 WhatsApp</button></div></div>
+    <div class="card"><h3>Month by month</h3><table class="st"><thead><tr><th>Month</th><th class="num">Salary</th><th class="num">Paid</th><th class="num">Cut</th><th class="num">Balance</th></tr></thead><tbody>${c.months.slice().reverse().map(o => `<tr><td class="cn">${esc(fmtMon(o.m))}${o.m === c.cur ? " (due at month end)" : ""}</td><td class="num" data-l="Salary">${o.m === c.cur ? (s.salary > 0 ? esc(inr(s.salary)) : "—") : esc(inrP(o.earned))}</td><td class="num" data-l="Paid">${esc(inrP(o.paid))}${o.adv ? `<div class="small">adv ${esc(inrP(o.adv))}</div>` : ""}${o.bonus ? `<div class="small">bonus ${esc(inrP(o.bonus))}</div>` : ""}</td><td class="num" data-l="Cut">${esc(inrP(o.ded + o.cut))}</td><td class="num" data-l="Balance">${o.m === c.cur ? "—" : (o.net > 0 ? `<span class="neg">${esc(inrP(o.net))} due</span>` : o.net < 0 ? `${esc(inrP(-o.net))} extra` : "✅ 0")}</td></tr>`).join("") || '<tr><td colspan="5" class="empty">No months yet</td></tr>'}</tbody></table></div>
+    <div class="card"><h3>Entries</h3><div class="list" id="sfEnts">${c.ents.sort((a, b) => a.day < b.day ? 1 : -1).map(e => `<div class="it" data-ent="${esc(e.id)}"><div><b>${esc(SALK[e.kind])}</b> · ${esc(fmtMon(e.month))}<div class="small muted">${esc(fmtDay(e.day))}${e.mode !== "none" ? " · " + esc(MODE_L[e.mode]) : " · khata only"}${e.note ? " · " + esc(e.note) : ""}</div></div><div class="am">${inr(e.amount)}</div></div>`).join("") || '<div class="empty">No entries yet</div>'}</div></div>`;
+  $("sfBack").onclick = () => { ui.sfOpen = ""; renderStaff(); };
+  box.querySelectorAll("[data-sk]").forEach(b => onBtn(b, () => addEntry("salary", { party: s.id, kind: b.dataset.sk, day: todayKey() })));
+  onBtn($("sfEdit"), () => staffForm(s));
+  onBtn($("sfWa"), () => waOpen(staffText(s, c), s.phone));
+  $("sfEnts").onclick = e => { const r = e.target.closest("[data-ent]"); if (r) guard(null, () => openEntry(r.dataset.ent)); };
+}
+function staffText(s, c) {
+  const L = ["*" + DB.settings.shop + "* — salary account of *" + s.name + "*", s.salary > 0 ? "Salary " + inr(s.salary) + " / month" : "Salary not set", ""];
+  c.months.slice(-6).forEach(o => L.push(fmtMon(o.m) + (o.m === c.cur ? " (due at month end)" : "") + ": paid " + inrP(o.paid) + (o.adv ? ", advance " + inrP(o.adv) : "") + (o.ded + o.cut ? ", cut " + inrP(o.ded + o.cut) : "") + (o.m === c.cur ? "" : " → balance " + inrP(o.net))));
+  L.push("", "*" + staffDueTxt(s, c) + "*"); if (c.advLeft > 0) L.push("Advance to recover: " + inrP(c.advLeft));
+  return L.join("\n");
+}
+
+/* ================= KHARCHA ================= */
+function renderKh() {
+  const [f, t] = applyRng("kharcha"), st = ui.store, sel = $("khCat"), cv = sel.value;
+  const cats = [...new Set(DB.settings.expCats.concat(live(DB.entries).filter(e => e.type === "expense").map(e => e.cat)))];
+  sel.innerHTML = '<option value="">All categories</option>' + cats.map(c => `<option${c === cv ? " selected" : ""}>${esc(c)}</option>`).join("");
+  const all = DB.entries.filter(e => !e.deleted && e.type === "expense" && inStore(e, st) && e.day);
+  const list = all.filter(e => inRng(e.day, f, t) && (!cv || e.cat === cv)).sort((a, b) => a.day === b.day ? (a.created < b.created ? 1 : -1) : a.day < b.day ? 1 : -1);
+  const tot = list.reduce((s, e) => s + P(e.amount), 0), m0 = todayKey().slice(0, 7), m1 = addMon(m0, -1);
+  const mt = m => all.filter(e => e.day.slice(0, 7) === m && (!cv || e.cat === cv)).reduce((s, e) => s + P(e.amount), 0);
+  const days = f && t ? Math.round((new Date(t) - new Date(f)) / 864e5) + 1 : 0;
+  const sal = DB.entries.filter(e => !e.deleted && e.type === "salary" && ["salary", "advance", "bonus"].includes(e.kind) && inStore(e, st) && inRng(e.day, f, t)).reduce((s, e) => s + P(e.amount), 0);
+  $("khStats").innerHTML = [["Selected dates", inrP(tot)], ["Per day (avg)", days > 0 ? inrP(Math.round(tot / days)) : "—"], ["This month", inrP(mt(m0))], ["Last month", inrP(mt(m1))]].map(([l, v]) => `<div class="stat"><span>${esc(l)}</span><b>${esc(v)}</b></div>`).join("");
+  const by = new Map(); list.forEach(e => by.set(e.cat, (by.get(e.cat) || 0) + P(e.amount)));
+  const bars = [...by.entries()]; if (!cv && sal) bars.push(["Salary / advance (pagar)", sal]);
+  bars.sort((a, b) => b[1] - a[1]); const mx = bars.length ? bars[0][1] : 0, gt = bars.reduce((s, x) => s + x[1], 0);
+  // one base for the % and the total shown: kharcha + salary paid (salary only when no category is picked)
+  const gtLbl = !cv && sal ? "Total · kharcha " + inrP(tot) + " + salary " + inrP(sal) : "Total kharcha";
+  $("khBars").innerHTML = (bars.length ? `<div class="ln tot" id="khBarsTot" style="font-size:16px;border-top:0;margin-top:0;padding-top:0"><span>${esc(gtLbl)}</span><span>${esc(inrP(gt))}</span></div><div class="small muted" style="margin-bottom:4px">% = share of this total${!cv && sal ? " (salary included)" : ""}</div>` : "") + (bars.length ? bars.map(([k, v]) => `<div class="barrow"><div class="ln" style="padding:0"><span>${esc(k)}</span><b>${esc(inrP(v))} · ${gt ? Math.round(v * 100 / gt) : 0}%</b></div><div class="bar" style="width:${mx ? Math.max(2, v * 100 / mx) : 0}%"></div></div>`).join("") : '<div class="empty">No expenses in these dates</div>');
+  $("khRows").innerHTML = list.length ? list.slice(0, 400).map(e => `<div class="it" data-ent="${esc(e.id)}"><div><b>${esc(e.cat)}</b>${st === "ALL" ? ` <span class="tag">${esc(e.store)}</span>` : ""}<div class="small muted">${esc(fmtDay(e.day))} · ${esc(MODE_L[e.mode])}${e.note ? " · " + esc(e.note) : ""}</div></div><div class="am">${inr(e.amount)}</div></div>`).join("") : '<div class="empty">No expenses in these dates</div>';
+}
+$("khCat").addEventListener("change", () => renderKh());
+
+/* ================= LENA / DENA ================= */
+function personRows(id) { return DB.entries.filter(e => !e.deleted && e.type === "lena" && e.party === id && e.day).sort((a, b) => a.day === b.day ? (a.created < b.created ? -1 : 1) : a.day < b.day ? -1 : 1).map(e => ({ day: e.day, e, p: e.kind === "diya" ? P(e.amount) : -P(e.amount) })); }
+function personBal(id) { return personRows(id).reduce((t, r) => t + r.p, 0); }
+function lenaTxt(p) { return p > 0 ? "aapko milega (you will get) " + inrP(p) : p < 0 ? "aapko dena hai (you have to give) " + inrP(-p) : "Settled ₹0"; }
+function renderLena() {
+  if (ui.lnOpen && personById(ui.lnOpen)) return renderLenaStmt();
+  ui.lnOpen = ""; $("lnStmt").style.display = "none"; $("lnList").style.display = "";
+  const list = live(DB.people).map(p => ({ p, b: personBal(p.id) })).sort((a, b) => Math.abs(b.b) - Math.abs(a.b) || a.p.name.localeCompare(b.p.name));
+  const get = list.filter(x => x.b > 0).reduce((t, x) => t + x.b, 0), give = list.filter(x => x.b < 0).reduce((t, x) => t - x.b, 0);
+  $("lnTot").innerHTML = `Aapko milega (you will get): <b>${esc(inrP(get))}</b><br>Aapko dena hai (you have to give): <b>${esc(inrP(give))}</b>`;
+  $("lnRows").innerHTML = list.length ? list.map(x => `<div class="it" data-pp="${esc(x.p.id)}"><div><b>${esc(x.p.name)}</b>${restTag(x.p)}<div class="small muted">${esc(x.p.phone || "—")}</div></div><div class="am small">${x.b > 0 ? `<span class="pos">milega ${esc(inrP(x.b))}</span>` : x.b < 0 ? `<span class="neg">dena ${esc(inrP(-x.b))}</span>` : "Settled"}</div></div>`).join("") : '<div class="empty">No one yet. Tap ➕ Diya / Liya.</div>';
+}
+$("lnRows").addEventListener("click", e => { const r = e.target.closest("[data-pp]"); if (r) { ui.lnOpen = r.dataset.pp; renderLena(); window.scrollTo(0, 0); } });
+onBtn($("lnAdd"), () => personForm(null));
+function personForm(p) {
+  formDlg(p ? "✏️ Edit person" : "➕ New person", [{ k: "name", l: "Name", t: "text", v: p ? p.name : "", max: 60 }, { k: "phone", l: "Phone", t: "text", v: p ? p.phone : "", max: 20 }], async v => {
+    const name = String(v.name).trim(); if (!name) return "Type the name";
+    if (live(DB.people).some(x => x.name.toLowerCase() === name.toLowerCase() && (!p || x.id !== p.id))) return "This name already exists";
+    if (p) { const cur = DB.people.find(x => x.id === p.id); if (!cur || cur.deleted || cur.upd !== p.upd) { staleMsg("This person"); return true; } }
+    const rec = normPerson({ id: p ? p.id : uid(), name, phone: v.phone, upd: nowISO() });
+    if (!commit(() => { const i = DB.people.findIndex(x => x.id === rec.id); if (i >= 0) DB.people[i] = rec; else DB.people.push(rec); })) return false;
+    toast("✅ Saved " + name); render(); return true;
+  }, p ? [["🗑 Delete", "danger", async () => {
+    if (DB.entries.some(e => !e.deleted && e.type === "lena" && e.party === p.id)) { msgDlg("Cannot delete", p.name + " has entries. Delete those first."); return false; }
+    if (!(await needPin("Enter owner PIN to delete " + p.name))) return false;
+    const cur = DB.people.find(x => x.id === p.id); if (!cur || cur.deleted || cur.upd !== p.upd) { staleMsg("This person"); return true; }
+    if (!commit(() => { cur.deleted = nowISO(); cur.upd = cur.deleted; })) return false; ui.lnOpen = ""; render(); return true;
+  }]] : null);
+}
+function renderLenaStmt() {
+  const p = personById(ui.lnOpen), rows = personRows(p.id); $("lnList").style.display = "none"; const box = $("lnStmt"); box.style.display = "";
+  let bal = 0; const tr = rows.map(r => { bal += r.p; return `<tr data-ent="${esc(r.e.id)}" style="cursor:pointer"><td class="cn">${esc(fmtDay(r.day))}</td><td>${r.e.kind === "diya" ? "Diya (gave) ⬆️" : "Liya (took) ⬇️"} · ${esc(MODE_L[r.e.mode])}${r.e.note ? `<div class="small muted">${esc(r.e.note)}</div>` : ""}</td><td class="num" data-l="Amount">${esc(inr(r.e.amount))}</td><td class="num" data-l="Balance">${bal > 0 ? "milega " + esc(inrP(bal)) : bal < 0 ? "dena " + esc(inrP(-bal)) : "₹0"}</td></tr>`; });
+  box.innerHTML = `<div class="card"><button class="btn sm" id="lnBack">◀ All people</button><h2 style="margin-top:8px">🤝 ${esc(p.name)}${restTag(p)}</h2><div class="totbox"><b>${esc(lenaTxt(bal))}</b></div>
+    <div class="tiles"><button class="tile" id="lnDiya"><i>⬆️</i>Diya (gave)</button><button class="tile" id="lnLiya"><i>⬇️</i>Liya (took)</button><button class="tile" id="lnEdit"><i>✏️</i>Edit</button></div><div class="btnrow" style="margin-top:8px"><button class="btn wa" id="lnWa">📲 WhatsApp</button></div></div>
+    <div class="card"><table class="st"><thead><tr><th>Date</th><th>Details</th><th class="num">Amount</th><th class="num">Balance</th></tr></thead><tbody>${tr.reverse().join("") || '<tr><td colspan="4" class="empty">No entries yet</td></tr>'}</tbody></table></div>`;
+  $("lnBack").onclick = () => { ui.lnOpen = ""; renderLena(); };
+  onBtn($("lnDiya"), () => addEntry("lena", { party: p.id, kind: "diya", day: todayKey() }));
+  onBtn($("lnLiya"), () => addEntry("lena", { party: p.id, kind: "liya", day: todayKey() }));
+  onBtn($("lnEdit"), () => personForm(p));
+  onBtn($("lnWa"), () => waOpen("*" + DB.settings.shop + "* — hisaab with *" + p.name + "*\n\n" + rows.slice(-30).map(r => fmtDay(r.day) + " · " + (r.e.kind === "diya" ? "Diya" : "Liya") + " " + inr(r.e.amount)).join("\n") + "\n\n*" + lenaTxt(bal) + "*", p.phone));
+  box.querySelector("tbody").onclick = e => { const r = e.target.closest("[data-ent]"); if (r) guard(null, () => openEntry(r.dataset.ent)); };
+}
+
+/* ================= REPORT ================= */
+function reportData(f, t, st) {
+  const R = { sale: { cash: 0, upi: 0, card: 0 }, saleDue: 0, bills: 0, udh: 0, income: 0, liya: 0, diya: 0, purchase: 0, supret: 0, exp: new Map(), expTot: 0, angComm: 0, salary: { salary: 0, advance: 0, bonus: 0 }, salTot: 0, suppay: 0, refunds: 0, totIn: 0, totOut: 0, cashIn: 0, cashOut: 0, bankIn: 0, bankOut: 0, days: [] };
+  const ents = DB.entries.filter(e => !e.deleted && inStore(e, st) && inRng(e.day, f, t)), nb = new Map();
+  ents.forEach(e => {
+    const p = P(e.amount), fl = flowOf(e);
+    if (e.type === "sale") R.sale[e.mode] += p;
+    if (e.type === "imp") { if (e.kind === "scash") R.sale.cash += p; if (e.kind === "supi") R.sale.upi += p; if (e.kind === "scard") R.sale.card += p; if (e.kind === "sdue") R.saleDue += p; if (e.kind[0] === "u") R.udh += p; if (e.kind[0] === "r") R.refunds += p; nb.set(e.store + "|" + e.day, e.n); }
+    if (e.type === "udhaar") R.udh += p;
+    if (e.type === "income") R.income += p;
+    if (e.type === "lena") R[e.kind] += p;
+    if (e.type === "purchase") R.purchase += p;
+    if (e.type === "supret") R.supret += p;
+    if (e.type === "expense") { R.exp.set(e.cat, (R.exp.get(e.cat) || 0) + p); R.expTot += p; if (e.cat === ANGC) R.angComm += p; }
+    if (e.type === "salary" && R.salary[e.kind] != null) { R.salary[e.kind] += p; R.salTot += p; }
+    if (e.type === "suppay") R.suppay += p;
+    if (fl.d && fl.b) { if (fl.d === "in") { R.totIn += p; if (fl.b === "cash") R.cashIn += p; else R.bankIn += p; } else { R.totOut += p; if (fl.b === "cash") R.cashOut += p; else R.bankOut += p; } }
+  });
+  nb.forEach(v => R.bills += v);
+  R.saleTot = R.sale.cash + R.sale.upi + R.sale.card; R.net = R.totIn - R.totOut;
+  const end = t || todayKey(); const B = boxes(st, end); R.closeGalla = B.carry; R.closeBank = B.bclose; R.endDay = end;
+  R.gallaDiff = 0; R.counts = 0; DB.counts.forEach(c => { if (!c.deleted && inStore(c, st) && inRng(c.day, f, t)) { R.gallaDiff += boxes1(c.store, c.day).diff; R.counts++; } });
+  const sb = live(DB.suppliers).map(s => supBal(s.id, st)); R.supDue = sb.filter(x => x > 0).reduce((a, b) => a + b, 0); R.supAdv = sb.filter(x => x < 0).reduce((a, b) => a - b, 0);
+  R.staffDue = live(DB.staff).reduce((a, s) => { if (!(s.salary > 0) || (st !== "ALL" && s.store && s.store !== st)) return a; /* one store's Report: only that store's staff (and staff of both stores) */ const c = staffCalc(s); return a + Math.max(0, c.dueEnded); }, 0);
+  // per day
+  const days = [...new Set(ents.map(e => e.day).concat(DB.counts.filter(c => !c.deleted && inStore(c, st) && inRng(c.day, f, t)).map(c => c.day)))].sort();
+  R.days = days.map(d => { const b = boxes(st, d); let sale = 0; ents.forEach(e => { if (e.day === d && (e.type === "sale" || (e.type === "imp" && ["scash", "supi", "scard"].includes(e.kind)))) sale += P(e.amount); }); return { d, sale, inn: b.ci + b.bi, out: b.co + b.bo, close: b.close, diff: b.diff, counted: st === "ALL" ? b.counts.length > 0 : !!b.count }; });
+  return R;
+}
+function renderReport() {
+  const [f, t] = applyRng("report"), st = ui.store, R = reportData(f, t, st);
+  $("rpTitle").textContent = "📊 " + storeName(st) + " · " + (f === t ? fmtDay(f) : fmtDay(f) + " to " + fmtDay(t));
+  const S = [["Total sale", inrP(R.saleTot)], ["Money IN", inrP(R.totIn)], ["Money OUT", inrP(R.totOut)], ["Net cash flow", inrP(R.net)], ["Expenses (kharcha)", inrP(R.expTot)], ["Maal aaya", inrP(R.purchase)], ["Closing galla", inrP(R.closeGalla)], ["Vyapari due", inrP(R.supDue)]];
+  $("rpStats").innerHTML = S.map(([l, v]) => `<div class="stat"><span>${esc(l)}</span><b>${esc(v)}</b></div>`).join("");
+  $("rpTbl").querySelector("tbody").innerHTML = reportLines(R).map(([l, v, h]) => h ? `<tr><td colspan="2" style="padding-top:12px"><b>${esc(l)}</b></td></tr>` : `<tr><td>${esc(l)}</td><td class="num"><b>${esc(v)}</b></td></tr>`).join("");
+  $("rpDays").querySelector("tbody").innerHTML = R.days.length ? R.days.map(x => `<tr><td class="cn">${esc(wday(x.d) + " " + fmtDay(x.d))}</td><td class="num" data-l="Sale">${esc(inrP(x.sale))}</td><td class="num" data-l="IN">${esc(inrP(x.inn))}</td><td class="num" data-l="OUT">${esc(inrP(x.out))}</td><td class="num" data-l="Galla">${esc(inrP(x.close))}</td><td class="num" data-l="Diff">${x.counted ? diffTxt(x.diff) : "—"}</td></tr>`).join("") : '<tr><td colspan="6" class="empty">No entries in these dates</td></tr>';
+}
+function reportLines(R) {
+  const L = [["Sale (vechan)", "", 1], ["Sale · Cash", inrP(R.sale.cash)], ["Sale · UPI", inrP(R.sale.upi)], ["Sale · Card", inrP(R.sale.card)], ["Total sale", inrP(R.saleTot)]];
+  if (R.saleDue) L.push(["Udhaar sale (billing, not cash)", inrP(R.saleDue)]);
+  if (R.bills) L.push(["Bills imported", String(R.bills)]);
+  L.push(["Money IN (aavak / jama)", "", 1], ["Udhaar received", inrP(R.udh)], ["Other income", inrP(R.income)], ["Liya (taken from people)", inrP(R.liya)]);
+  L.push(["Money OUT (jaavak / kharcha)", "", 1]);
+  [...R.exp.entries()].sort((a, b) => b[1] - a[1]).forEach(([k, v]) => L.push(["Kharcha · " + k, inrP(v)]));
+  L.push(["Total expenses", inrP(R.expTot)], ["  of which Angadia commission", inrP(R.angComm)], ["Salary (pagar)", inrP(R.salary.salary)], ["Advance (upad)", inrP(R.salary.advance)], ["Bonus", inrP(R.salary.bonus)], ["Vyapari payments (incl. angadia)", inrP(R.suppay)], ["Refunds (billing returns)", inrP(R.refunds)], ["Diya (given to people)", inrP(R.diya)]);
+  L.push(["Khata (no cash)", "", 1], ["📦 Maal aaya (purchases)", inrP(R.purchase)], ["Return / discount from vyapari", inrP(R.supret)]);
+  L.push(["Totals", "", 1], ["Total IN", inrP(R.totIn)], ["Total OUT", inrP(R.totOut)], ["Net cash flow", inrP(R.net)], ["Cash IN / OUT", inrP(R.cashIn) + " / " + inrP(R.cashOut)], ["UPI-Bank IN / OUT", inrP(R.bankIn) + " / " + inrP(R.bankOut)], ["Closing galla (" + fmtDay(R.endDay) + ")", inrP(R.closeGalla)], ["Closing UPI / bank", inrP(R.closeBank)], ["Galla differences (" + R.counts + " count(s))", (R.gallaDiff < 0 ? "short " : R.gallaDiff > 0 ? "excess " : "") + inrP(Math.abs(R.gallaDiff))]);
+  L.push(["Dues (today)", "", 1], ["Vyapari dues (to pay)", inrP(R.supDue)]); if (R.supAdv) L.push(["Advance with vyapari (they owe maal)", inrP(R.supAdv)]); L.push(["Staff salary due", inrP(R.staffDue)]);
+  return L;
+}
+onBtn($("rpWa"), () => { const [f, t] = applyRng("report"), R = reportData(f, t, ui.store); waOpen("*" + DB.settings.shop + " · " + storeName(ui.store) + "*\n" + (f === t ? fmtDay(f) : fmtDay(f) + " to " + fmtDay(t)) + "\n" + reportLines(R).map(([l, v, h]) => h ? "\n*" + l + "*" : l.trim() + ": " + v).join("\n")); });
+onBtn($("rpCsv"), () => { const [f, t] = applyRng("report"), R = reportData(f, t, ui.store); const rows = [["HUNTER Khata Book", storeName(ui.store), f, t], [], ["Item", "Amount"]].concat(reportLines(R).map(([l, v, h]) => h ? [l] : [l.trim(), v.replace(/[₹,]/g, "")])).concat([[], ["Date", "Sale", "IN", "OUT", "Galla closing", "Count diff"]]).concat(R.days.map(x => [x.d, x.sale / 100, x.inn / 100, x.out / 100, x.close / 100, x.counted ? x.diff / 100 : ""])); downloadText("HUNTER_khata_report_" + (f || "start") + "_" + t + ".csv", "\ufeff" + rows.map(r => r.map(csvCell).join(",")).join("\n"), "text/csv;charset=utf-8"); toast("⬇️ CSV downloaded"); });
+onBtn($("rpPrint"), () => printHTML($("rpTitle").textContent, $("rpTbl").outerHTML + $("rpDays").outerHTML));
+
+/* ================= Aaj WhatsApp / Print ================= */
+function aajText() {
+  const D = ui.day, st = ui.store, B = boxes(st, D), list = dayEntries(st, D);
+  const L = ["*" + DB.settings.shop + " — Rojmel*", storeName(st) + " · " + wday(D) + " " + fmtDay(D), ""];
+  const sec = (title, arr) => { if (!arr.length) return; L.push("*" + title + "*"); const g = new Map(); arr.forEach(e => g.set(grpOf(e), (g.get(grpOf(e)) || 0) + P(e.amount))); g.forEach((v, k) => L.push(k + ": " + inrP(v))); L.push(""); };
+  sec("Money IN", list.filter(e => flowOf(e).d === "in" && flowOf(e).b)); sec("Money OUT", list.filter(e => flowOf(e).d === "out" && flowOf(e).b)); sec("Khata only", list.filter(e => !flowOf(e).d || !flowOf(e).b));
+  L.push("*Galla*: opening " + inrP(B.open) + " + in " + inrP(B.ci) + " − out " + inrP(B.co) + " = *" + inrP(B.close) + "*");
+  if (st !== "ALL" && B.count) L.push("Counted " + inr(B.count.counted) + " · " + (B.diff === 0 ? "matches" : B.diff < 0 ? "short " + inrP(-B.diff) : "excess " + inrP(B.diff)));
+  L.push("*UPI/Bank*: " + inrP(B.bopen) + " + " + inrP(B.bi) + " − " + inrP(B.bo) + " = " + inrP(B.bclose));
+  return L.join("\n");
+}
+onBtn($("aajWa"), () => waOpen(aajText()));
+onBtn($("aajPrint"), () => printHTML("Rojmel " + fmtDay(ui.day) + " · " + storeName(ui.store), `<pre style="white-space:pre-wrap;font-family:inherit">${esc(aajText().replace(/\*/g, ""))}</pre>`));
+
+/* ================= SETTINGS ================= */
+const dirty = new Set();
+document.addEventListener("input", e => { if (e.target.closest("#v-settings") && e.target.id) dirty.add(e.target.id); });
+document.addEventListener("change", e => { if (e.target.closest("#v-settings") && e.target.id && e.target.type !== "file" && e.target.id !== "stRemind") dirty.add(e.target.id); });
+const setV = (id, v) => { const el = $(id); if (el && !dirty.has(id)) el.value = v; };
+function fillSettings() {
+  const s = DB.settings, bs = billingStores();
+  setV("stShop", s.shop);
+  STORES.forEach(k => { const ro = !!(bs && bs.names[k]); setV("st" + k, ro ? bs.names[k] : s.stores[k].name); $("st" + k).readOnly = ro; });
+  $("stBillNote").textContent = bs ? "Store names come from the billing app (read-only)." : "";
+  if (!dirty.has("stStore")) { $("stStore").innerHTML = STORES.map(k => `<option value="${k}">${k} · ${esc(storeName(k))}</option>`).join(""); $("stStore").value = s.store; }
+  if (!dirty.has("stPin")) $("stPin").value = "";
+  const ob = $("stOpen");
+  if (!ob.dataset.built) { ob.dataset.built = "1"; ob.innerHTML = STORES.map(k => `<div class="card" style="background:var(--soft)" id="stOW${k}"><b>${k}</b> <span class="small muted" id="stOS${k}"></span><div class="row"><div class="fld"><label for="stOD${k}" id="stODL${k}">Date</label><input type="date" id="stOD${k}"></div><div class="fld"><label for="stOC${k}" id="stOCL${k}">Cash ₹</label><input id="stOC${k}" inputmode="decimal" placeholder="not set"></div><div class="fld"><label for="stOB${k}" id="stOBL${k}">Bank / UPI ₹</label><input id="stOB${k}" inputmode="decimal" placeholder="not set"></div></div></div>`).join(""); }
+  STORES.forEach(k => {
+    const o = s.opening[k], set = o.at > 0 && !!o.day, own = k === s.store, sn = shortStore(k);
+    $("stODL" + k).textContent = sn + " date"; $("stOCL" + k).textContent = sn + " cash ₹"; $("stOBL" + k).textContent = sn + " bank/UPI ₹";
+    $("stOS" + k).textContent = (set ? "set " + fmtDay(dkey(o.at)) : "not set") + (own ? " · this phone's store" : " · read-only — set on the " + k + " phone (comes here when you merge its backup)");
+    ["stOD", "stOC", "stOB"].forEach(f => { const el = $(f + k); el.readOnly = !own; el.disabled = !own; if (!own) dirty.delete(f + k); });
+    $("stOW" + k).classList.toggle("ro", !own);
+    setV("stOD" + k, set ? o.day : ""); setV("stOC" + k, set ? String(o.cash) : ""); setV("stOB" + k, set ? String(o.bank) : "");
+  });
+  $("stCats").innerHTML = s.expCats.map((c, i) => `<div class="it"><div>${esc(c)}</div><div class="btnrow" style="flex:0 0 auto">${c === ANGC ? '<span class="small muted">used by Angadia</span>' : `<button class="btn sm" data-catren="${i}">Rename</button><button class="btn sm danger" data-catdel="${i}">✕</button>`}</div></div>`).join("") || '<div class="empty">No categories</div>';
+  $("stRemind").checked = s.remind;
+  $("stBackupInfo").textContent = COLS.reduce((n, k) => n + live(DB[k]).length, 0) + " records on this phone · " + Math.round(JSON.stringify(DB).length / 1024) + " KB · " + (s.lastBackup ? "last backup " + fmtDay(dkey(s.lastBackup)) : "no backup yet");
+  const unk = DB.entries.filter(e => !e.deleted && !e.day && !e.ang).map(e => ({ k: "e", id: e.id, t: grpOf(e) + " · " + entTitle(e), a: e.amount })).concat(DB.ang.filter(a => !a.deleted && !a.day).map(a => ({ k: "a", id: a.id, t: "Angadia to " + anyName(DB.suppliers, a.supplier), a: a.amount })))
+    .concat(DB.counts.filter(c => !c.deleted && !c.day).map(c => ({ k: "c", id: c.id, t: "🪙 Galla count · " + c.store + (c.note ? " · " + c.note : ""), a: c.counted })));
+  $("stUnknown").innerHTML = unk.length ? unk.map(u => `<div class="it"><div>❓ ${esc(u.t)} · <b>${inr(u.a)}</b></div><div class="btnrow" style="flex:0 0 auto"><button class="btn sm" data-unset="${u.k}|${esc(u.id)}">Set date</button><button class="btn sm danger" data-undel="${u.k}|${esc(u.id)}">✕</button></div></div>`).join("") : '<div class="empty">Nothing here 👍</div>';
+}
+function clearDirty(ids) { ids.forEach(i => dirty.delete(i)); }
+onBtn($("stSaveShop"), async () => {
+  const ids = ["stShop", "stKL", "stKD", "stStore"], st = $("stStore").value;
+  if (!(await needPin("Enter owner PIN to change shop settings"))) return;
+  if (!STORES.includes(st)) return;
+  if (!commit(() => { DB.settings.shop = $("stShop").value.trim().slice(0, 40) || "HUNTER"; STORES.forEach(k => { const v = $("st" + k).value.trim().slice(0, 40); if (v) DB.settings.stores[k].name = v; }); DB.settings.store = st; })) return;
+  clearDirty(ids); refreshHeader(); fillSettings(); toast("✅ Saved");
+});
+onBtn($("stSavePin"), async () => {
+  const p = $("stPin").value.trim(); if (!/^\d{4,6}$/.test(p)) { toast("PIN must be 4 to 6 digits"); return; }
+  if (!(await needPin("Enter the CURRENT owner PIN"))) return;
+  if (!commit(() => { DB.settings.pin = p; })) return; clearDirty(["stPin"]); $("stPin").value = ""; toast("🔒 PIN changed");
+});
+onBtn($("stSaveOpen"), async () => {
+  const ids = [], op = {};
+  for (const k of STORES) {
+    ids.push("stOD" + k, "stOC" + k, "stOB" + k);
+    if (k !== DB.settings.store) continue; // the other store's opening belongs to that store's phone (read-only here)
+    const d = $("stOD" + k).value, c = $("stOC" + k).value.trim(), b = $("stOB" + k).value.trim(), o = DB.settings.opening[k];
+    if (c === "" && b === "" && !d) { if (o.day) op[k] = { cash: 0, bank: 0, day: "", clear: true }; continue; }
+    const day = dayStr(d); if (!day) { toast(k + ": choose the opening date"); return; }
+    for (const v of [c, b]) { if (v === "") continue; const n = num(v); if (!(n >= 0)) { toast(k + ": type a number"); return; } if (n > MAXAMT) { toast("Amount too big (max ₹1,00,00,000)"); return; } }
+    const n = { cash: c === "" ? 0 : r2(num(c)), bank: b === "" ? 0 : r2(num(b)), day };
+    if (o.day && o.cash === n.cash && o.bank === n.bank && o.day === n.day) continue;
+    op[k] = n;
+  }
+  if (!Object.keys(op).length) { toast("No change"); clearDirty(ids); fillSettings(); return; }
+  const warn = []; Object.entries(op).forEach(([k, n]) => { const cs = DB.counts.filter(c => !c.deleted && c.store === k && n.day && c.day >= n.day).sort((a, b) => a.day < b.day ? -1 : 1); if (cs.length) warn.push(k + ": a galla count exists on " + fmtDay(cs[0].day) + (cs.length > 1 ? " (and " + (cs.length - 1) + " more)" : "") + ". Days after a count open with the counted cash, so the new opening only changes days before " + fmtDay(cs[0].day) + "."); });
+  if (!(await needPin("Enter owner PIN to change opening balances"))) return;
+  if (warn.length && !(await confirmDlg("⚠️ Galla count exists", warn.join("\n\n"), "Save anyway"))) return;
+  if (!commit(() => { Object.entries(op).forEach(([k, n]) => { if (k !== DB.settings.store) return; DB.settings.opening[k] = n.clear ? { cash: 0, bank: 0, day: "", at: Date.now(), by: k } : { cash: n.cash, bank: n.bank, day: n.day, at: Date.now(), by: k }; }); })) return;
+  clearDirty(ids); fillSettings(); toast("✅ Opening saved");
+});
+$("stRemind").addEventListener("change", () => { const v = $("stRemind").checked; if (!commit(() => { DB.settings.remind = v; })) $("stRemind").checked = !v; backupBanner(); });
+onBtn($("stAddCat"), async () => {
+  const c = $("stNewCat").value.trim().slice(0, 40); if (!c) { toast("Type the category name"); return; }
+  if (DB.settings.expCats.some(x => x.toLowerCase() === c.toLowerCase())) { toast("Category already exists"); return; }
+  if (!commit(() => DB.settings.expCats.push(c))) return; $("stNewCat").value = ""; clearDirty(["stNewCat"]); fillSettings(); toast("Added " + c);
+});
+$("stCats").addEventListener("click", e => {
+  const r = e.target.closest("[data-catren]"), d = e.target.closest("[data-catdel]");
+  if (r) { const old = DB.settings.expCats[+r.dataset.catren]; formDlg("Rename category", [{ k: "name", l: "New name", t: "text", v: old, max: 40 }], async v => {
+    const n = String(v.name).trim().slice(0, 40); if (!n) return "Type a name"; if (n === old) return true;
+    if (DB.settings.expCats.some(x => x.toLowerCase() === n.toLowerCase() && x !== old)) return "Category already exists";
+    if (!(await needPin("Enter owner PIN to rename a category (old expenses move to the new name)"))) return false;
+    const i = DB.settings.expCats.indexOf(old); if (i < 0) { staleMsg("This category"); return true; }
+    const now = nowISO(); if (!commit(() => { DB.settings.expCats[i] = n; DB.entries.forEach(x => { if (x.type === "expense" && x.cat === old && !x.ang) { x.cat = n; x.upd = now; } }); })) return false;
+    fillSettings(); toast("Renamed"); return true; }); }
+  if (d) guard(d, async () => { const c = DB.settings.expCats[+d.dataset.catdel]; if (!c || c === ANGC) return; if (!(await confirmDlg("Remove category?", "\"" + c + "\" will be removed from the list. Old expenses keep their category.", "Remove"))) return; if (!commit(() => { DB.settings.expCats = DB.settings.expCats.filter(x => x !== c); })) return; fillSettings(); });
+});
+$("stUnknown").addEventListener("click", e => {
+  const s = e.target.closest("[data-unset]"), d = e.target.closest("[data-undel]"); const b = s || d; if (!b) return;
+  const [k, id] = (s ? s.dataset.unset : d.dataset.undel).split(/\|(.*)/s);
+  // always look the record up again in the CURRENT data: another window may have reloaded DB (storage event) while a dialog was open
+  const find = () => (k === "a" ? DB.ang : k === "c" ? DB.counts : DB.entries).find(x => x.id === id);
+  const same = (x, x0) => x && !x.deleted && !x.day && x.upd === x0.upd;
+  guard(b, async () => {
+    const x0 = find(); if (!x0 || x0.deleted) { staleMsg(); fillSettings(); return; }
+    if (d) {
+      if (!(await needPin("Enter owner PIN to delete this entry"))) return;
+      const x = find(); if (!same(x, x0)) { staleMsg(); fillSettings(); return; }
+      if (!commit(() => { const y = find(); y.deleted = nowISO(); y.upd = y.deleted; if (k === "a") syncAngIn(DB); })) return; fillSettings(); toast("Deleted"); return;
+    }
+    formDlg("Set date", [{ k: "day", pre: "📌 " + unkDesc(k, x0), l: "Date", t: "date", v: "", hint: "Choose the real date of this " + (k === "c" ? "galla count" : k === "a" ? "angadia entry" : "entry") + ". It is then counted on that day." }], async v => {
+      const day = dayStr(v.day); if (!day) return "Choose a valid date";
+      const x = find(); if (!same(x, x0)) { staleMsg(); fillSettings(); return true; }
+      if (k === "c") { // a galla count is keyed by store + day: move it to a new record on that day
+        if (day > todayKey()) return "You cannot count the galla for a future date";
+        const nid = "cnt|" + x.store + "|" + day, ex = DB.counts.find(y => y.id === nid);
+        if (ex && !ex.deleted) return "A galla count already exists for " + x.store + " on " + fmtDay(day) + ". Delete this one (✕) or change that count on Aaj.";
+        const now = nowISO();
+        if (!commit(() => { const y = find(), ex2 = DB.counts.find(z => z.id === nid); const rec = { id: nid, store: y.store, day, counted: y.counted, expected: y.expected, note: y.note, hist: (ex2 ? ex2.hist : []).concat(y.hist).slice(-30), upd: now, deleted: "" }; if (ex2) DB.counts[DB.counts.indexOf(ex2)] = rec; else DB.counts.push(rec); y.deleted = now; y.upd = now; })) return false;
+        fillSettings(); toast("Date set"); return true;
+      }
+      if (!commit(() => { const y = find(); y.day = day; y.upd = nowISO(); if (k === "a") syncAngIn(DB); })) return false; fillSettings(); toast("Date set"); return true;
+    });
+  });
+});
+/* what an Unknown-date item is: type · store · amount · note */
+function unkDesc(k, x) {
+  const t = k === "c" ? "🪙 Galla count" : k === "a" ? "🚚 Angadia to " + anyName(DB.suppliers, x.supplier) : (TITLES[x.type] || x.type) + (x.type === "expense" && x.cat ? " (" + x.cat + ")" : "");
+  const amt = k === "c" ? x.counted : x.amount;
+  return [t, x.store + " · " + shortStore(x.store), inr(amt), x.note].filter(Boolean).join(" · ");
+}
+/* backup: built from memory, so it works even when phone storage is full */
+document.addEventListener("click", e => { const b = e.target.closest('[data-act="backup"]'); if (b) guard(b, async () => doBackup()); });
+function doBackup() {
+  const at = nowISO(), data = JSON.parse(JSON.stringify(DB)); data.settings.lastBackup = at;
+  downloadText("HUNTER_khata_" + DB.settings.store + "_" + todayKey() + "_" + at.slice(11, 16).replace(":", "") + ".json", JSON.stringify({ app: "hunter_khata", v: 1, at, from: DB.settings.store, data }));
+  DB.settings.lastBackup = at; try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) {}
+  backupBanner(); if (curView === "settings") fillSettings(); toast("💾 Backup downloaded — keep it safe (WhatsApp / Drive)");
+}
+function readFile(input) { return new Promise((res, rej) => { const f = input.files && input.files[0]; input.value = ""; if (!f) return res(null); if (f.size > 30 * 1024 * 1024) return rej(new Error("File is too big")); const r = new FileReader(); r.onload = () => res(String(r.result)); r.onerror = () => rej(new Error("Could not read the file")); r.readAsText(f); }); }
+function parseBackup(text) {
+  let o; try { o = JSON.parse(String(text).replace(/^\ufeff/, "")); } catch (e) { return { err: "This file is not a Khata Book backup (cannot read it)." }; }
+  if (!isObj(o)) return { err: "This file is not a Khata Book backup." };
+  if (Array.isArray(o.bills) || (isObj(o.settings) && o.settings.nextNo)) return { err: "This is a HUNTER BILLING backup. Restore it in the billing app, not here." };
+  const d = isObj(o.data) ? o.data : o;
+  if (!isObj(d.settings) || !COLS.some(k => Array.isArray(d[k]))) return { err: "This file is not a Khata Book backup." };
+  return { d };
+}
+$("stRestoreBtn").onclick = () => $("stRestoreFile").click();
+$("stMergeBtn").onclick = () => $("stMergeFile").click();
+$("stRestoreFile").addEventListener("change", () => guard($("stRestoreBtn"), async () => {
+  const text = await readFile($("stRestoreFile")); if (text == null) return;
+  const p = parseBackup(text); if (p.err) { msgDlg("♻️ Restore", p.err); return; }
+  const inc = normDB(p.d, DB.settings.store), cnt = COLS.reduce((n, k) => n + live(inc[k]).length, 0);
+  if (!(await needPin("Enter owner PIN to restore a backup"))) return;
+  const rawPin = isObj(p.d.settings) ? p.d.settings.pin : undefined, pinOkRaw = (typeof rawPin === "string" || typeof rawPin === "number") && /^\d{4,6}$/.test(String(rawPin)); // check the RAW value: normSettings would turn a missing PIN into 0000
+  const pinDiff = pinOkRaw && String(rawPin) !== DB.settings.pin;
+  if (!(await confirmDlg("♻️ Restore backup?", "ALL khata data on this phone will be REPLACED by the backup (" + cnt + " records). This phone stays " + DB.settings.store + " · " + storeName(DB.settings.store) + "." + (pinDiff ? "\n🔒 The backup has a different owner PIN. PIN will change to the backup's PIN unless you keep this phone's PIN below." : "") + "\nTip: to ADD another phone's data instead, use 🔀 Merge.", "Restore", pinDiff ? { label: "Keep this phone's current PIN", on: true } : null))) return;
+  const keepPinChk = pinDiff && $("cfChk").checked;
+  const keepStore = DB.settings.store, keepPin = DB.settings.pin;
+  if (!commit(() => { DB = normDB(p.d, keepStore); DB.settings.setupDone = true; if (!pinOkRaw || keepPinChk) DB.settings.pin = keepPin; })) return;
+  dirty.clear(); $("stOpen").dataset.built = ""; refreshHeader(); render(); toast("♻️ Restored " + cnt + " records" + (pinDiff ? (keepPinChk ? " · PIN kept" : " · PIN changed to the backup's PIN") : ""));
+}));
+/* opening balance of store k belongs to the phone whose current store is k.
+   localOwn / incOwn = the current store of this phone / of the phone that made the backup. */
+function pickOpening(k, localOwn, incOwn, a, b) {
+  const newest = () => a.at !== b.at ? (a.at > b.at ? a : b) : (JSON.stringify(a) >= JSON.stringify(b) ? a : b); // same answer on both phones
+  const lo = k === localOwn, io = k === incOwn;
+  if (lo && !io) return a.at === 0 && b.at > 0 ? Object.assign({}, b, { by: k }) : a.at > 0 ? Object.assign({}, a, { by: k }) : a;                           // this phone owns it (an owner that never set it may adopt an old value)
+  if (io && !lo) return b.at > 0 && (b.at > a.at || a.by !== k || (b.at === a.at && newest() === b)) ? Object.assign({}, b, { by: k }) : a; // the owner's value wins over any value not made by the owner; an older owner backup does not undo a newer owner value
+  return newest();                                                                                    // nobody (or both) own it: newest wins, the same on both sides
+}
+function mergeDB(local, incRaw) {
+  const inc = normDB(incRaw), out = JSON.parse(JSON.stringify(local)), n = { added: 0, changed: 0, deleted: 0, restored: 0 }, delIds = new Set();
+  const derived = id => /^ang[pc]\|/.test(id);
+  COLS.forEach(k => {
+    const m = new Map(out[k].map(x => [x.id, x]));
+    inc[k].forEach(x => {
+      const o = m.get(x.id);
+      if (!o) { m.set(x.id, x); if (!derived(x.id) && !x.deleted) n.added++; return; }
+      const w = pickRec(o, x); if (w === o || JSON.stringify(o) === JSON.stringify(w)) return;
+      m.set(x.id, w); if (derived(x.id)) return;
+      if (w.deleted && !o.deleted) { n.deleted++; delIds.add(k + "|" + x.id); } else n.changed++;
+    });
+    out[k] = [...m.values()];
+  });
+  const s = out.settings, is = inc.settings;
+  const incOwn = isObj(incRaw) && isObj(incRaw.settings) && STORES.includes(incRaw.settings.store) ? incRaw.settings.store : "";
+  const money = o => JSON.stringify([o.cash, o.bank, o.day, o.at]);
+  STORES.forEach(k => { const w = pickOpening(k, s.store, incOwn, s.opening[k], is.opening[k]); if (money(w) !== money(s.opening[k])) n.changed++; s.opening[k] = w; });
+  is.expCats.forEach(c => { if (!s.expCats.some(x => x.toLowerCase() === c.toLowerCase())) { s.expCats.push(c); n.changed++; } });
+  syncAngIn(out);
+  const db = normDB(out, s.store);
+  // a party deleted on the other phone that still has live entries is kept (restored), not counted as deleted
+  ["suppliers", "staff", "people", "angadias"].forEach(k => db[k].forEach(x => {
+    if (x.deleted || !x.rest) return; const o = local[k].find(y => y.id === x.id);
+    if (delIds.has(k + "|" + x.id)) { n.deleted--; n.restored++; } else if (o && o.deleted) n.restored++;
+  }));
+  return { db, n };
+}
+$("stMergeFile").addEventListener("change", () => guard($("stMergeBtn"), async () => {
+  const text = await readFile($("stMergeFile")); if (text == null) return;
+  const p = parseBackup(text); if (p.err) { msgDlg("🔀 Merge", p.err); return; }
+  if (!(await needPin("Enter owner PIN to merge another phone's backup"))) return;
+  const pre = mergeDB(DB, p.d), n = pre.n, from = isObj(p.d.settings) && STORES.includes(p.d.settings.store) ? p.d.settings.store : "?";
+  const go = await new Promise(res => infoDlg("🔀 Merge preview", `<div>Backup from the <b>${esc(from)}</b> phone.</div><div class="ln"><span>New entries</span><b>${n.added}</b></div><div class="ln"><span>Changed</span><b>${n.changed}</b></div><div class="ln"><span>Deleted (on the other phone)</span><b>${n.deleted}</b></div>${n.restored ? `<div class="ln"><span>Kept (deleted but still has entries)</span><b>${n.restored}</b></div>` : ""}${!n.added && !n.changed && !n.deleted && !n.restored ? `<div class="ln"><b>No changes</b><span class="small muted">already merged</span></div>` : ""}<div class="small muted">Newest change wins. This phone keeps its own opening balance (${esc(DB.settings.store)}). Merging the same file again changes nothing.</div>`, [["Cancel", "", () => { closeDlg("dlgInfo"); res(false); }], ["🔀 Merge", "gold", () => { closeDlg("dlgInfo"); res(true); }]]));
+  if (!go) return;
+  const fin2 = mergeDB(DB, p.d); // again, from the data as it is now
+  if (!commit(() => { DB = fin2.db; })) return;
+  render(); refreshHeader();
+  const nn = fin2.n; if (!nn.added && !nn.changed && !nn.deleted && !nn.restored) { toast("🔀 No changes — this phone already has everything in that file"); return; }
+  toast("🔀 Merged · " + fin2.n.added + " new, " + fin2.n.changed + " changed, " + fin2.n.deleted + " deleted" + (fin2.n.restored ? ", " + fin2.n.restored + " restored (has entries)" : ""));
+}));
+
+/* ================= sync between tabs / app coming back ================= */
+window.addEventListener("storage", e => {
+  if (e.key === KEY && e.newValue != null) { try { load(); refreshHeader(); if (curView === "settings") fillSettings(); else if (curView !== "setup") render(); toast("Updated with changes from another window"); } catch (err) {} }
+  if (e.key === BKEY && curView === "aaj") toast("Billing has new bills — tap 📥 Import to update");
+});
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState !== "visible" || !DB) return;
+  if (!ui.dayTouched || Date.now() - ui.dayTouched > 10 * 60 * 1000) { ui.day = todayKey(); ui.dayTouched = 0; }
+  try { if (curView === "settings") fillSettings(); else if (curView !== "setup") render(); } catch (e) {}
+});
+
+/* ================= init ================= */
+load();
+if (loadDamaged) $("dmgBanner").classList.add("show");
+ui.store = DB.settings.store;
+refreshHeader();
+show(DB.settings.setupDone ? "aaj" : "setup");
+window.KhataApp = { version: "1.0" };
+})();
+</script>
+</body>
+</html>
